@@ -384,3 +384,9 @@ form button[disabled]{opacity:.6;cursor:default}
 .article .data td[data-l]::before{content:attr(data-l);display:block;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pmute);margin-bottom:2px}
 .termqa .data td:first-child{font-size:15px}
 }
+.faqs h2{max-width:720px}
+.faqgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:32px}
+.faq h3{font-size:19px;color:#fff;margin:0 0 .5em}
+.faq p{font-size:16px;line-height:1.6;color:var(--text2);margin:0 0 .5em}
+.faq a{color:#fff;border-bottom:1px solid currentColor}
+@media(max-width:600px){.faqgrid{grid-template-columns:1fr;gap:24px}}

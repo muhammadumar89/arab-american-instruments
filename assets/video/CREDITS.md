@@ -37,6 +37,7 @@ Rejected at the gate: crane (container line names), port-night (ship name), prin
 - `military-exercise.mp4`: pexels-12762044, "Aerial Shot of Military Exercises at a Training Ground in a Desert", by Alan Andros, https://www.pexels.com/video/12762044/
 - `tactical.mp4`: pexels-34055207, "Tactical Operative in Specialized Gear Outdoors", by Gonzalo Garcia, https://www.pexels.com/video/34055207/
 - `truck-depot.mp4`: pexels-32794259, "Aerial View of Industrial Truck Depot Outdoors", by Toàn BDS, https://www.pexels.com/video/32794259/
+- `net-cables.mp4`: pexels-1085656, "Blue Colored Cables", by Dima Krivoy, https://www.pexels.com/video/1085656/ Added 29 Nov 2026 in place of control-room on the Command and platform banners. Seconds 1 to 11 only: the last seconds of the source show a maker mark and an asset tag and are cut. Gated at full size on the poster and two more frames: no logo, no signage, no readable label.
 - `control-room.mp4`: pexels-38779107, "High-Tech Control Room Monitoring Operations", by Kiwi and Camera, https://www.pexels.com/video/38779107/ Regated 25 Nov 2026: a desk sign, a second sign, a shirt print and a lanyard were readable, so those four regions are blurred in the clip and its poster (original kept in raw/pre-ep6).
 
 # Photo credits (assets/img/stock)

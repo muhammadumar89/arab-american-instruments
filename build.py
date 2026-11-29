@@ -119,7 +119,7 @@ PRODUCTS = [
         "line": "controls",
         "status": "final",
         "kind": "Vehicle data and power gateway",
-        "film": "night-highway",
+        "film": "truck-desert",
         "short": "Plugs into the vehicle's own port, reads speed, fuel, faults, hours and load, and powers the camera unit. Works on light trucks and heavy fleets alike.",
         "images": [
             ("truck-cab-bw.jpg", "The module sits out of sight below the dash and plugs into the vehicle's own port"),
@@ -280,7 +280,7 @@ PRODUCTS = [
 PBY = {p["slug"]: p for p in PRODUCTS}
 
 INDUSTRIES = [
-    ("Fleets and logistics", "truck-depot", "Driver safety, vehicle data and video for fleets of heavy trucks.", ["fleet-vision-unit", "vehicle-interface-module"]),
+    ("Fleets and logistics", "dashcam-desert", "Driver safety, vehicle data and video for fleets of heavy trucks.", ["fleet-vision-unit", "vehicle-interface-module"]),
     ("Crowd and walker safety", "walkers-desert", "Bands, hubs and relays that keep large groups covered on long routes far from the network.", ["field-band", "guide-hub", "solar-relay"]),
     ("Energy and pipelines", "pumpjacks-desert", "Sensing and control on wells, valves and lines, on links you own.", ["solar-relay", "vehicle-interface-module"]),
     ("Utilities and grid", "substation", "Monitoring and control near the equipment, isolated from the public internet.", []),
@@ -423,7 +423,7 @@ CATEGORIES = [
         "outcomes": ["safety", "security", "compliance"],
     },
     {
-        "slug": "telematics", "name": "Vehicle Telematics", "film": "night-highway",
+        "slug": "telematics", "name": "Vehicle Telematics", "film": "mojave-hwy",
         "tag": "The vehicle's own data, on your terms",
         "title": "Every vehicle's own data, on your terms.",
         "body": "A small gateway that plugs into the vehicle's own port, reads speed, fuel, faults, hours and load, adds GPS, and powers the camera unit. Where the vehicle gives nothing, GPS fills in.",
@@ -447,7 +447,7 @@ CATEGORIES = [
         "outcomes": ["coverage", "security"],
     },
     {
-        "slug": "command", "name": "Command", "film": "control-room",
+        "slug": "command", "name": "Command", "film": "net-cables",
         "tag": "The platform where everything lands, hosted by you",
         "title": "One screen for the whole operation, inside your perimeter.",
         "body": "Live map, events and clips, alerts, trips and search mode, running in your data centre, on a site server, or on a laptop in camp. It speaks the devices' own protocol and runs the same language and vision models you run at the edge, so the stack stays yours end to end.",
@@ -736,6 +736,31 @@ TERM_QA = {
         ["The data", "Events and video stay on your servers"],
     ]),
 }
+TERM_FAQ = {
+    "/solutions/airgap/": ("Questions about air gapped AI", [
+        ("What is an air gap in AI?", "An air gap in AI is the absence of any path between the system and a public network. The models, the data they see and their answers stay inside one perimeter.", None),
+        ("What does air gapped mean for the devices?", "Each device carries its own model and keeps working with every link down. It stores what it sees and forwards it over links you own.", None),
+        ("Where is air gapped AI used?", "At closed sites, on remote roads and pipelines, at gates and yards, and on crowded walking routes. Anywhere the data must stay in or the network cannot be counted on.", None),
+        ("How do air gapped AI models get updates?", "Updates are carried in, checked and signed by you. A unit accepts a new model only with your approval.", ("Read the full note on air gapped AI", "/lab/what-is-air-gapped-ai/")),
+    ]),
+}
+
+
+def term_faq(path):
+    if path not in TERM_FAQ:
+        return ""
+    h, qs = TERM_FAQ[path]
+    items = "".join(f'<div class="faq"><h3>{e(q)}</h3><p>{e(a)}</p>{f"""<p><a href="{u(l[1])}">{e(l[0])}</a></p>""" if l else ""}</div>' for q, a, l in qs)
+    return f'<section class="detail faqs"><div class="wrap">{label("Questions")}<h2>{e(h)}</h2><div class="faqgrid">{items}</div></div></section>'
+
+
+def ld_faq(path):
+    if path not in TERM_FAQ:
+        return None
+    return [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in TERM_FAQ[path][1]]}]
+
+
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 
 
@@ -1018,7 +1043,7 @@ def mosaic():
         if slug in ("fleet-vision-unit", "field-band"):
             media = f'<img src="{u("/assets/video/" + p["film"] + ".jpg")}" alt="" loading="lazy">{video_tag(p["film"])}'
         tiles += f'<a class="tile {cls}" href="{dev_url(p)}">{media}<div class="tt"><span class="cat">{e(CBY[CAT_OF[slug]]["name"])}</span><span class="name">{e(p["name"])}</span><span class="tag">{e(TAGLINES[slug])}</span></div></a>'
-    cmd = f'<a class="tile wide" href="{u("/products/command/")}"><img src="{u("/assets/video/control-room.jpg")}" alt="" loading="lazy">{video_tag("control-room")}<div class="tt"><span class="cat">Platform</span><span class="name">Command</span><span class="tag">The whole operation, inside your perimeter.</span></div></a>'
+    cmd = f'<a class="tile wide" href="{u("/products/command/")}"><img src="{u("/assets/video/net-cables.jpg")}" alt="" loading="lazy">{video_tag("net-cables")}<div class="tt"><span class="cat">Platform</span><span class="name">Command</span><span class="tag">The whole operation, inside your perimeter.</span></div></a>'
     return f'<section class="sec" style="border-top:0;padding-bottom:0"><div class="wrap"><div class="head">{label("Hardware")}<h2>Every device built inside your perimeter. Every one of them yours.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div></div></section><section class="mosaic">{tiles}{cmd}</section>'
 
 
@@ -1079,7 +1104,7 @@ def home():
 
 
 def platform_page():
-    head = film_head("control-room", "AI platform", "AI at the edge.", "Vision on the device. Language on your servers. One stack, inside your perimeter.", "Our hardware is different because of what runs on it. The parent company's AI platform designs the system, holds the object model, runs the models and keeps the memory, with no cloud in the loop.", f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}{pill(u("/hardware/"), "All hardware")}</div>')
+    head = film_head("net-cables", "AI platform", "AI at the edge.", "Vision on the device. Language on your servers. One stack, inside your perimeter.", "Our hardware is different because of what runs on it. The parent company's AI platform designs the system, holds the object model, runs the models and keeps the memory, with no cloud in the loop.", f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}{pill(u("/hardware/"), "All hardware")}</div>')
     body = (
         head
         + platform_block(full=True)
@@ -1194,9 +1219,10 @@ def solution_page(s):
         + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Industries")}<h2>Where it runs.</h2></div><div class="grid3">{inds}</div></div></section>'
+        + term_faq(f"/solutions/{s['slug']}/")
         + cta()
     )
-    page(f"/solutions/{s['slug']}/", s["name"], s["tag"], body, "/solutions/")
+    page(f"/solutions/{s['slug']}/", s["name"], s["tag"], body, "/solutions/", ld=ld_faq(f"/solutions/{s['slug']}/"))
 
 
 def industries():
