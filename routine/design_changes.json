@@ -107,6 +107,30 @@
    "commit": "89c448a",
    "revert": "copy raw/pre-ep9/riyadh-day.mp4, riyadh-day.jpg, home-montage.mp4, home-montage.jpg, home-montage-sm.mp4 back to assets/video/",
    "episode": 9
+  },
+  {
+   "day": "2026-11-29",
+   "page": "/products/telematics/ and /hardware/vehicle-interface-module/",
+   "width": "1440",
+   "what": "film header clip changed from night-highway to mojave-hwy (category) and truck-desert (device): the banner now shows vehicles on a road in daylight",
+   "why": "new defect telematics-hero-black: the header read as an empty black panel at 1440 and 375, the night clip is lost under the scrim",
+   "before": "raw/shots/2026-11-29/products-telematics-1440.png, products-telematics-375.png",
+   "after": "raw/shots/2026-11-29/after-telematics-1440.png, after-telematics-375.png, after-vim-375.png",
+   "commit": "22ad629",
+   "revert": "in build.py set film back to night-highway on the telematics category and the Vehicle Interface Module",
+   "episode": 10
+  },
+  {
+   "day": "2026-11-29",
+   "page": "/platform/, /products/command/, home Command tile",
+   "width": "1440",
+   "what": "control-room clip replaced by net-cables (Pexels 1085656, seconds 1 to 11), a network rack with no people, screens or signs",
+   "why": "defect control-room-blur: blur patches over desk signs showed at desktop width",
+   "before": "raw/shots/2026-11-29/before-platform-1440.png",
+   "after": "raw/shots/2026-11-29/after-platform-1440.png, after-command-375.png",
+   "commit": "22ad629",
+   "revert": "replace net-cables with control-room in build.py (four places)",
+   "episode": 10
   }
  ]
 }

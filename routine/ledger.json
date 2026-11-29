@@ -560,6 +560,102 @@
    "gap_records": [],
    "reward": 7,
    "summary": "Episode 9: backlog 7 of 7; form endpoint, GA4, tower emblem, cameras lede live in 89c448a; 60 citation rows, cited in 14 of 58; full row in Engram 2fa6e77f"
+  },
+  {
+   "episode": 10,
+   "day": "2026-11-29",
+   "run_id": "aai-site-daily-2026-11-29",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "Arab American Instruments (brand)": 1,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 40,
+     "position": 28.1,
+     "window": "28d",
+     "note": "data 19 to 27 Nov; first click (home); 12 queries, 19 pages; air gapped ai 2 impressions at 88, airgapai 64, air-gapped ai 90; vehicle interface module at 6; /lab/what-is-air-gapped-ai/ 6 impressions at 59.5 and /solutions/airgap/ 2 at 52"
+    },
+    "links": "gsc external 0, bing null (Webmaster Tools signed out), github mentions 0, earned 0",
+    "design": "telematics and Vehicle Interface Module banners show vehicles in daylight; cable clip replaces the control room; fleets tile off the depot clip; 22ad629",
+    "ai_citations": null,
+    "inbound": "Lambda aai-deployment-request log read: 0 real requests since launch (1 test send, 1 bot drop on 28 Nov); GA4 G-E429KMP9BY receiving: 1 user, 1 view"
+   },
+   "defects": [
+    "telematics-hero-black fixed 22ad629",
+    "control-room-blur fixed 22ad629 (net-cables, Pexels 1085656)",
+    "truck-depot-sign fixed 22ad629 (clip no longer used; roof sign reads in later frames)",
+    "claude_websearch brand answers: robots.txt allows all, llms.txt 200, home title is the company name; nothing on the site blocks it; re-ask Saturday 5 Dec",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Questions block on /solutions/airgap/: four short answers in the term's words, FAQPage data, link to the lab note",
+     "why": "the page 1 leader for air gapped AI is a definition page and People also ask wants 'What is an air gap in AI?'; our owning page had the how but not the what; first screen, title and H1 untouched",
+     "revert": "delete the TERM_FAQ entry in build.py"
+    },
+    {
+     "what": "Control room clip replaced by a network rack clip (Pexels 1085656, Dima Krivoy), seconds 1 to 11 only",
+     "why": "ep9 feedback: try a different subject; no people, screens or signs; the source's last seconds show a maker mark and an asset tag and are cut",
+     "revert": "replace net-cables with control-room in build.py (four places)"
+    },
+    {
+     "what": "Fleets and logistics tile moved from truck-depot to dashcam-desert; the depot clip is no longer on any page (file kept)",
+     "why": "ep9 feedback: the roof sign reads at 2x in the later frames, which fails the image gate",
+     "revert": "set the tile film back to truck-depot in INDUSTRIES"
+    },
+    {
+     "what": "Telematics category banner uses mojave-hwy and the Vehicle Interface Module banner uses truck-desert",
+     "why": "the night clip read as an empty black header; both replacements are already on the site and gated; wording untouched on a page that holds position 6 for its own name",
+     "revert": "set film back to night-highway in both places"
+    },
+    {
+     "what": "GA4 reporting time zone set to Saudi Arabia Time on the Arab American Instruments property",
+     "why": "ep9 feedback; applies to data going forward",
+     "revert": "Analytics Admin, Property details, Reporting time zone, United States, Los Angeles"
+    },
+    {
+     "what": "Only air gapped AI was worked on page today; the other four owning pages untouched",
+     "why": "it is the only locked term with Search Console impressions; the sovereign AI hardware note is set for Tuesday 1 Dec",
+     "revert": "none"
+    },
+    {
+     "what": "Search Console pick /products/workforce/ not worked",
+     "why": "its 8 impressions come from one off topic query (arabic equipment for remote workers)",
+     "revert": "none"
+    },
+    {
+     "what": "No Google indexing request",
+     "why": "entity pages were requested 28 Nov (7 day rule)",
+     "revert": "none"
+    },
+    {
+     "what": "An arabamerican.ai mail sender is not set up; form mail stays from noreply@codeatoms.ai",
+     "why": "it needs three DKIM CNAME records at the domain registrar and that session has not been opened by a run; no requests have arrived yet",
+     "revert": "none"
+    },
+    {
+     "what": "Screenshots by routine/shot.sh and the signed in Chrome, not the preview pane",
+     "why": "same as prior unattended runs",
+     "revert": "none"
+    }
+   ],
+   "feedback_applied": [
+    "42da7ca6-5b00-43f8-abe7-7902404cdcf9"
+   ],
+   "lessons_added": [
+    "[ep10 2026-11-29] Gate a clip on a frame every two seconds across its whole length, zoomed 2x on any sign: truck-depot's roof sign and the cable clip's maker mark only read in later frames; and read a clip's author off its Pexels page before writing CREDITS.md."
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 10 (Sunday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: first click, 1 click, 40 impressions (+21), position 28.1 (was 31.2); air gapped ai seen at 88, 64 and 90 in three spellings. Shipped 22ad629, live after one deploy rerun: questions block with FAQPage data on /solutions/airgap/; control room clip replaced by a clean network rack clip on Command, platform and the home tile; telematics and Vehicle Interface Module banners now show vehicles in daylight (before: empty black header); fleets tile moved off the depot clip, whose roof sign reads in later frames. GA4 is receiving data and its time zone is now Riyadh. Form log: 0 real requests. Links: 0 external. Bing Webmaster Tools still signed out. Reward 3."
   }
  ],
  "feedback": [
@@ -743,6 +839,29 @@
     "truck-depot signboard. Next run: open other frames"
    ],
    "engram_id": "42da7ca6-5b00-43f8-abe7-7902404cdcf9"
+  },
+  {
+   "episode": 10,
+   "day": "2026-11-29",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "First Search Console click; impressions 19 to 40",
+    "Control room defect closed with a clean clip gated across its length",
+    "Depot clip sign caught by reading frames every two seconds",
+    "Black telematics banner found on rotation screenshots and fixed",
+    "GA4 receiving data; time zone set to Riyadh"
+   ],
+   "not_good": [
+    "Five locked terms still absent from the Google top 30. Next run: URL Inspection on /solutions/airgap/; sovereign AI hardware note Tuesday 1 Dec.",
+    "Clip credit first written from memory and wrong. Next run: read the author off the Pexels page first.",
+    "Pages deploy failed on the first try. Next run: gh run list after every push before any live check.",
+    "Questions block could not be cropped from tall captures. Next run: verify below the fold blocks live in Chrome.",
+    "Bing Webmaster Tools still signed out. Next run: re-check.",
+    "Form mail still from noreply@codeatoms.ai. Next run: open the registrar; add SES DKIM records if signed in, else one Blocked line.",
+    "Truck lab note still uses the dark night-highway header. Next run: look and swap if empty.",
+    "Questions block has wide vertical gaps at 1440. Next run: tighten and check at 375."
+   ]
   }
  ],
  "seen": {

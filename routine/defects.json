@@ -139,9 +139,9 @@
   "page": "",
   "defect": "blur patches in the control-room clip still visible at desktop width; 28 Nov two Pexels searches found no control room clip free of desk signs and readable screens; next run try a dark monitoring wall with no people or a different subject for Command",
   "fix": "",
-  "state": "open",
-  "day": "2026-11-28",
-  "note": "blur patches in the control-room clip still visible at desktop width; 28 Nov two Pexels searches found no control room clip free of desk signs and readable screens; next run try a dark monitoring wall with no people or a different subject for Command"
+  "state": "fixed",
+  "day": "2026-11-29",
+  "note": "replaced by net-cables (Pexels 1085656) on Command, platform and the home tile, 22ad629; poster and two frames gated at full size; raw/shots/2026-11-29/after-platform-1440.png"
  },
  {
   "id": "truck-depot-sign",
@@ -151,5 +151,14 @@
   "state": "fixed",
   "day": "2026-11-29",
   "note": "truck-depot clip: roof signboard reads XUONG CO KHI in later frames at 2x (raw/gate/ep10/td-sign-sheet.png); Fleets and logistics tile moved to dashcam-desert, clip no longer used on any page"
+ },
+ {
+  "id": "telematics-hero-black",
+  "page": "",
+  "defect": "telematics and Vehicle Interface Module film headers read as an empty black panel; clips changed to mojave-hwy and truck-desert, 22ad629; raw/shots/2026-11-29/after-telematics-1440.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-11-29",
+  "note": "telematics and Vehicle Interface Module film headers read as an empty black panel; clips changed to mojave-hwy and truck-desert, 22ad629; raw/shots/2026-11-29/after-telematics-1440.png"
  }
 ]

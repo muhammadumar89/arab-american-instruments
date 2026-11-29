@@ -44,10 +44,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "commit": "84991cb",
-    "what": "question heading in the term's words with a short table under the hero of the owning page",
+    "commit": "22ad629",
+    "what": "questions block in the term words on /solutions/airgap/ (four answers, FAQPage data, link to the note), against the definition page that leads page 1",
     "clicks_at_fix": 0,
-    "day": "2026-11-25"
+    "day": "2026-11-29"
    },
    "status": "open"
   },
@@ -339,7 +339,13 @@
    "impressions": 2,
    "position": 88.0,
    "window_days": 28,
-   "page": "/solutions/airgap/"
+   "page": "/solutions/airgap/",
+   "last_fix": {
+    "commit": "22ad629",
+    "what": "questions block in the term words on /solutions/airgap/ (four answers, FAQPage data, link to the note), against the definition page that leads page 1",
+    "clicks_at_fix": 0,
+    "day": "2026-11-29"
+   }
   },
   {
    "first_seen": "2026-11-28",
