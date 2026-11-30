@@ -353,7 +353,7 @@ NOTES = [
         "title": "What a truck will tell you",
         "sub": "The data you get depends on the port the truck has. The table below sets out what each port provides.",
         "date": "11 Nov 2026",
-        "film": "night-highway",
+        "film": "truck-desert",
         "body": [
             ("p", "Every fleet asks the same first question: what data will we get? The answer is not ours to give. It depends on the truck, and above all on which port sits under the dashboard."),
             ("p", "Three things work on any truck: ignition, battery voltage and whether the engine is running. Beyond that, light and medium trucks usually expose a 16 pin diagnostic port, and heavy trucks built for fleet management carry a 12 pin FMS port. The second gives far more."),
@@ -741,7 +741,33 @@ TERM_FAQ = {
         ("What is an air gap in AI?", "An air gap in AI is the absence of any path between the system and a public network. The models, the data they see and their answers stay inside one perimeter.", None),
         ("What does air gapped mean for the devices?", "Each device carries its own model and keeps working with every link down. It stores what it sees and forwards it over links you own.", None),
         ("Where is air gapped AI used?", "At closed sites, on remote roads and pipelines, at gates and yards, and on crowded walking routes. Anywhere the data must stay in or the network cannot be counted on.", None),
+        ("What software does air gapped AI run on?", "Open weight vision and language models on each device, and Command on your own servers. Every part is installed, run and updated inside the perimeter.", None),
+        ("Is air gapped AI the same as private cloud AI?", "A private cloud still sits on a network you connect to. Air gapped AI has no path out at all: the devices, the links and the servers are yours.", None),
         ("How do air gapped AI models get updates?", "Updates are carried in, checked and signed by you. A unit accepts a new model only with your approval.", ("Read the full note on air gapped AI", "/lab/what-is-air-gapped-ai/")),
+    ]),
+    "/hardware/": ("Questions about sovereign AI hardware", [
+        ("What is sovereign AI hardware?", "Sovereign AI hardware is equipment that runs AI models on the unit itself, under the control of the organisation that owns it. The models are open weights you host, and the data stays inside your perimeter.", None),
+        ("Who needs sovereign AI hardware?", "Operators whose data must stay on the site or in the country: fleets, energy and water networks, ports, crowd routes and closed sites. Commercial and national buyers use the same stack.", None),
+        ("How does sovereign AI hardware compare with a cloud AI service?", "A cloud service reads your data on someone else's servers. Sovereign AI hardware reads it where it is captured and sends only what you choose.", None),
+        ("Can sovereign AI hardware work with no network?", "Yes. Each device carries its own model, keeps deciding with every link down, and forwards its records over links you own.", ("See how air gapped AI works", "/solutions/airgap/")),
+    ]),
+    "/products/": ("Questions about edge AI devices", [
+        ("What is an edge AI device?", "An edge AI device is a camera, gateway, wearable or relay that runs its AI model on the unit. It decides where the data is captured, with no round trip to a data centre.", None),
+        ("What are examples of edge AI devices?", "A camera that reads a road or a gate, a module that reads a vehicle's own data, a wrist band that calls for help, and a relay that carries events across open ground.", None),
+        ("Why run AI at the edge?", "Decisions arrive in time, the link carries events in place of full video, and the work continues when the network drops. The data stays on your site.", None),
+        ("Do edge AI devices need the internet?", "Ours work without it. Each unit decides alone and forwards its records over mesh, satellite or cellular links you choose.", ("See how air gapped AI works", "/solutions/airgap/")),
+    ]),
+    "/products/cameras/": ("Questions about edge AI cameras", [
+        ("How does an edge AI camera work?", "The camera carries a vision model inside the unit. It reads each frame as it is captured and raises an event when it sees what you asked it to find.", None),
+        ("What can an edge AI camera detect?", "Driver state and road events from the cab, and people and vehicles in zones at a gate, a yard or a line. The models run on the unit at full frame rate.", None),
+        ("Does an edge AI camera need the internet?", "Detection runs on the camera with every link down. Clips are stored on the unit and forwarded when a link returns.", None),
+        ("Who keeps the video from an edge AI camera?", "You do. Video stays on your site, and only the events and short clips you choose leave the camera.", ("How to choose an edge AI camera", "/lab/how-to-choose-an-edge-ai-camera/")),
+    ]),
+    "/solutions/sovereignty/": ("Questions about sovereign edge AI", [
+        ("What does sovereign mean in edge AI?", "Sovereign means the owner controls every layer: the models, the devices, the keys and the data. Nothing depends on a service outside the perimeter.", None),
+        ("How does sovereign edge AI compare with a sovereign cloud?", "A sovereign cloud keeps the data centre in the country. Sovereign edge AI also runs the models on devices in the field, so the data is read where it is captured.", None),
+        ("Which models run on sovereign edge AI devices?", "Open weight vision and language models that you host. Vision runs on the device, and language runs with Command on your own servers.", None),
+        ("Who holds the keys in sovereign edge AI?", "You do. Every update is signed with keys you hold, and a unit accepts it only with your approval.", ("How ownership works", "/supply-chain/")),
     ]),
 }
 
@@ -1127,7 +1153,7 @@ def products():
         if c["slug"] == "command":
             devs = "".join(f'<div class="card flat"><div class="cb"><h3>{e(a)}</h3><p>{e(b)}</p></div></div>' for a, b in c["features"])
         secs += f'<div id="{c["slug"]}">' + split(f"0{i + 1} · {c['name']}", e(c["title"]), e(c["body"]), panel_video(c["film"]), pill(u("/products/" + c["slug"] + "/"), "Learn more"), side="right" if i % 2 == 0 else "left", cls="line") + f'<section class="cards tight"><div class="wrap"><div class="grid3">{devs}</div></div></section></div>'
-    page("/products/", "Products", "Arab American Instruments products: vision at the edge, vehicle telematics, people in the field, air gapped links, and the self hosted Command platform.", head + jump + term_qa("/products/") + secs + own_strip() + cta(), "/products/")
+    page("/products/", "Products", "Arab American Instruments products: vision at the edge, vehicle telematics, people in the field, air gapped links, and the self hosted Command platform.", head + jump + term_qa("/products/") + secs + own_strip() + term_faq("/products/") + cta(), "/products/", ld=ld_faq("/products/"))
 
 
 def category_page(c):
@@ -1144,7 +1170,7 @@ def category_page(c):
     more = f'<section class="cards"><div class="wrap"><div class="head">{label("The rest of the stack")}<h2>Works with</h2></div><div class="grid4">{others}</div></div></section>'
     slugs = LAB_FOR.get(f"/products/{c['slug']}/", [])
     labsec = f'<section class="cards"><div class="wrap"><div class="head">{label("Design Lab")}<h2>Read before you choose.</h2><a class="btn ghost" href="{u("/lab/")}">All notes</a></div><div class="grid3">{"".join(note_card(n) for n in NOTES if n["slug"] in slugs)}</div></div></section>' if slugs else ""
-    page(f"/products/{c['slug']}/", c["name"], c["tag"], head + term_qa(f"/products/{c['slug']}/") + devsec + labsec + solsec + own_strip() + more + cta(), "/products/")
+    page(f"/products/{c['slug']}/", c["name"], c["tag"], head + term_qa(f"/products/{c['slug']}/") + devsec + labsec + solsec + own_strip() + more + term_faq(f"/products/{c['slug']}/") + cta(), "/products/", ld=ld_faq(f"/products/{c['slug']}/"))
 
 
 def hardware():
@@ -1160,7 +1186,7 @@ def hardware():
     table = f'<section class="hwtable"><div class="wrap"><div class="tw"><table class="data"><thead><tr><th>Device</th><th>Category</th><th>At a glance</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>'
     cards = "".join(product_card(p) for p in PRODUCTS)
     grid = f'<section class="cards"><div class="wrap"><div class="grid3">{cards}</div></div></section>'
-    page("/hardware/", "All hardware", "Every Arab American Instruments device at a glance.", head + term_qa("/hardware/") + table + grid + own_strip() + cta(), "/products/")
+    page("/hardware/", "All hardware", "Every Arab American Instruments device at a glance.", head + term_qa("/hardware/") + table + grid + own_strip() + term_faq("/hardware/") + cta(), "/products/", ld=ld_faq("/hardware/"))
 
 
 def product_page(p):

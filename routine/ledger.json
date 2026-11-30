@@ -886,7 +886,9 @@
   "/products/command/": "2026-11-28",
   "/products/": "2026-11-28",
   "/products/network/": "2026-11-29",
-  "/products/telematics/": "2026-11-29"
+  "/products/telematics/": "2026-11-29",
+  "/products/workforce/": "2026-11-30",
+  "/solutions/airgap/": "2026-11-30"
  },
  "backlog": {
   "gsc-bing": {

@@ -389,4 +389,5 @@ form button[disabled]{opacity:.6;cursor:default}
 .faq h3{font-size:19px;color:#fff;margin:0 0 .5em}
 .faq p{font-size:16px;line-height:1.6;color:var(--text2);margin:0 0 .5em}
 .faq a{color:#fff;border-bottom:1px solid currentColor}
+.faqgrid .faq{padding:0}
 @media(max-width:600px){.faqgrid{grid-template-columns:1fr;gap:24px}}
