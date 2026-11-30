@@ -656,6 +656,70 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 10 (Sunday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: first click, 1 click, 40 impressions (+21), position 28.1 (was 31.2); air gapped ai seen at 88, 64 and 90 in three spellings. Shipped 22ad629, live after one deploy rerun: questions block with FAQPage data on /solutions/airgap/; control room clip replaced by a clean network rack clip on Command, platform and the home tile; telematics and Vehicle Interface Module banners now show vehicles in daylight (before: empty black header); fleets tile moved off the depot clip, whose roof sign reads in later frames. GA4 is receiving data and its time zone is now Riyadh. Form log: 0 real requests. Links: 0 external. Bing Webmaster Tools still signed out. Reward 3."
+  },
+  {
+   "episode": 11,
+   "day": "2026-11-30",
+   "run_id": "aai-site-daily-2026-11-30",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 51,
+     "position": 28.6,
+     "window": "28d",
+     "note": "data 19 to 28 Nov; 15 queries, 21 pages; all five owning pages last crawled 20 to 25 Nov; indexing requested for all five"
+    },
+    "links": "gsc external 0, bing null (Webmaster Tools signed out), github mentions 0, earned 0",
+    "design": "questions block row spacing fixed; truck note header shows a truck in daylight; d7cfd7b",
+    "ai_citations": null,
+    "inbound": "Lambda log: 0 requests in the last day; GA4 not read today"
+   },
+   "defects": [
+    "faq-item-gap fixed d7cfd7b",
+    "truck-note-header-black fixed d7cfd7b",
+    "owning-pages-stale-crawl open"
+   ],
+   "decisions": [
+    {
+     "what": "Indexing requested for the five owning pages",
+     "why": "Google's copies dated 20 to 25 Nov",
+     "revert": "none; not again before 7 Dec"
+    },
+    {
+     "what": "Questions blocks on four owning pages, two more air gap questions",
+     "why": "one thing per locked term",
+     "revert": "git revert d7cfd7b"
+    },
+    {
+     "what": "Truck note clip to truck-desert",
+     "why": "empty black header",
+     "revert": "film back to night-highway"
+    },
+    {
+     "what": "IndexNow for six changed URLs",
+     "why": "Bing Webmaster Tools signed out",
+     "revert": "none"
+    }
+   ],
+   "feedback_applied": [
+    "aeeb5d17-1e25-4a71-ae4b-9762efcb33d9"
+   ],
+   "lessons_added": [
+    "[ep11 2026-11-30] Read Last crawl in URL Inspection on each owning page before judging a term fix"
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 11 (Monday). Brand 1; five locked terms absent from top 30. GSC 28d: 1 click, 51 impressions (+11), position 28.6. All five owning pages last crawled 20 to 25 Nov; indexing requested. Shipped d7cfd7b: Questions blocks on four owning pages, two more air gap questions, questions spacing fixed, truck note header in daylight. Links 0. Reward 3."
   }
  ],
  "feedback": [
@@ -861,6 +925,27 @@
     "Form mail still from noreply@codeatoms.ai. Next run: open the registrar; add SES DKIM records if signed in, else one Blocked line.",
     "Truck lab note still uses the dark night-highway header. Next run: look and swap if empty.",
     "Questions block has wide vertical gaps at 1440. Next run: tighten and check at 375."
+   ]
+  },
+  {
+   "episode": 11,
+   "day": "2026-11-30",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Stale crawl found on all five owning pages; indexing requested",
+    "One fix per locked term in one commit",
+    "Questions spacing fixed with one line",
+    "Deploy green first try"
+   ],
+   "not_good": [
+    "Locked terms still absent. Next run: read Last crawl on the five owning pages; no second request before 7 Dec.",
+    "Next run (Tue 1 Dec): write the 'What is sovereign AI hardware?' note.",
+    "Next run: Rich Results Test on /hardware/ and /solutions/airgap/.",
+    "Bing Webmaster Tools signed out. Next run: re-check.",
+    "Registrar signed out. Next run: re-check, then SES DKIM and switch sender.",
+    "GA4 not read. Next run: read 7 days.",
+    "Two design changes in one run. Next run: one."
    ]
   }
  ],

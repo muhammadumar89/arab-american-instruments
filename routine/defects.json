@@ -160,5 +160,32 @@
   "state": "fixed",
   "day": "2026-11-29",
   "note": "telematics and Vehicle Interface Module film headers read as an empty black panel; clips changed to mojave-hwy and truck-desert, 22ad629; raw/shots/2026-11-29/after-telematics-1440.png"
+ },
+ {
+  "id": "faq-item-gap",
+  "page": "",
+  "defect": "questions block rows 48 to 88px too far apart at every width; .faqgrid .faq{padding:0}, d7cfd7b; raw/shots/2026-11-30/faq-before-after-1440.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-11-30",
+  "note": "questions block rows 48 to 88px too far apart at every width; .faqgrid .faq{padding:0}, d7cfd7b; raw/shots/2026-11-30/faq-before-after-1440.png"
+ },
+ {
+  "id": "truck-note-header-black",
+  "page": "",
+  "defect": "truck lab note header read as an empty black panel; clip changed to truck-desert, d7cfd7b; raw/shots/2026-11-30/after-sheet.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-11-30",
+  "note": "truck lab note header read as an empty black panel; clip changed to truck-desert, d7cfd7b; raw/shots/2026-11-30/after-sheet.png"
+ },
+ {
+  "id": "owning-pages-stale-crawl",
+  "page": "",
+  "defect": "30 Nov: Google's copy of all five owning pages dated 20 to 25 Nov, before most term work; indexing requested for all five 30 Nov; next run read Last crawl again, do not request again before 7 Dec",
+  "fix": "",
+  "state": "open",
+  "day": "2026-11-30",
+  "note": "30 Nov: Google's copy of all five owning pages dated 20 to 25 Nov, before most term work; indexing requested for all five 30 Nov; next run read Last crawl again, do not request again before 7 Dec"
  }
 ]

@@ -18,10 +18,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "commit": "84991cb",
-    "what": "question heading in the term's words with a short table under the hero of the owning page",
+    "commit": "d7cfd7b",
+    "what": "Questions block on /hardware/: four answers in the term's words, FAQPage data, link to the air gap page",
     "clicks_at_fix": 0,
-    "day": "2026-11-25"
+    "day": "2026-11-30"
    },
    "status": "open"
   },
@@ -31,10 +31,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "commit": "84991cb",
-    "what": "question heading in the term's words with a short table under the hero of the owning page",
+    "commit": "d7cfd7b",
+    "what": "Questions block on /products/: four answers in the term's words, FAQPage data, link to the air gap page",
     "clicks_at_fix": 0,
-    "day": "2026-11-25"
+    "day": "2026-11-30"
    },
    "status": "open"
   },
@@ -44,10 +44,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "commit": "22ad629",
-    "what": "questions block in the term words on /solutions/airgap/ (four answers, FAQPage data, link to the note), against the definition page that leads page 1",
+    "commit": "d7cfd7b",
+    "what": "two more questions on /solutions/airgap/ in the words of new Search Console queries (software, private cloud); indexing requested, Google's copy dated 20 Nov",
     "clicks_at_fix": 0,
-    "day": "2026-11-29"
+    "day": "2026-11-30"
    },
    "status": "open"
   },
@@ -57,10 +57,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "commit": "89c448a",
-    "what": "hero lede no longer repeats the answer sentence",
+    "commit": "d7cfd7b",
+    "what": "Questions block on /products/cameras/: four answers in the term's words, FAQPage data, link to the camera note",
     "clicks_at_fix": 0,
-    "day": "2026-11-28"
+    "day": "2026-11-30"
    },
    "status": "open"
   },
@@ -70,10 +70,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "commit": "84991cb",
-    "what": "question heading in the term's words with a short table under the hero of the owning page",
+    "commit": "d7cfd7b",
+    "what": "Questions block on /solutions/sovereignty/: four answers in the term's words, FAQPage data, link to supply chain",
     "clicks_at_fix": 0,
-    "day": "2026-11-25"
+    "day": "2026-11-30"
    },
    "status": "open"
   },
@@ -341,10 +341,10 @@
    "window_days": 28,
    "page": "/solutions/airgap/",
    "last_fix": {
-    "commit": "22ad629",
-    "what": "questions block in the term words on /solutions/airgap/ (four answers, FAQPage data, link to the note), against the definition page that leads page 1",
+    "commit": "d7cfd7b",
+    "what": "two more questions on /solutions/airgap/ in the words of new Search Console queries (software, private cloud); indexing requested, Google's copy dated 20 Nov",
     "clicks_at_fix": 0,
-    "day": "2026-11-29"
+    "day": "2026-11-30"
    }
   },
   {

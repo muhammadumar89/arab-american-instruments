@@ -131,6 +131,30 @@
    "commit": "22ad629",
    "revert": "replace net-cables with control-room in build.py (four places)",
    "episode": 10
+  },
+  {
+   "day": "2026-11-30",
+   "page": "/solutions/airgap/ (every questions block)",
+   "width": "1440",
+   "what": "questions block items lose a stray top padding of 48 to 88px, so rows sit 28px apart",
+   "why": "ep10 feedback: wide vertical gaps; the .faq rule written for the About section also hit each question",
+   "before": "raw/shots/2026-11-30/before-airgap-faq-1440.png, before-airgap-faq-375.png",
+   "after": "raw/shots/2026-11-30/after-airgap-faq-1440.png, after-airgap-faq-375.png, faq-before-after-1440.png",
+   "commit": "d7cfd7b",
+   "revert": "delete the line .faqgrid .faq{padding:0} in assets/site.css",
+   "episode": 11
+  },
+  {
+   "day": "2026-11-30",
+   "page": "/lab/what-a-truck-will-tell-you/",
+   "width": "1440",
+   "what": "note header and card clip changed from night-highway to truck-desert: a truck on a road in daylight",
+   "why": "ep10 feedback: the header read as an empty black panel at 1440 and 375",
+   "before": "raw/shots/2026-11-30/before-truck-note-1440.png, before-truck-note-375.png",
+   "after": "raw/shots/2026-11-30/after-truck-note-1440.png, after-truck-note-375.png, after-sheet.png",
+   "commit": "d7cfd7b",
+   "revert": "set film back to night-highway on the what-a-truck-will-tell-you note in build.py",
+   "episode": 11
   }
  ]
 }
