@@ -293,6 +293,35 @@ INDUSTRIES = [
 
 NOTES = [
     {
+        "slug": "what-is-sovereign-ai-hardware",
+        "title": "What is sovereign AI hardware?",
+        "sub": "Sovereign AI hardware runs its models on the unit, with open weights you host and keys you hold. Four layers decide whether a device qualifies.",
+        "date": "1 Dec 2026",
+        "film": "substation",
+        "body": [
+            ("p", "Sovereign AI hardware is equipment that runs AI models on the unit itself, under the control of the organisation that owns it."),
+            ("p", "Most writing on the subject is about data centres. This note is about the other end: the devices in the field, where the data is first captured."),
+            ("h", "Four layers decide whether AI hardware is sovereign"),
+            ("table", [
+                ["Layer", "The question to ask", "A sovereign answer"],
+                ["The models", "Where do they run, and who holds the weights?", "On the device, as open weights you host"],
+                ["The data", "What leaves the site?", "Only the events and clips you choose"],
+                ["The keys", "Who signs an update?", "You, with keys you hold"],
+                ["The design", "What arrives with the device?", "The design, the parts list and the firmware, handed over whole"],
+            ]),
+            ("h", "Sovereign AI hardware in the data centre and in the field"),
+            ("p", "A sovereign data centre keeps the servers in the country. That settles where the models are trained and hosted."),
+            ("p", "The field is a separate question. In a truck cab, at a gate or along a pipeline, sovereign AI hardware reads the data where it is captured and sends on only what the owner chooses."),
+            ("h", "Where sovereign AI hardware is used"),
+            ("p", "Fleets that keep their video in the country. Energy and water networks that run far from coverage. Ports, crowd routes and closed sites where the data must stay in."),
+            ("p", "Commercial and national buyers ask for the same two things: a device that keeps working alone, and a record that stays theirs."),
+            ("h", "What to ask a supplier of sovereign AI hardware"),
+            ("p", "Ask whether the device still decides with every link down. Ask who can change the model, and whether you can read the weights. Ask what you would hold if the supplier closed tomorrow."),
+            ("p", "When the answers are open weights you host, keys you hold and a design handed over whole, the hardware is sovereign."),
+            ("links", [("Sovereign AI hardware", "/hardware/"), ("Sovereign edge AI", "/solutions/sovereignty/"), ("Edge AI devices", "/products/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI camera", "/products/cameras/")]),
+        ],
+    },
+    {
         "slug": "how-to-choose-an-edge-ai-camera",
         "title": "How to choose an edge AI camera",
         "sub": "Six questions settle whether an edge AI camera fits a truck, a gate or a remote site, and who ends up holding the video.",
@@ -686,9 +715,10 @@ SEO_TITLES = {
     "/lab/what-a-truck-will-tell-you/": "What a Truck Will Tell You: Fleet Vehicle Data",
     "/lab/what-is-air-gapped-ai/": "What Is Air Gapped AI? Models That Never Touch a Public Network",
     "/lab/how-to-choose-an-edge-ai-camera/": "How to Choose an Edge AI Camera: Six Questions to Ask",
+    "/lab/what-is-sovereign-ai-hardware/": "What Is Sovereign AI Hardware? Four Layers You Should Hold",
 }
 # Lab notes that serve as stepping stones to a locked term: each is shown on the term's owning page and links back to it.
-LAB_FOR = {"/products/cameras/": ["how-to-choose-an-edge-ai-camera"]}
+LAB_FOR = {"/products/cameras/": ["how-to-choose-an-edge-ai-camera"], "/hardware/": ["what-is-sovereign-ai-hardware"]}
 # One sentence under the H1 of each locked term's owning page that answers the term in its own words (routine/locked.json).
 ANSWERS = {
     "/hardware/": "Sovereign AI hardware is a device that runs its vision and language models on the unit, with open weights you host and keys you hold.",
@@ -1156,6 +1186,11 @@ def products():
     page("/products/", "Products", "Arab American Instruments products: vision at the edge, vehicle telematics, people in the field, air gapped links, and the self hosted Command platform.", head + jump + term_qa("/products/") + secs + own_strip() + term_faq("/products/") + cta(), "/products/", ld=ld_faq("/products/"))
 
 
+def lab_section(path):
+    slugs = LAB_FOR.get(path, [])
+    return f'<section class="cards"><div class="wrap"><div class="head">{label("Design Lab")}<h2>Read before you choose.</h2><a class="btn ghost" href="{u("/lab/")}">All notes</a></div><div class="grid3">{"".join(note_card(n) for n in NOTES if n["slug"] in slugs)}</div></div></section>' if slugs else ""
+
+
 def category_page(c):
     head = film_head(c["film"], f"Products · {c['name']}", e(c["name"]), c["title"], e(c["body"]), f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}{pill(u("/hardware/"), "All hardware")}</div>', path=f"/products/{c['slug']}/")
     if c["devices"]:
@@ -1168,8 +1203,7 @@ def category_page(c):
     solsec = f'<section class="cards"><div class="wrap"><div class="head">{label("Solutions")}<h2>What it is for.</h2></div><div class="grid3">{sols}</div></div></section>'
     others = "".join(cat_card(o) for o in CATEGORIES if o["slug"] != c["slug"])
     more = f'<section class="cards"><div class="wrap"><div class="head">{label("The rest of the stack")}<h2>Works with</h2></div><div class="grid4">{others}</div></div></section>'
-    slugs = LAB_FOR.get(f"/products/{c['slug']}/", [])
-    labsec = f'<section class="cards"><div class="wrap"><div class="head">{label("Design Lab")}<h2>Read before you choose.</h2><a class="btn ghost" href="{u("/lab/")}">All notes</a></div><div class="grid3">{"".join(note_card(n) for n in NOTES if n["slug"] in slugs)}</div></div></section>' if slugs else ""
+    labsec = lab_section(f"/products/{c['slug']}/")
     page(f"/products/{c['slug']}/", c["name"], c["tag"], head + term_qa(f"/products/{c['slug']}/") + devsec + labsec + solsec + own_strip() + more + term_faq(f"/products/{c['slug']}/") + cta(), "/products/", ld=ld_faq(f"/products/{c['slug']}/"))
 
 
@@ -1186,7 +1220,7 @@ def hardware():
     table = f'<section class="hwtable"><div class="wrap"><div class="tw"><table class="data"><thead><tr><th>Device</th><th>Category</th><th>At a glance</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>'
     cards = "".join(product_card(p) for p in PRODUCTS)
     grid = f'<section class="cards"><div class="wrap"><div class="grid3">{cards}</div></div></section>'
-    page("/hardware/", "All hardware", "Every Arab American Instruments device at a glance.", head + term_qa("/hardware/") + table + grid + own_strip() + term_faq("/hardware/") + cta(), "/products/", ld=ld_faq("/hardware/"))
+    page("/hardware/", "All hardware", "Every Arab American Instruments device at a glance.", head + term_qa("/hardware/") + table + grid + lab_section("/hardware/") + own_strip() + term_faq("/hardware/") + cta(), "/products/", ld=ld_faq("/hardware/"))
 
 
 def product_page(p):

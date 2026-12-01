@@ -187,5 +187,14 @@
   "state": "open",
   "day": "2026-11-30",
   "note": "30 Nov: Google's copy of all five owning pages dated 20 to 25 Nov, before most term work; indexing requested for all five 30 Nov; next run read Last crawl again, do not request again before 7 Dec"
+ },
+ {
+  "id": "phero-kicker-grey",
+  "page": "",
+  "defect": "film header kicker (grey 12px label) over bright footage reads under 4.5:1 at 375 and 1440; seen on the new sovereign AI hardware note and /solutions/coverage/",
+  "fix": "",
+  "state": "open",
+  "day": "2026-12-01",
+  "note": "film header kicker (grey 12px label) over bright footage reads under 4.5:1 at 375 and 1440; seen on the new sovereign AI hardware note and /solutions/coverage/"
  }
 ]

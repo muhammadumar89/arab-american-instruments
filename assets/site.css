@@ -391,3 +391,4 @@ form button[disabled]{opacity:.6;cursor:default}
 .faq a{color:#fff;border-bottom:1px solid currentColor}
 .faqgrid .faq{padding:0}
 @media(max-width:600px){.faqgrid{grid-template-columns:1fr;gap:24px}}
+.banner.phero .label{color:rgba(255,255,255,.86);text-shadow:0 1px 2px rgba(1,1,1,.6)}
