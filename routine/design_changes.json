@@ -155,6 +155,18 @@
    "commit": "d7cfd7b",
    "revert": "set film back to night-highway on the what-a-truck-will-tell-you note in build.py",
    "episode": 11
+  },
+  {
+   "page": "every film header (seen on /lab/what-is-sovereign-ai-hardware/ and /solutions/coverage/)",
+   "width": "375",
+   "what": "film header kicker label goes from grey to white at 86 percent with a soft shadow",
+   "why": "defect phero-kicker-grey: the grey 12px kicker over bright footage read under 4.5:1 at 375 and 1440",
+   "before": "raw/shots/2026-12-01/before-kicker-375.png, before-kicker-1440.png",
+   "after": "raw/shots/2026-12-01/after-kicker-375.png, after-kicker-1440.png, kicker-before-after-375.png, after-coverage-375.png",
+   "commit": "263b025",
+   "revert": "delete the last line of assets/site.css (.banner.phero .label{...})",
+   "episode": 12,
+   "day": "2026-12-01"
   }
  ]
 }

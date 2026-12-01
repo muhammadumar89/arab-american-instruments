@@ -184,17 +184,17 @@
   "page": "",
   "defect": "30 Nov: Google's copy of all five owning pages dated 20 to 25 Nov, before most term work; indexing requested for all five 30 Nov; next run read Last crawl again, do not request again before 7 Dec",
   "fix": "",
-  "state": "open",
-  "day": "2026-11-30",
-  "note": "30 Nov: Google's copy of all five owning pages dated 20 to 25 Nov, before most term work; indexing requested for all five 30 Nov; next run read Last crawl again, do not request again before 7 Dec"
+  "state": "fixed",
+  "day": "2026-12-01",
+  "note": "1 Dec: URL Inspection shows all five owning pages recrawled 30 Nov 09:45 to 09:51; positions to be read from 2 Dec; no new request before 7 Dec"
  },
  {
   "id": "phero-kicker-grey",
   "page": "",
   "defect": "film header kicker (grey 12px label) over bright footage reads under 4.5:1 at 375 and 1440; seen on the new sovereign AI hardware note and /solutions/coverage/",
   "fix": "",
-  "state": "open",
+  "state": "fixed",
   "day": "2026-12-01",
-  "note": "film header kicker (grey 12px label) over bright footage reads under 4.5:1 at 375 and 1440; seen on the new sovereign AI hardware note and /solutions/coverage/"
+  "note": "kicker white 86 percent with shadow on every film header, 263b025; raw/shots/2026-12-01/kicker-before-after-375.png"
  }
 ]

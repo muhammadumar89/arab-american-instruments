@@ -720,6 +720,91 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 11 (Monday). Brand 1; five locked terms absent from top 30. GSC 28d: 1 click, 51 impressions (+11), position 28.6. All five owning pages last crawled 20 to 25 Nov; indexing requested. Shipped d7cfd7b: Questions blocks on four owning pages, two more air gap questions, questions spacing fixed, truck note header in daylight. Links 0. Reward 3."
+  },
+  {
+   "episode": 12,
+   "day": "2026-12-01",
+   "run_id": "aai-site-daily-2026-12-01",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 60,
+     "position": 28.6,
+     "window": "28d",
+     "note": "same 15 queries as 30 Nov, 22 pages; home 16 impressions at 2.5; air gapped ai still 88; URL Inspection: all five owning pages recrawled 30 Nov 09:45 to 09:51, so Google now holds the term work; positions not yet moved; Rich Results Test on /hardware/ and /solutions/airgap/: crawled, Breadcrumbs valid, no error, FAQ not listed as a result type; live JSON-LD parses (FAQPage 4 and 6 questions)"
+    },
+    "links": "gsc external 0, bing null (Webmaster Tools signed out), github mentions 0, earned 0",
+    "design": "film header kicker label white 86 percent with shadow on every film header; 263b025",
+    "inbound": "Lambda aai-deployment-request log: 0 requests in the last day; GA4 last 7 days: 4 active users, 5 views, 18 events, 0 key events",
+    "ai_citations": null
+   },
+   "defects": [
+    "phero-kicker-grey fixed 263b025",
+    "owning-pages-stale-crawl fixed: all five recrawled 30 Nov",
+    "coverage hero clip (military-exercise) shows soldiers and vehicles; copy is clean; watch, replace with a field clip when a clean one is gated",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Lab note 'What is sovereign AI hardware?' published at /lab/what-is-sovereign-ai-hardware/, shown on /hardware/ in a Design Lab block, linking to all five owning pages in the terms' words",
+     "why": "ep11 feedback (Tuesday note); page 1 for the term is chip and server makers, nobody answers the question for devices in the field",
+     "revert": "delete the NOTES entry, its SEO_TITLES line and the /hardware/ key in LAB_FOR in build.py, or git revert 263b025"
+    },
+    {
+     "what": "Cover for the note is the substation clip already on the site",
+     "why": "already gated, no new footage needed; real energy site matches the buyers named in the note",
+     "revert": "change film on the note in build.py"
+    },
+    {
+     "what": "The four other owning pages were not edited; each got one internal link in its term's words from the new note",
+     "why": "Google recrawled all five only yesterday; another on page change before positions are read would blur what worked",
+     "revert": "remove the links tuple from the note"
+    },
+    {
+     "what": "Film header kicker label made white on every film header",
+     "why": "grey 12px label over bright footage read under 4.5:1 on the new note and on coverage, at 375 and 1440; wording untouched",
+     "revert": "delete the last line of assets/site.css"
+    },
+    {
+     "what": "FAQPage data left as is",
+     "why": "Rich Results Test shows no error on either page; it does not list FAQ as a result type, and the live JSON-LD parses",
+     "revert": "none"
+    },
+    {
+     "what": "IndexNow sent for the new note, /hardware/ and /lab/ (200); no Google indexing request",
+     "why": "new URL rule; owning pages were requested 30 Nov (7 day rule)",
+     "revert": "none"
+    },
+    {
+     "what": "Search Console pick /products/workforce/ not worked",
+     "why": "its 8 impressions come from one off topic query",
+     "revert": "none"
+    },
+    {
+     "what": "Screenshots by routine/shot.sh from a scratch copy",
+     "why": "the preview pane was declined in this unattended run",
+     "revert": "none"
+    }
+   ],
+   "feedback_applied": [
+    "f8d210fe-b57d-45a7-b39e-b2b5d2c45316"
+   ],
+   "lessons_added": [
+    "[ep12 2026-12-01] The Rich Results Test lists only Breadcrumbs on pages that carry valid FAQPage data, so it cannot prove or fail FAQ markup: check FAQ data by fetching the live page and parsing each JSON-LD block (type and question count); and positions lag a recrawl, so the day after a recrawl read Last crawl and the Search Console data end date before judging any term."
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 12 (Tuesday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: 1 click, 60 impressions (+9), position 28.6 (unchanged). URL Inspection: all five owning pages were recrawled on 30 Nov, so Google now holds the term work; positions have not moved yet. Shipped 263b025, live, deploy green first try: lab note 'What is sovereign AI hardware?' (four layer table, shown on /hardware/, links to all five owning pages); film header kicker reads white over bright footage (before and after at 375 and 1440). Rich Results Test on /hardware/ and /solutions/airgap/: no error. GA4 7 days: 4 users, 5 views. Form log: 0 requests. Links: 0 external. Rotation read at both widths: home, compliance, coverage. Bing Webmaster Tools and the domain registrar signed out. Reward 3."
   }
  ],
  "feedback": [
@@ -946,6 +1031,27 @@
     "Registrar signed out. Next run: re-check, then SES DKIM and switch sender.",
     "GA4 not read. Next run: read 7 days.",
     "Two design changes in one run. Next run: one."
+   ]
+  },
+  {
+   "episode": 12,
+   "day": "2026-12-01",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Tuesday lab note shipped on the day, on an already gated clip, gate passed first try",
+    "Confirmed Google recrawled all five owning pages the day after the indexing requests",
+    "One design change only, proven before and after at 375 and 1440",
+    "Deploy green first try, live check and IndexNow done before the ledgers",
+    "GA4 and the form log both read into inbound"
+   ],
+   "not_good": [
+    "The five locked terms are still absent from the Google top 30 after the recrawl. Next run: read each term's position and its Search Console row; if air gapped ai has moved from 88, note which change preceded it; no indexing request before 7 Dec.",
+    "The four other owning pages got only an internal link today. Next run: one on page improvement for the term with the best Search Console signal (air gapped AI), read against today's page 1 leaders h2o.ai and domino.ai.",
+    "The coverage hero clip shows soldiers and vehicles, which sits badly beside the commercial and national buyers rule. Next run: gate a field clip already on the site (desert-aerial, oasis-road or radio-site) and swap it in if it reads clean at both widths.",
+    "Bing Webmaster Tools is still signed out. Next run: re-check; read Backlinks the first day it is signed in.",
+    "The domain registrar is still signed out, so form mail is still sent from noreply@codeatoms.ai. Next run: re-check; if signed in, create the SES identity and add the three DKIM records.",
+    "Saturday 5 Dec is the citation check. That run: all 12 questions on every engine, and re-ask the three brand questions on Claude web search."
    ]
   }
  ],
