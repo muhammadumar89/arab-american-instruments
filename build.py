@@ -563,7 +563,7 @@ SOLUTIONS = [
         "industries": ["Fleets and logistics", "Agriculture and water", "Energy and pipelines"],
     },
     {
-        "slug": "coverage", "name": "Coverage Off the Network", "film": "military-exercise",
+        "slug": "coverage", "name": "Coverage Off the Network", "film": "desert-aerial",
         "tag": "Keep working where there is no signal",
         "title": "The desert, the sea and the closed site, all covered.",
         "body": "Devices store everything with no signal and send it when a link returns. Bands reach hubs, hubs reach vehicles, relays pass messages pole to pole, and one uplink reaches out by cellular, satellite or microwave.",
@@ -765,6 +765,16 @@ TERM_QA = {
         ["The signing keys", "An update reaches a unit only when you approve it"],
         ["The data", "Events and video stay on your servers"],
     ]),
+}
+TERM_CMP = {
+    "/solutions/airgap/": ("Air gapped AI, on premises AI and cloud AI compared", "The three differ in one thing: whether a path to a public network exists.", [
+        ["Question", "Cloud AI", "On premises AI", "Air gapped AI"],
+        ["Where the models run", "On a provider's servers", "On your servers", "On your devices and your servers"],
+        ["Path to a public network", "Always", "Usually, for updates and support", "None"],
+        ["How updates arrive", "Pushed by the provider", "Downloaded over a link", "Carried in and signed by you"],
+        ["What happens with every link down", "The service stops", "The site keeps working", "Every device keeps working"],
+        ["Who holds the data", "The provider", "You", "You, inside one perimeter"],
+    ], ("How sovereign edge AI puts the keys in your hands", "/solutions/sovereignty/")),
 }
 TERM_FAQ = {
     "/solutions/airgap/": ("Questions about air gapped AI", [
@@ -1024,6 +1034,13 @@ def data_table(rows):
     return f'<div class="tw"><table class="data"><thead><tr>{hd}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+def term_cmp(path):
+    if path not in TERM_CMP:
+        return ""
+    h, a, rows, l = TERM_CMP[path]
+    return f'<section class="hwtable termqa"><div class="wrap"><h2>{e(h)}</h2><p class="lede">{e(a)}</p>{data_table(rows)}<p class="lede"><a href="{u(l[1])}">{e(l[0])}</a></p></div></section>'
+
+
 def term_qa(path):
     if path not in TERM_QA:
         return ""
@@ -1279,6 +1296,7 @@ def solution_page(s):
         + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Industries")}<h2>Where it runs.</h2></div><div class="grid3">{inds}</div></div></section>'
+        + term_cmp(f"/solutions/{s['slug']}/")
         + term_faq(f"/solutions/{s['slug']}/")
         + cta()
     )

@@ -1081,7 +1081,9 @@
   "/products/workforce/": "2026-11-30",
   "/solutions/airgap/": "2026-11-30",
   "/solutions/compliance/": "2026-12-01",
-  "/solutions/coverage/": "2026-12-01"
+  "/solutions/coverage/": "2026-12-01",
+  "/lab/what-is-sovereign-ai-hardware/": "2026-12-02",
+  "/solutions/efficiency/": "2026-12-02"
  },
  "backlog": {
   "gsc-bing": {
