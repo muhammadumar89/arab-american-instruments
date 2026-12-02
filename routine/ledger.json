@@ -805,6 +805,85 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 12 (Tuesday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: 1 click, 60 impressions (+9), position 28.6 (unchanged). URL Inspection: all five owning pages were recrawled on 30 Nov, so Google now holds the term work; positions have not moved yet. Shipped 263b025, live, deploy green first try: lab note 'What is sovereign AI hardware?' (four layer table, shown on /hardware/, links to all five owning pages); film header kicker reads white over bright footage (before and after at 375 and 1440). Rich Results Test on /hardware/ and /solutions/airgap/: no error. GA4 7 days: 4 users, 5 views. Form log: 0 requests. Links: 0 external. Rotation read at both widths: home, compliance, coverage. Bing Webmaster Tools and the domain registrar signed out. Reward 3."
+  },
+  {
+   "episode": 13,
+   "day": "2026-12-02",
+   "run_id": "aai-site-daily-2026-12-02",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "air gapped AI": null,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 60,
+     "position": 28.6,
+     "window": "28d",
+     "note": "identical to 1 Dec: data still ends 29 Nov, one day before the 30 Nov recrawl, so no position can yet reflect the term work; same 15 queries; air gapped ai still 88; URL Inspection and GA4 not read today"
+    },
+    "links": "gsc external 0, bing null (Webmaster Tools signed out), github mentions 0, earned 0",
+    "design": "coverage film header shows open desert where it showed soldiers and vehicles; b27cbfe",
+    "ai_citations": null,
+    "inbound": "Lambda aai-deployment-request log: 0 requests in the last day; GA4 not read today"
+   },
+   "defects": [
+    "coverage-hero-soldiers fixed b27cbfe",
+    "gov-tile-soldiers open: Government and critical sites industry tile still uses the military-exercise clip (home, /industries/, air gap and sovereignty pages)",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Comparison table 'Air gapped AI, on premises AI and cloud AI compared' added to /solutions/airgap/ below the industries block, with a link to /solutions/sovereignty/ in the words sovereign edge AI",
+     "why": "ep12 feedback; the page 1 leader h2o.ai carries an air gapped vs on premises vs sovereign section and our owning page had none; title, H1 and first screen untouched",
+     "revert": "delete TERM_CMP and the term_cmp call in build.py, or git revert b27cbfe"
+    },
+    {
+     "what": "Coverage film header clip changed from military-exercise to desert-aerial",
+     "why": "ep12 feedback; desert-aerial is already on the site, gated today on a frame every two seconds: open desert, no people, vehicles or signs",
+     "revert": "set film back to military-exercise on the coverage solution in build.py"
+    },
+    {
+     "what": "The Government and critical sites industry tile was left on the military-exercise clip today and logged as defect gov-tile-soldiers",
+     "why": "one design change a run; desert-aerial already sits on the tile beside it, so a different clean clip has to be gated first",
+     "revert": "none"
+    },
+    {
+     "what": "The four other owning pages were not edited; sovereign edge AI got one internal link in its own words from the air gap page",
+     "why": "Search Console data ends 29 Nov, before the 30 Nov recrawl; a second on page change now would blur what the first one did",
+     "revert": "remove the link tuple from TERM_CMP"
+    },
+    {
+     "what": "IndexNow sent for /solutions/airgap/ and /solutions/coverage/ (200); no Google indexing request",
+     "why": "owning pages were requested 30 Nov (7 day rule)",
+     "revert": "none"
+    },
+    {
+     "what": "Search Console pick /products/workforce/ not worked",
+     "why": "its 8 impressions come from one off topic query",
+     "revert": "none"
+    },
+    {
+     "what": "Screenshots by routine/shot.sh from scratch copies",
+     "why": "the preview pane was declined in this unattended run",
+     "revert": "none"
+    }
+   ],
+   "feedback_applied": [
+    "4badcf04-7268-41b6-8d9b-ff42b15ac14c"
+   ],
+   "lessons_added": [
+    "[ep13 2026-12-02] Search Console data ends three days back, so a recrawl on day N cannot show in Queries before day N+3: compare the chart's last date with the recrawl date before reading any position as a verdict; and Chrome refuses a script result that carries a URL with a query string, so return hostnames and paths, never location.href."
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 13 (Wednesday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: 1 click, 60 impressions, position 28.6, all unchanged because the data still ends 29 Nov, a day before Google recrawled the owning pages. Shipped b27cbfe, live, deploy green first try: comparison table on /solutions/airgap/ (air gapped AI against on premises AI and cloud AI, the section the page 1 leader carries) with a link to sovereign edge AI; coverage header now shows open desert where it showed soldiers and vehicles (before and after at 1440 and 375). Rotation read at both widths: home, sovereign AI hardware note, efficiency; one new defect, the Government and critical sites tile still uses the soldiers clip. Form log: 0 requests. Links: 0 external. Bing Webmaster Tools and the domain registrar signed out. Reward 3."
   }
  ],
  "feedback": [
@@ -1049,6 +1128,27 @@
     "The five locked terms are still absent from the Google top 30 after the recrawl. Next run: read each term's position and its Search Console row; if air gapped ai has moved from 88, note which change preceded it; no indexing request before 7 Dec.",
     "The four other owning pages got only an internal link today. Next run: one on page improvement for the term with the best Search Console signal (air gapped AI), read against today's page 1 leaders h2o.ai and domino.ai.",
     "The coverage hero clip shows soldiers and vehicles, which sits badly beside the commercial and national buyers rule. Next run: gate a field clip already on the site (desert-aerial, oasis-road or radio-site) and swap it in if it reads clean at both widths.",
+    "Bing Webmaster Tools is still signed out. Next run: re-check; read Backlinks the first day it is signed in.",
+    "The domain registrar is still signed out, so form mail is still sent from noreply@codeatoms.ai. Next run: re-check; if signed in, create the SES identity and add the three DKIM records.",
+    "Saturday 5 Dec is the citation check. That run: all 12 questions on every engine, and re-ask the three brand questions on Claude web search."
+   ]
+  },
+  {
+   "episode": 13,
+   "day": "2026-12-02",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Both ep12 fix lines shipped: air gap comparison table and the coverage clip",
+    "Clip gated on a frame every two seconds before the swap; before and after at 1440 and 375",
+    "Deploy green first try, live check and IndexNow done before the ledgers",
+    "Held the four other owning pages until Search Console data passes the recrawl date"
+   ],
+   "not_good": [
+    "The five locked terms are still absent from the Google top 30 and Search Console data still ends 29 Nov. Next run: read the chart's last date first; once it reaches 30 Nov or later, read each owning page's row and judge the term work; no indexing request before 7 Dec.",
+    "The Government and critical sites industry tile still shows soldiers and an armed vehicle (defect gov-tile-soldiers). Next run: gate a closed site clip with no people and swap it in INDUSTRIES, with before and after at 375.",
+    "GA4 and URL Inspection were not read today. Next run: read GA4 7 days into inbound and Last crawl on /solutions/airgap/.",
+    "Four owning pages had no on page change for two runs. Next run: if Search Console data covers 30 Nov, pick the one with the best signal and make one change against its page 1 leader.",
     "Bing Webmaster Tools is still signed out. Next run: re-check; read Backlinks the first day it is signed in.",
     "The domain registrar is still signed out, so form mail is still sent from noreply@codeatoms.ai. Next run: re-check; if signed in, create the SES identity and add the three DKIM records.",
     "Saturday 5 Dec is the citation check. That run: all 12 questions on every engine, and re-ask the three brand questions on Claude web search."

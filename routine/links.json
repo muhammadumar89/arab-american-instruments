@@ -116,6 +116,17 @@
    "bing": null,
    "github_mentions": 0,
    "note": "Bing Webmaster Tools signed out"
+  },
+  {
+   "day": "2026-12-02",
+   "gsc": {
+    "external_links": 0,
+    "sites": []
+   },
+   "bing": null,
+   "github_mentions": 0,
+   "github_repos": [],
+   "note": "Search Console Links: external 0, no linking sites; Bing Webmaster Tools signed out"
   }
  ]
 }

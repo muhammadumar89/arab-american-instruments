@@ -167,6 +167,18 @@
    "revert": "delete the last line of assets/site.css (.banner.phero .label{...})",
    "episode": 12,
    "day": "2026-12-01"
+  },
+  {
+   "day": "2026-12-02",
+   "page": "/solutions/coverage/",
+   "width": "1440",
+   "what": "film header clip changed from military-exercise to desert-aerial: open desert under a wide sky, no people or vehicles",
+   "why": "ep12 feedback: the header showed soldiers and vehicles, which sits badly beside the commercial and national buyers rule",
+   "before": "raw/shots/2026-12-02/before-coverage-desktop.png, before-coverage-phone.png",
+   "after": "raw/shots/2026-12-02/after-coverage-desktop.png, after-coverage-phone.png, coverage-before-after-desktop.png, coverage-before-after-phone.png",
+   "commit": "b27cbfe",
+   "revert": "in build.py set film back to military-exercise on the coverage solution, or git revert b27cbfe",
+   "episode": 13
   }
  ]
 }

@@ -196,5 +196,23 @@
   "state": "fixed",
   "day": "2026-12-01",
   "note": "kicker white 86 percent with shadow on every film header, 263b025; raw/shots/2026-12-01/kicker-before-after-375.png"
+ },
+ {
+  "id": "coverage-hero-soldiers",
+  "page": "",
+  "defect": "coverage film header showed soldiers and vehicles; clip changed to desert-aerial, b27cbfe; raw/shots/2026-12-02/coverage-before-after-desktop.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-02",
+  "note": "coverage film header showed soldiers and vehicles; clip changed to desert-aerial, b27cbfe; raw/shots/2026-12-02/coverage-before-after-desktop.png"
+ },
+ {
+  "id": "gov-tile-soldiers",
+  "page": "",
+  "defect": "Government and critical sites industry tile (home, /industries/, air gap and sovereignty pages) still uses military-exercise: soldiers and an armed vehicle read clearly at 375; next run gate a closed site clip with no people (gate, fence line, substation yard) and swap it in INDUSTRIES",
+  "fix": "",
+  "state": "open",
+  "day": "2026-12-02",
+  "note": "Government and critical sites industry tile (home, /industries/, air gap and sovereignty pages) still uses military-exercise: soldiers and an armed vehicle read clearly at 375; next run gate a closed site clip with no people (gate, fence line, substation yard) and swap it in INDUSTRIES"
  }
 ]
