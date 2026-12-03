@@ -1183,7 +1183,9 @@
   "/solutions/compliance/": "2026-12-01",
   "/solutions/coverage/": "2026-12-01",
   "/lab/what-is-sovereign-ai-hardware/": "2026-12-02",
-  "/solutions/efficiency/": "2026-12-02"
+  "/solutions/efficiency/": "2026-12-02",
+  "/solutions/": "2026-12-03",
+  "/solutions/safety/": "2026-12-03"
  },
  "backlog": {
   "gsc-bing": {

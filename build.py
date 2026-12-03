@@ -285,7 +285,7 @@ INDUSTRIES = [
     ("Energy and pipelines", "pumpjacks-desert", "Sensing and control on wells, valves and lines, on links you own.", ["solar-relay", "vehicle-interface-module"]),
     ("Utilities and grid", "substation", "Monitoring and control near the equipment, isolated from the public internet.", []),
     ("Agriculture and water", "irrigation", "Low power sensing and pump control across fields and wells.", ["solar-relay"]),
-    ("Government and critical sites", "military-exercise", "Vehicles, people and sites that must run inside a perimeter, on air gapped links, with hardware you can audit part by part.", ["fleet-vision-unit", "field-band", "patrol-gateway", "solar-relay"]),
+    ("Government and critical sites", "cams-sunset", "Vehicles, people and sites that must run inside a perimeter, on air gapped links, with hardware you can audit part by part.", ["fleet-vision-unit", "field-band", "patrol-gateway", "solar-relay"]),
     ("Remote and closed sites", "desert-aerial", "Border, camp and range sites where nothing may leave the perimeter.", ["patrol-gateway", "guide-hub"]),
     ("Telecom and satellite", "cell-tower", "Edge radios, relays and terminals for networks that must keep running.", ["solar-relay", "patrol-gateway"]),
     ("Ports and supply chain", "harbor-night", "Tracking and sensing for yards, terminals and the trucks that serve them.", ["fleet-vision-unit"]),
@@ -775,6 +775,14 @@ TERM_CMP = {
         ["What happens with every link down", "The service stops", "The site keeps working", "Every device keeps working"],
         ["Who holds the data", "The provider", "You", "You, inside one perimeter"],
     ], ("How sovereign edge AI puts the keys in your hands", "/solutions/sovereignty/")),
+    "/products/cameras/": ("Where an edge AI camera is used", "The camera is the same idea everywhere. What changes is what the model is asked to find.", [
+        ["Where", "What the edge AI camera watches", "Device"],
+        ["Truck and bus cabs", "The driver and the road ahead, day and night", "Fleet Vision Unit"],
+        ["Gates and loading bays", "People and vehicles in zones you draw, and plates at close range", "Site Camera"],
+        ["Yards, ports and depots", "Movement in restricted areas at any hour", "Site Camera"],
+        ["Work sites", "Safety vests and helmets", "Site Camera"],
+        ["Perimeter lines far from mains power", "People and vehicles at the line, with the video kept on the unit", "Site Camera"],
+    ], ("See how edge AI cameras lower safety risk", "/solutions/safety/")),
 }
 TERM_FAQ = {
     "/solutions/airgap/": ("Questions about air gapped AI", [
@@ -1221,7 +1229,7 @@ def category_page(c):
     others = "".join(cat_card(o) for o in CATEGORIES if o["slug"] != c["slug"])
     more = f'<section class="cards"><div class="wrap"><div class="head">{label("The rest of the stack")}<h2>Works with</h2></div><div class="grid4">{others}</div></div></section>'
     labsec = lab_section(f"/products/{c['slug']}/")
-    page(f"/products/{c['slug']}/", c["name"], c["tag"], head + term_qa(f"/products/{c['slug']}/") + devsec + labsec + solsec + own_strip() + more + term_faq(f"/products/{c['slug']}/") + cta(), "/products/", ld=ld_faq(f"/products/{c['slug']}/"))
+    page(f"/products/{c['slug']}/", c["name"], c["tag"], head + term_qa(f"/products/{c['slug']}/") + devsec + labsec + solsec + term_cmp(f"/products/{c['slug']}/") + own_strip() + more + term_faq(f"/products/{c['slug']}/") + cta(), "/products/", ld=ld_faq(f"/products/{c['slug']}/"))
 
 
 def hardware():
