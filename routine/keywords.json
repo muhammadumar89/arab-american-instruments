@@ -57,10 +57,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "commit": "263b025",
-    "what": "internal link in the term words from the new sovereign AI hardware lab note to the owning page; page itself untouched (recrawled 30 Nov)",
+    "commit": "50dea55",
+    "what": "Where an edge AI camera is used table (five settings, what the camera watches, device) added below the solutions block, linked to /solutions/safety/; the page 1 leader carries application cases by industry and our page had none; title, H1 and first screen untouched",
     "clicks_at_fix": 0,
-    "day": "2026-12-01"
+    "day": "2026-12-03"
    },
    "status": "open"
   },
@@ -91,19 +91,19 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/",
    "page": "/",
    "clicks": 1,
-   "impressions": 16,
+   "impressions": 17,
    "position": 2.5,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/solutions/",
@@ -115,7 +115,7 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/build/",
@@ -127,19 +127,19 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/about/",
    "page": "/about/",
    "clicks": 0,
-   "impressions": 4,
-   "position": 3.0,
+   "impressions": 6,
+   "position": 14.3,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/products/command/",
@@ -151,7 +151,7 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/solutions/airgap/",
@@ -163,7 +163,7 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/supply-chain/",
@@ -175,7 +175,7 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/products/cameras/",
@@ -187,7 +187,7 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/solutions/efficiency/",
@@ -199,7 +199,7 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/solutions/compliance/",
@@ -211,7 +211,7 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "arabic equipment for remote workers",
@@ -223,7 +223,7 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "what is an avi truck",
@@ -235,7 +235,7 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "technical option saudi arabia ai telematics",
@@ -247,7 +247,7 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/products/workforce/",
@@ -259,19 +259,19 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/hardware/guide-hub/",
    "page": "/hardware/guide-hub/",
    "clicks": 0,
-   "impressions": 4,
-   "position": 8.3,
+   "impressions": 5,
+   "position": 8.0,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/lab/what-a-truck-will-tell-you/",
@@ -283,7 +283,7 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/products/telematics/",
@@ -295,7 +295,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "pilot vehicle interface",
@@ -307,7 +307,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "vehicle gateway module",
@@ -319,7 +319,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "avi trucks",
@@ -331,7 +331,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "air gapped ai",
@@ -349,7 +349,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "air-gapped ai",
@@ -361,7 +361,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/about",
@@ -373,7 +373,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/hardware/vehicle-interface-module/",
@@ -385,19 +385,19 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/lab/what-is-air-gapped-ai/",
    "page": "/lab/what-is-air-gapped-ai/",
    "clicks": 0,
-   "impressions": 10,
-   "position": 58.8,
+   "impressions": 11,
+   "position": 60.5,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-29",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "vehicle interface module",
@@ -409,7 +409,7 @@
   },
   {
    "first_seen": "2026-11-29",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "vehicle control interface",
@@ -421,7 +421,7 @@
   },
   {
    "first_seen": "2026-11-29",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "airgapai",
@@ -433,7 +433,7 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "ai air gap",
@@ -445,7 +445,7 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "edge ai traffic cameras for crowded junctions specifications",
@@ -457,7 +457,7 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "air gapped ai software",
@@ -469,7 +469,7 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "query",
    "term": "air-gapped private cloud orchestration middle east",
@@ -481,19 +481,19 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/hardware/patrol-gateway/",
    "page": "/hardware/patrol-gateway/",
    "clicks": 0,
-   "impressions": 7,
-   "position": 6.1,
+   "impressions": 9,
+   "position": 6.0,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/products/network/",
@@ -505,19 +505,19 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/hardware/field-band/",
    "page": "/hardware/field-band/",
    "clicks": 0,
-   "impressions": 2,
-   "position": 29.5,
+   "impressions": 3,
+   "position": 28.3,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/lab/how-to-choose-an-edge-ai-camera/",
@@ -529,7 +529,7 @@
   },
   {
    "first_seen": "2026-12-01",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-03",
    "status": "open",
    "kind": "page",
    "term": "/solutions/sovereignty/",
@@ -537,6 +537,18 @@
    "clicks": 0,
    "impressions": 1,
    "position": 81.0,
+   "window_days": 28
+  },
+  {
+   "first_seen": "2026-12-03",
+   "last_seen": "2026-12-03",
+   "status": "open",
+   "kind": "query",
+   "term": "air gapped ai solutions",
+   "page": null,
+   "clicks": 0,
+   "impressions": 1,
+   "position": 78.0,
    "window_days": 28
   }
  ],
@@ -2013,6 +2025,106 @@
     "en.wikipedia.org",
     "scalar.usc.edu",
     "facebook.com"
+   ],
+   "page": "/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-03",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "amd.com",
+    "cisco.com",
+    "dell.com",
+    "premai.io",
+    "mistral.ai",
+    "redhat.com",
+    "palantir.com",
+    "hpe.com"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-03",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "redhat.com",
+    "nvidia.com",
+    "reddit.com",
+    "ibm.com",
+    "docs.edgeimpulse.com",
+    "arm.com",
+    "ti.com",
+    "aws.amazon.com",
+    "intel.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-03",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "h2o.ai",
+    "domino.ai",
+    "iternal.ai",
+    "cyberdefensemagazine.com",
+    "reddit.com",
+    "dspace.mit.edu",
+    "hpe.com"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-03",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "everfocus.com",
+    "securityinfowatch.com",
+    "i-pro.com",
+    "surveillancesecure.com",
+    "hailo.ai",
+    "ieeexplore.ieee.org"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-03",
+   "term": "sovereign edge AI",
+   "google_position": null,
+   "top10": [
+    "nutanix.com",
+    "scalecomputing.com",
+    "redhat.com",
+    "connect.coforge.com",
+    "azure.microsoft.com",
+    "cgi.com",
+    "cisco.com",
+    "sovaihub.com"
+   ],
+   "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-03",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai"
    ],
    "page": "/",
    "gsc_impressions": null,

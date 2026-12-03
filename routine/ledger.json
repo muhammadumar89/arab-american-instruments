@@ -884,6 +884,60 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 13 (Wednesday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: 1 click, 60 impressions, position 28.6, all unchanged because the data still ends 29 Nov, a day before Google recrawled the owning pages. Shipped b27cbfe, live, deploy green first try: comparison table on /solutions/airgap/ (air gapped AI against on premises AI and cloud AI, the section the page 1 leader carries) with a link to sovereign edge AI; coverage header now shows open desert where it showed soldiers and vehicles (before and after at 1440 and 375). Rotation read at both widths: home, sovereign AI hardware note, efficiency; one new defect, the Government and critical sites tile still uses the soldiers clip. Form log: 0 requests. Links: 0 external. Bing Webmaster Tools and the domain registrar signed out. Reward 3."
+  },
+  {
+   "episode": 14,
+   "day": "2026-12-03",
+   "run_id": "aai-site-daily-2026-12-03",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 66,
+     "position": 28.9,
+     "window": "28d",
+     "note": "data ends 30 Nov, the recrawl day; 16 queries, 22 pages; air gap queries land on the lab note (11 at 60.5) more than the owning page (2 at 52)"
+    },
+    "links": "gsc external 0, bing null (signed out), github mentions 0, earned 0",
+    "design": "Government and critical sites tile shows site cameras where it showed soldiers; 50dea55",
+    "ai_citations": null,
+    "inbound": "form log 0 requests in the last day; GA4 7 days: 9 users, 13 views, 0 key events"
+   },
+   "defects": [
+    "gov-tile-soldiers fixed 50dea55",
+    "security-clip-operative open",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Where an edge AI camera is used table on /products/cameras/",
+     "why": "best signal of the four owning pages; page 1 leader carries application cases",
+     "revert": "delete the /products/cameras/ entry in TERM_CMP, or git revert 50dea55"
+    },
+    {
+     "what": "Government tile clip military-exercise to cams-sunset",
+     "why": "defect gov-tile-soldiers",
+     "revert": "set the clip back in INDUSTRIES"
+    }
+   ],
+   "feedback_applied": [
+    "8fb27d4a-251e-4a25-aab1-7270273c0f9d"
+   ],
+   "lessons_added": [
+    "ep14: Search Console pager and masked hostnames"
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 14: brand 1, five locked terms absent; GSC 1 click, 66 impressions, 28.9; shipped 50dea55 (camera use table, gov tile clip); engram id ca0702f2-92c1-4ff5-9904-919540680bde"
   }
  ],
  "feedback": [
@@ -1152,6 +1206,29 @@
     "Bing Webmaster Tools is still signed out. Next run: re-check; read Backlinks the first day it is signed in.",
     "The domain registrar is still signed out, so form mail is still sent from noreply@codeatoms.ai. Next run: re-check; if signed in, create the SES identity and add the three DKIM records.",
     "Saturday 5 Dec is the citation check. That run: all 12 questions on every engine, and re-ask the three brand questions on Claude web search."
+   ]
+  },
+  {
+   "episode": 14,
+   "day": "2026-12-03",
+   "verdict": "pending",
+   "status": "open",
+   "engram_id": "64a01644-12bc-4f23-9ccc-133a6c2d950f",
+   "went_well": [
+    "All ep13 fix lines acted on",
+    "Replacement clip gated every two seconds; soldiers clip on no page",
+    "Deploy green first try",
+    "Camera table restates device pages only"
+   ],
+   "not_good": [
+    "Terms absent, GSC data ends 30 Nov. Next run: judge only when data reaches 2 Dec; no indexing request before 7 Dec.",
+    "Air gap queries land on the lab note more than the owning page. Next run: make the note hand the term to the owning page.",
+    "Security clip shows a helmeted operative. Next run: gate a site clip with no people and swap it.",
+    "Before shot was yesterday's capture. Next run: shoot the before from a scratch copy of the tree before the edit.",
+    "Last crawl line not captured. Next run: open the Page indexing panel first.",
+    "Bing Webmaster Tools signed out. Next run: re-check.",
+    "Registrar signed out. Next run: re-check; then SES identity and DKIM.",
+    "Saturday 5 Dec citation check: all 12 questions on every engine."
    ]
   }
  ],

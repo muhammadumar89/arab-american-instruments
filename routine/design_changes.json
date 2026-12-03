@@ -179,6 +179,18 @@
    "commit": "b27cbfe",
    "revert": "in build.py set film back to military-exercise on the coverage solution, or git revert b27cbfe",
    "episode": 13
+  },
+  {
+   "day": "2026-12-03",
+   "page": "/industries/ (also home, /solutions/ and the air gap and sovereignty pages)",
+   "width": "375",
+   "what": "Government and critical sites tile clip changed from military-exercise to cams-sunset: site cameras on a pole over buildings, no people",
+   "why": "defect gov-tile-soldiers: soldiers and an armed vehicle read clearly at 375; the clip is now used on no page",
+   "before": "raw/shots/2026-12-02/home-full-375.png",
+   "after": "raw/shots/2026-12-03/after-industries-375.png, industries-before-after-375.png, homesolutions-375.png",
+   "commit": "50dea55",
+   "revert": "in build.py set the clip back to military-exercise on Government and critical sites in INDUSTRIES",
+   "episode": 14
   }
  ]
 }
