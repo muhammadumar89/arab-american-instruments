@@ -685,6 +685,7 @@ SCRIPT = '''<script>
 # Search engine ownership proofs (Search Console URL prefix property, Bing Webmaster Tools). Keep them: removal unverifies.
 GOOGLE_VERIFY_FILE = "google5c8034f5c559d4ab.html"
 BING_VERIFY = "C0BA30668F739D132B60D2147D569A8E"
+BING_VERIFY_2 = "46BBC66EF7F3D4373C1B99162097366F"  # second Bing Webmaster Tools account (the work account signed in to Chrome), added 4 Dec 2026
 
 ORG_ID = SITE_URL + "/#organization"
 CRUMBS = {"/": "Home", "/products/": "Products", "/hardware/": "Hardware", "/solutions/": "Solutions", "/lab/": "Design Lab"}
@@ -1525,7 +1526,7 @@ def extras():
     with open(os.path.join(OUT, GOOGLE_VERIFY_FILE), "w") as fh:
         fh.write(f"google-site-verification: {GOOGLE_VERIFY_FILE}")
     with open(os.path.join(OUT, "BingSiteAuth.xml"), "w") as fh:
-        fh.write(f'<?xml version="1.0"?>\n<users>\n\t<user>{BING_VERIFY}</user>\n</users>\n')
+        fh.write(f'<?xml version="1.0"?>\n<users>\n\t<user>{BING_VERIFY}</user>\n\t<user>{BING_VERIFY_2}</user>\n</users>\n')
     with open(os.path.join(OUT, "CNAME"), "w") as fh:
         fh.write(DOMAIN + "\n")
     redirect("/platforms/", "/products/")
