@@ -958,7 +958,7 @@ def page(path, title, desc, body, active="", ld=None):
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE_URL}/assets/video/home-montage.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#010101">
-{f'<meta name="msvalidate.01" content="{BING_VERIFY}">' + chr(10) if path == "/" else ""}{ld_tags(path, title, ld)}<link rel="icon" href="{u("/assets/img/mark.svg")}" type="image/svg+xml">
+{f'<meta name="msvalidate.01" content="{BING_VERIFY}">' + chr(10) + f'<meta name="msvalidate.01" content="{BING_VERIFY_2}">' + chr(10) if path == "/" else ""}{ld_tags(path, title, ld)}<link rel="icon" href="{u("/assets/img/mark.svg")}" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="{u("/assets/site.css")}">
 {GA4_TAG}
@@ -1526,7 +1526,7 @@ def extras():
     with open(os.path.join(OUT, GOOGLE_VERIFY_FILE), "w") as fh:
         fh.write(f"google-site-verification: {GOOGLE_VERIFY_FILE}")
     with open(os.path.join(OUT, "BingSiteAuth.xml"), "w") as fh:
-        fh.write(f'<?xml version="1.0"?>\n<users>\n\t<user>{BING_VERIFY}</user>\n\t<user>{BING_VERIFY_2}</user>\n</users>\n')
+        fh.write(f'<?xml version="1.0"?>\n<users>\n\t<user>{BING_VERIFY_2}</user>\n\t<user>{BING_VERIFY}</user>\n</users>\n')
     with open(os.path.join(OUT, "CNAME"), "w") as fh:
         fh.write(DOMAIN + "\n")
     redirect("/platforms/", "/products/")
