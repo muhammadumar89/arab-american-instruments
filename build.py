@@ -358,6 +358,7 @@ NOTES = [
         "film": "radio-site",
         "body": [
             ("p", "Air gapped AI is AI that runs with no path to a public network. The models, the data they see and the answers they give all stay inside one perimeter."),
+            ("links", [("Air gapped AI deployments", "/solutions/airgap/")]),
             ("p", "The idea is old in computing. What changed is that vision and language models now fit on a device at the edge, so the gap no longer costs you the intelligence."),
             ("h", "Connected AI and air gapped AI, side by side"),
             ("table", [
@@ -536,7 +537,7 @@ SOLUTIONS = [
         "industries": ["Fleets and logistics", "Crowd and walker safety", "Energy and pipelines"],
     },
     {
-        "slug": "security", "name": "Security", "film": "tactical",
+        "slug": "security", "name": "Security", "film": "fence-dusk",
         "tag": "Protect the assets and the devices that watch them",
         "title": "Tamper proof devices that report their own tampering.",
         "body": "Case opened, unit unmounted, camera covered, power cut, a knock while parked: the unit reports each one, and sends a last message before it goes dark. Site cameras watch gates, yards and perimeter lines around the clock.",
