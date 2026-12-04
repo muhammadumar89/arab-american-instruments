@@ -938,6 +938,79 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 14: brand 1, five locked terms absent; GSC 1 click, 66 impressions, 28.9; shipped 50dea55 (camera use table, gov tile clip); engram id ca0702f2-92c1-4ff5-9904-919540680bde"
+  },
+  {
+   "episode": 15,
+   "day": "2026-12-04",
+   "run_id": "aai-site-daily-2026-12-04",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 84,
+     "position": 33.9,
+     "window": "28d",
+     "note": "data ends 1 Dec, one day after the 30 Nov recrawl; 20 queries, 22 pages; air gapped ai 5 at 85.4; lab note 16 at 67.2 against owning page 2 at 52; /hardware/patrol-gateway/ 10 at 5.8; air gap page last crawled 30 Nov 09:45"
+    },
+    "links": "gsc external 0, bing null (Webmaster Tools signed out), github mentions 0, earned 0",
+    "design": "Security solution header and tile show a chain link fence at dusk where they showed a helmeted operative; tactical clip on no page; 8c89f95",
+    "inbound": "form requests unmeasured today (AWS session for profile hyper-fde expired); GA4 last 7 days: 14 active users, 20 views, 70 events, 0 key events",
+    "ai_citations": null
+   },
+   "defects": [
+    "security-clip-operative fixed 8c89f95",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Security solution clip changed from tactical to fence-dusk (Pexels 5744492, Pat Whelen), darkened in the encode",
+     "why": "defect security-clip-operative and ep14 feedback; gated on a frame every two seconds",
+     "revert": "set film back to tactical on the security solution in build.py, or git revert 8c89f95"
+    },
+    {
+     "what": "Lab note What is air gapped AI links to /solutions/airgap/ in the words Air gapped AI deployments after its first paragraph",
+     "why": "air gap queries land on the note (16 impressions) more than on the owning page (2)",
+     "revert": "delete the first links tuple in the note in build.py, or git revert 8c89f95"
+    },
+    {
+     "what": "Term work not judged; the five owning pages not edited",
+     "why": "Search Console data ends 1 Dec; judge from 2 Dec data",
+     "revert": "none"
+    },
+    {
+     "what": "IndexNow sent for three changed URLs (200); no Google indexing request",
+     "why": "7 day rule, due 7 Dec",
+     "revert": "none"
+    },
+    {
+     "what": "Search Console pick /hardware/patrol-gateway/ carried to first thing next run",
+     "why": "it became the pick only after today's upsert",
+     "revert": "none"
+    },
+    {
+     "what": "Form requests counted as unmeasured",
+     "why": "AWS session expired",
+     "revert": "none"
+    }
+   ],
+   "feedback_applied": [
+    "64a01644-12bc-4f23-9ccc-133a6c2d950f"
+   ],
+   "lessons_added": [
+    "[ep15 2026-12-04] The AWS session for profile hyper-fde expires between runs: run aws sts get-caller-identity --profile hyper-fde in setup, and when it fails count form requests as unmeasured and write one Blocked line; and the AAI Analytics home opens directly at analytics.google.com/analytics/web/#/a412404806p566112289/reports/intelligenthome, since the bare address lands on the codeatoms.ai property."
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 15 (Friday). Google US: brand 1; five locked terms absent from the top 30. Search Console 28 days: 1 click, 84 impressions (+18), position 33.9; data ends 1 Dec, no verdict yet. Shipped 8c89f95, live: Security header shows a fence at dusk where it showed a helmeted operative; air gap note links to the owning page in its first screen. GA4 7 days: 14 users, 20 views. Form log not read (AWS session expired). Links 0 external. Bing Webmaster Tools and registrar signed out. Reward 3."
   }
  ],
  "feedback": [
@@ -1230,6 +1303,26 @@
     "Registrar signed out. Next run: re-check; then SES identity and DKIM.",
     "Saturday 5 Dec citation check: all 12 questions on every engine."
    ]
+  },
+  {
+   "episode": 15,
+   "day": "2026-12-04",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Six of the seven due ep14 fix lines acted on",
+    "New clip gated on a frame every two seconds and its author read off the Pexels page",
+    "Deploy green first try; live check and IndexNow done before the ledgers"
+   ],
+   "not_good": [
+    "Locked terms still absent from the top 30; Search Console data ends 1 Dec. Next run: read the chart's last date first; if 2 Dec or later, judge each term; no indexing request before 7 Dec.",
+    "Search Console pick /hardware/patrol-gateway/ (10 at 5.8) not worked. Next run: first thing, read its queries and add the one thing the page lacks.",
+    "Form log not read: AWS session for profile hyper-fde expired. Next run: check aws sts get-caller-identity in setup; keep requests unmeasured and the Blocked line if it fails.",
+    "The fence clip is 7 seconds and darkened by a curve. Next run: check the Security header live at 1440 and 375; revert to another gated clip if the loop jumps or the fence does not read.",
+    "Bing Webmaster Tools still signed out. Next run: re-check; read Backlinks the first day it is signed in.",
+    "Domain registrar still signed out. Next run: re-check; if signed in, create the SES identity and add the three DKIM records.",
+    "Saturday 5 Dec is the citation check. That run: all 12 questions on every engine, and re-ask the three brand questions on Claude web search."
+   ]
   }
  ],
  "seen": {
@@ -1262,7 +1355,9 @@
   "/lab/what-is-sovereign-ai-hardware/": "2026-12-02",
   "/solutions/efficiency/": "2026-12-02",
   "/solutions/": "2026-12-03",
-  "/solutions/safety/": "2026-12-03"
+  "/solutions/safety/": "2026-12-03",
+  "/solutions/security/": "2026-12-04",
+  "/solutions/sovereignty/": "2026-12-04"
  },
  "backlog": {
   "gsc-bing": {

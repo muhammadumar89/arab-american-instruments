@@ -220,8 +220,8 @@
   "page": "",
   "defect": "Security solution header and tile (seen on /solutions/, /products/cameras/, home) use the tactical clip: a helmeted operative in camouflage fills the frame (raw/gate/ep14/tactical-sheet.png); next run gate a site clip with no people (fence line, gate, server cage) and swap it on the security solution",
   "fix": "",
-  "state": "open",
-  "day": "2026-12-03",
-  "note": "Security solution header and tile (seen on /solutions/, /products/cameras/, home) use the tactical clip: a helmeted operative in camouflage fills the frame (raw/gate/ep14/tactical-sheet.png); next run gate a site clip with no people (fence line, gate, server cage) and swap it on the security solution"
+  "state": "fixed",
+  "day": "2026-12-04",
+  "note": "clip changed to fence-dusk (Pexels 5744492, Pat Whelen), gated on a frame every two seconds (raw/gate/ep15/fence-dusk-sheet.png), 8c89f95; live check: tactical on no page; raw/shots/2026-12-04/security-before-after-375.png"
  }
 ]

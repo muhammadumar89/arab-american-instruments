@@ -191,6 +191,18 @@
    "commit": "50dea55",
    "revert": "in build.py set the clip back to military-exercise on Government and critical sites in INDUSTRIES",
    "episode": 14
+  },
+  {
+   "day": "2026-12-04",
+   "page": "/solutions/security/ (also the Security tile on /solutions/, /products/cameras/ and home)",
+   "width": "375",
+   "what": "Security solution clip changed from tactical to fence-dusk (Pexels 5744492): a chain link fence at dusk, no people, darkened so the header text reads",
+   "why": "defect security-clip-operative: a helmeted operative in camouflage filled the header",
+   "before": "raw/shots/2026-12-04/before-security-375.png, before-security-1440.png",
+   "after": "raw/shots/2026-12-04/after-security-375.png, after-security-1440.png, security-before-after-375.png, security-before-after-1440.png",
+   "commit": "8c89f95",
+   "revert": "in build.py set film back to tactical on the security solution, or git revert 8c89f95",
+   "episode": 15
   }
  ]
 }
