@@ -1326,7 +1326,7 @@
   }
  ],
  "seen": {
-  "/about/": "2026-11-20",
+  "/about/": "2026-12-05",
   "/build/": "2026-11-20",
   "/hardware/charging-dock/": "2026-11-20",
   "/hardware/field-band/": "2026-11-20",
@@ -1357,7 +1357,8 @@
   "/solutions/": "2026-12-03",
   "/solutions/safety/": "2026-12-03",
   "/solutions/security/": "2026-12-04",
-  "/solutions/sovereignty/": "2026-12-04"
+  "/solutions/sovereignty/": "2026-12-04",
+  "/supply-chain/": "2026-12-05"
  },
  "backlog": {
   "gsc-bing": {

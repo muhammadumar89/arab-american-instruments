@@ -229,6 +229,11 @@ PRODUCTS = [
                 "A live map on a rugged tablet",
                 "Search mode for a missing wearer",
             ]),
+            ("Where it is used", [
+                "Crowd routes and camps, to find a missing band wearer",
+                "Remote and closed sites, where the mesh must reach past the fence line",
+                "Patrol and safety vehicles working beyond cellular cover",
+            ]),
         ],
         "specs": [("Power", "Vehicle supply")],
         "pairs": ["field-band", "guide-hub"],
@@ -785,6 +790,14 @@ TERM_CMP = {
         ["Work sites", "Safety vests and helmets", "Site Camera"],
         ["Perimeter lines far from mains power", "People and vehicles at the line, with the video kept on the unit", "Site Camera"],
     ], ("See how edge AI cameras lower safety risk", "/solutions/safety/")),
+    "/solutions/sovereignty/": ("Sovereign edge AI, sovereign cloud and public cloud AI compared", "All three promise control. They differ in where the models run and who holds the keys.", [
+        ["Question", "Public cloud AI", "Sovereign cloud", "Sovereign edge AI"],
+        ["Where the models run", "In a provider's data centre", "In a data centre in your country", "On devices in the field and on your servers"],
+        ["Where the data is read", "After it leaves the site", "After it leaves the site", "Where it is captured"],
+        ["Who holds the keys", "The provider", "The cloud operator", "You"],
+        ["What happens with every link down", "The service stops", "The service stops", "Every device keeps working"],
+        ["Who owns the hardware", "The provider", "The cloud operator", "You, outright"],
+    ], ("See the sovereign AI hardware these models run on", "/hardware/")),
 }
 TERM_FAQ = {
     "/solutions/airgap/": ("Questions about air gapped AI", [
