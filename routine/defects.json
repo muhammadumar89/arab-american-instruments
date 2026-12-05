@@ -223,5 +223,32 @@
   "state": "fixed",
   "day": "2026-12-04",
   "note": "clip changed to fence-dusk (Pexels 5744492, Pat Whelen), gated on a frame every two seconds (raw/gate/ep15/fence-dusk-sheet.png), 8c89f95; live check: tactical on no page; raw/shots/2026-12-04/security-before-after-375.png"
+ },
+ {
+  "id": "about-linkedin-small",
+  "page": "",
+  "defect": "team LinkedIn links 12px light text, 40px tap area, fdda31f; raw/shots/2026-12-05/linkedin-before-after-375.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-05",
+  "note": "team LinkedIn links 12px light text, 40px tap area, fdda31f; raw/shots/2026-12-05/linkedin-before-after-375.png"
+ },
+ {
+  "id": "fence-loop-jump",
+  "page": "",
+  "defect": "fence-dusk clip (Security header and tile): first and last frames differ by 39 of 255 mean, so the 7 second loop may jump; header text reads at 1440 and 375 (raw/shots/2026-12-05/live-security-sheet.png); next run watch the loop in a browser and crossfade the ends in the encode if it jumps",
+  "fix": "",
+  "state": "open",
+  "day": "2026-12-05",
+  "note": "fence-dusk clip (Security header and tile): first and last frames differ by 39 of 255 mean, so the 7 second loop may jump; header text reads at 1440 and 375 (raw/shots/2026-12-05/live-security-sheet.png); next run watch the loop in a browser and crossfade the ends in the encode if it jumps"
+ },
+ {
+  "id": "about-brief-void",
+  "page": "",
+  "defect": "/about/ at 1440: the In brief block fills the left half and leaves the right half empty black; next run set it in two columns above 900px",
+  "fix": "",
+  "state": "open",
+  "day": "2026-12-05",
+  "note": "/about/ at 1440: the In brief block fills the left half and leaves the right half empty black; next run set it in two columns above 900px"
  }
 ]

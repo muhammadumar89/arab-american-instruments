@@ -203,6 +203,18 @@
    "commit": "8c89f95",
    "revert": "in build.py set film back to tactical on the security solution, or git revert 8c89f95",
    "episode": 15
+  },
+  {
+   "day": "2026-12-05",
+   "page": "/about/ (founding team cards)",
+   "width": "375",
+   "what": "team LinkedIn link goes from 11px grey to 12px light text with a 40px tall tap area",
+   "why": "new defect about-linkedin-small: the link was a 14px tall grey label, under the 40px tap target and low contrast",
+   "before": "raw/shots/2026-12-05/about-375-full.png",
+   "after": "raw/shots/2026-12-05/after-about-375-full.png, linkedin-before-after-375.png",
+   "commit": "fdda31f",
+   "revert": "delete the last line of assets/site.css (.lpanel .in{font-size:12px...})",
+   "episode": 16
   }
  ]
 }

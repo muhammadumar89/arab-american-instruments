@@ -1011,6 +1011,95 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 15 (Friday). Google US: brand 1; five locked terms absent from the top 30. Search Console 28 days: 1 click, 84 impressions (+18), position 33.9; data ends 1 Dec, no verdict yet. Shipped 8c89f95, live: Security header shows a fence at dusk where it showed a helmeted operative; air gap note links to the owning page in its first screen. GA4 7 days: 14 users, 20 views. Form log not read (AWS session expired). Links 0 external. Bing Webmaster Tools and registrar signed out. Reward 3."
+  },
+  {
+   "episode": 16,
+   "day": "2026-12-05",
+   "run_id": "aai-site-daily-2026-12-05",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 103,
+     "position": 36.0,
+     "window": "28d",
+     "note": "data ends 2 Dec, two days after the 30 Nov recrawl; 27 queries, 21 pages. Verdict against 30 Nov: no locked term has moved into view. /solutions/airgap/ 3 impressions at 35.7 (was 2 at 52); air gapped ai 6 at 86.2 (was 88); /products/cameras/ 6 at 58.3 (was 1 at 8, new barcode and QR camera queries at 60 to 100); edge ai camera 1 at 57; /solutions/sovereignty/ 1 at 81 unchanged; /hardware/ and /products/ no row. /hardware/patrol-gateway/ 10 at 5.8 with every query hidden by Search Console"
+    },
+    "links": "gsc external 0, bing backlinks no data yet (signed in, property held), github mentions 0, earned 0; Bing sitemap 34 = live 34",
+    "design": "team LinkedIn links on /about/ 12px light text with a 40px tap area (was 11px grey, 14px tall); fdda31f",
+    "ai_citations": {
+     "week": "2026-W49",
+     "google_ai_mode": "cited 6 of 12 (b1 b2 b3 c8 at 1, c9 at 8, c7 at 12), named in 4",
+     "perplexity": "cited 4 of 10 (b1 b2 b3 at 1, c2 at 5 and named); c8 c9 blocked by the free search limit",
+     "chatgpt_search": "cited 3 of 12 (b1 b2 b3)",
+     "bing_web": "3 of 12 (b1 b2 b3 at 1)",
+     "claude_websearch": "0 of 12; all three brand questions answered with no such company found",
+     "brand_defect": "no engine names another company; claude_websearch still does not find the brand"
+    },
+    "inbound": "Lambda aai-deployment-request log: 0 requests in two days (AWS session valid); GA4 last 7 days: 18 active users, 26 views, 91 events, 0 key events, all direct"
+   },
+   "defects": [
+    "about-linkedin-small fixed fdda31f",
+    "fence-loop-jump open: first and last frame of the fence clip differ, the loop may jump",
+    "about-brief-void open: In brief block leaves the right half of /about/ empty at 1440",
+    "claude_websearch does not find the brand on b1 to b3",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Comparison table 'Sovereign edge AI, sovereign cloud and public cloud AI compared' added to /solutions/sovereignty/, linking to /hardware/ in the words sovereign AI hardware",
+     "why": "data now reaches 2 Dec and the page sits at 81 with one impression; the air gap page, which got the same kind of table on 2 Dec, is the only owning page that moved up (52 to 35.7); title, H1 and first screen untouched",
+     "revert": "delete the /solutions/sovereignty/ entry in TERM_CMP in build.py, or git revert fdda31f"
+    },
+    {
+     "what": "Patrol Gateway page gets a 'Where it is used' section with three settings",
+     "why": "ep15 feedback: the Search Console pick; its queries are all hidden, so the page was read against its own thin body (one section, four lines); every line restates what the industry tiles already say",
+     "revert": "delete the Where it is used tuple in the patrol-gateway entry in build.py"
+    },
+    {
+     "what": "The other four owning pages were not edited",
+     "why": "two days of data after the recrawl is too thin to judge them; one on page change at a time",
+     "revert": "none"
+    },
+    {
+     "what": "IndexNow sent for /solutions/sovereignty/, /hardware/patrol-gateway/ and /about/ (200); no Google indexing request",
+     "why": "owning pages were requested 30 Nov, next allowed 7 Dec",
+     "revert": "none"
+    },
+    {
+     "what": "Fence clip kept on the Security solution; loop jump logged as an open defect",
+     "why": "header text and fence read at 1440 and 375 on the live site; the jump was measured from frames, not watched",
+     "revert": "none"
+    },
+    {
+     "what": "Perplexity c8 and c9 recorded as blocked",
+     "why": "free search limit on the signed in account showed an upgrade wall; a payment is never made",
+     "revert": "none"
+    },
+    {
+     "what": "Screenshots by routine/shot.sh from scratch copies built before and after the edit, vh turned into px",
+     "why": "unattended run",
+     "revert": "none"
+    }
+   ],
+   "feedback_applied": [
+    "74597511-aa1f-4c56-9f69-faea99800c1d"
+   ],
+   "lessons_added": [
+    "[ep16 2026-12-05] ChatGPT's send button is button[aria-label=Send] and only appears when its tab was the last one loaded: navigate ChatGPT, await the button in a script, then load the other engines; Perplexity on the free plan stops after about ten searches, so start its questions where last week was blocked; and test 'mentioned' on the answer block only, because the AI Mode and Perplexity sidebars list past questions that carry the brand name."
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 16 (Saturday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: 1 click, 103 impressions (+19), position 36.0 (was 33.9); data ends 2 Dec. Verdict against 30 Nov: no locked term has moved into view; the air gap page is up from 52 to 35.7 on 3 impressions, the others flat or without a row. Shipped fdda31f, live, deploy green first try: comparison table on /solutions/sovereignty/ linking to /hardware/; Patrol Gateway page says where it is used (the Search Console pick, queries hidden); team LinkedIn links on /about/ larger and brighter (before and after at 375). Saturday citation check, 12 questions on 5 engines: Google AI Mode cites us on 6 (all three brand questions, and c7, c8, c9), Perplexity on 4 of 10 (brand plus c2; two blocked by its free limit), ChatGPT and Bing on the three brand questions, Claude web search on none and still does not find the brand. No engine names another company. Rotation read at both widths: home, /supply-chain/, /about/; two new open defects (fence clip loop, empty half of In brief at 1440). Form log: 0 requests. GA4 7 days: 18 users, 26 views. Links: 0 external; Bing Backlinks no data yet. Registrar signed out. Reward 3."
   }
  ],
  "feedback": [
@@ -1322,6 +1411,26 @@
     "Bing Webmaster Tools still signed out. Next run: re-check; read Backlinks the first day it is signed in.",
     "Domain registrar still signed out. Next run: re-check; if signed in, create the SES identity and add the three DKIM records.",
     "Saturday 5 Dec is the citation check. That run: all 12 questions on every engine, and re-ask the three brand questions on Claude web search."
+   ]
+  },
+  {
+   "episode": 16,
+   "day": "2026-12-05",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "All seven ep15 fix lines acted on: chart end date read first and each term judged against 30 Nov, Patrol Gateway worked first, AWS session checked in setup and the form log read, Security header checked live at both widths, Bing Backlinks read signed in, registrar re checked, all 12 questions asked on every engine with the brand questions on Claude web search",
+    "Citation check ran three engines side by side in three tabs, one batch per question pair",
+    "Deploy green first try; live check and IndexNow done before the ledgers"
+   ],
+   "not_good": [
+    "The five locked terms are still absent from the Google top 30 and no owning page except air gap has moved. Next run: read the chart end date; with 3 Dec data or later, compare /solutions/airgap/ and /products/cameras/ again, and on 7 Dec request indexing for the five owning pages.",
+    "Claude web search still answers all three brand questions with no such company found. Next run: check that /about/ and home are in Bing and Brave results for the bare brand name, and add the brand sentence from In brief to llms.txt first line if it is not there.",
+    "Perplexity blocked c8 and c9 at its free search limit. Next Saturday: ask Perplexity c8 and c9 first, then the rest.",
+    "The fence clip's first and last frames differ, so the 7 second loop may jump; it was measured, not watched. Next run: watch the loop on the live Security page and crossfade the ends in raw/encode.sh if it jumps.",
+    "/about/ at 1440 leaves the right half of the In brief block empty. Next run: set the four questions in two columns above 900px, wording untouched, before and after at 1440.",
+    "The domain registrar is still signed out, so form mail is still sent from noreply@codeatoms.ai. Next run: re check; if signed in, create the SES identity and add the three DKIM records.",
+    "Citation rows were typed into Engram by hand, which took most of the write time. Next Saturday: keep top_urls to three and build the rows in one script as this run did."
    ]
   }
  ],
