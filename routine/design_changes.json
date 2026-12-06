@@ -215,6 +215,18 @@
    "commit": "fdda31f",
    "revert": "delete the last line of assets/site.css (.lpanel .in{font-size:12px...})",
    "episode": 16
+  },
+  {
+   "day": "2026-12-06",
+   "page": "/about/ (In brief block)",
+   "width": "1440",
+   "what": "In brief questions set in two columns above 900px; wording untouched, phone layout unchanged",
+   "why": "defect about-brief-void: the block filled the left half and left the right half empty black at 1440",
+   "before": "raw/shots/2026-12-06/before-about-1440.png",
+   "after": "raw/shots/2026-12-06/after-about-1440.png, about-brief-before-after-1440.png, about-index-375.png",
+   "commit": "a6b1058",
+   "revert": "delete the last line of assets/site.css (@media(min-width:900px){section.faq>.wrap...})",
+   "episode": 17
   }
  ]
 }

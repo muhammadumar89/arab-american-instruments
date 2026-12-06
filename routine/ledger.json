@@ -1100,6 +1100,87 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 16 (Saturday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: 1 click, 103 impressions (+19), position 36.0 (was 33.9); data ends 2 Dec. Verdict against 30 Nov: no locked term has moved into view; the air gap page is up from 52 to 35.7 on 3 impressions, the others flat or without a row. Shipped fdda31f, live, deploy green first try: comparison table on /solutions/sovereignty/ linking to /hardware/; Patrol Gateway page says where it is used (the Search Console pick, queries hidden); team LinkedIn links on /about/ larger and brighter (before and after at 375). Saturday citation check, 12 questions on 5 engines: Google AI Mode cites us on 6 (all three brand questions, and c7, c8, c9), Perplexity on 4 of 10 (brand plus c2; two blocked by its free limit), ChatGPT and Bing on the three brand questions, Claude web search on none and still does not find the brand. No engine names another company. Rotation read at both widths: home, /supply-chain/, /about/; two new open defects (fence clip loop, empty half of In brief at 1440). Form log: 0 requests. GA4 7 days: 18 users, 26 views. Links: 0 external; Bing Backlinks no data yet. Registrar signed out. Reward 3."
+  },
+  {
+   "episode": 17,
+   "day": "2026-12-06",
+   "run_id": "aai-site-daily-2026-12-06",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 135,
+     "position": 39.8,
+     "window": "28d",
+     "note": "data ends 4 Dec; 31 queries, 24 pages. /solutions/sovereignty/ 4 impressions at 52.8 (was 1 at 81); /solutions/airgap/ 6 at 46.8 (was 3 at 35.7); /products/cameras/ 7 at 64.1 (was 6 at 58.3); air gapped ai 7 at 85.7; edge ai camera 1 at 57; /hardware/ and /products/ no row; /about/ 12 at 8.8; home 21 at 2.4"
+    },
+    "links": "gsc external 0, bing backlinks no data yet, github mentions 0, earned 0; Bing lists /about/ and /platform/ for the quoted brand, Brave lists only the GitHub repo",
+    "design": "In brief on /about/ in two columns above 900px; fence clip loop crossfaded, seam 34.9 to 2.8; a6b1058",
+    "inbound": "Lambda aai-deployment-request log: 0 events in two days (AWS session valid); GA4 not read this run",
+    "ai_citations": null
+   },
+   "defects": [
+    "about-brief-void fixed a6b1058",
+    "fence-loop-jump fixed a6b1058",
+    "charging-dock-thin open: What it does and At a glance leave the middle of /hardware/charging-dock/ empty at 1440",
+    "Brave lists only the GitHub repo for the brand name, not the site",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "In brief block on /about/ set in two columns above 900px, wording untouched",
+     "why": "ep16 feedback and defect about-brief-void; /about/ ranks at 8.8 so title, H1 and first screen stay as they are",
+     "revert": "delete the last line of assets/site.css, or git revert a6b1058"
+    },
+    {
+     "what": "Fence clip on the Security solution: last second crossfaded into the first, loop now 6 seconds",
+     "why": "measured on the live page: the loop seam differed by 38.4 against 18.6 between neighbouring frames, a visible jump; after the crossfade the seam is 2.8",
+     "revert": "git checkout fdda31f -- assets/video/fence-dusk.mp4 assets/video/fence-dusk.jpg (original also in raw/fence-dusk-pre-ep17.mp4)"
+    },
+    {
+     "what": "llms.txt and the GitHub README now open with the brand sentence from In brief and the site and About links; the GitHub repo homepage field is set to https://arabamerican.ai",
+     "why": "ep16 feedback: Claude web search does not find the brand; Brave shows only the GitHub repo for the quoted name, so the repo is made to state who the company is and point to the site",
+     "revert": "git revert a6b1058 for the text; gh repo edit --homepage \"\" for the repo field"
+    },
+    {
+     "what": "The five owning pages were not edited; Google indexing requests wait for 7 Dec",
+     "why": "each owning page already carries its answer, table and questions; two more days of data show the sovereignty page up (81 to 52.8) and the others mixed on single digit impressions; requests were made 30 Nov and the 7 day rule holds",
+     "revert": "none"
+    },
+    {
+     "what": "Search Console pick /products/workforce/ not worked",
+     "why": "its impressions come from one off topic query (arabic equipment for remote workers)",
+     "revert": "none"
+    },
+    {
+     "what": "IndexNow sent for /about/, /solutions/security/ and llms.txt (200)",
+     "why": "changed today",
+     "revert": "none"
+    },
+    {
+     "what": "Screenshots by headless Chrome from scratch copies built before and after the edit, vh turned into px",
+     "why": "unattended run",
+     "revert": "none"
+    }
+   ],
+   "feedback_applied": [
+    "27bf4fad-2f0d-4005-9a96-ed4e5b16479f"
+   ],
+   "lessons_added": [
+    "[ep17 2026-12-06] To test a video loop, compare the last frame against the first and against a frame a quarter second earlier, drawn to a 64px canvas on the live page: a seam over twice the neighbouring frame difference jumps; fix it by an ffmpeg xfade of the clip from second 1 with its own first second (offset = length minus 2), then measure again. A full length desktop capture is headless Chrome at --window-size=1440,2600 on a scratch build with vh turned into px at 9 per vh."
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 17 (Sunday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: 1 click, 135 impressions (+32), position 39.8 (was 36.0, more long tail queries entering low); data ends 4 Dec. Sovereignty page up from 81 to 52.8 on 4 impressions; air gap page 46.8 on 6; camera page 64.1 on 7; /hardware/ and /products/ still no row. Shipped a6b1058, live, deploy green first try: In brief on /about/ in two columns on wide screens (before and after at 1440, phone unchanged); the fence clip on Security loops without a jump (seam 34.9 to 2.8); llms.txt and the GitHub README open with the brand sentence and the repo homepage points to the site, because Brave shows only the GitHub repo for the brand name and Claude web search does not find the company. Bing lists /about/ and /platform/ for the brand. Rotation read at both widths: home, /build/, /hardware/charging-dock/; one new open defect (Charging Dock page thin and empty in the middle at 1440). No owning page edited; indexing requests due 7 Dec. Form log: 0 requests. GA4 not read. Links: 0 external; Bing Backlinks no data. Registrar signed out. Reward 3."
   }
  ],
  "feedback": [
@@ -1431,6 +1512,26 @@
     "/about/ at 1440 leaves the right half of the In brief block empty. Next run: set the four questions in two columns above 900px, wording untouched, before and after at 1440.",
     "The domain registrar is still signed out, so form mail is still sent from noreply@codeatoms.ai. Next run: re check; if signed in, create the SES identity and add the three DKIM records.",
     "Citation rows were typed into Engram by hand, which took most of the write time. Next Saturday: keep top_urls to three and build the rows in one script as this run did."
+   ]
+  },
+  {
+   "episode": 17,
+   "day": "2026-12-06",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Five of the seven ep16 fix lines acted on the same run: chart end date read first (4 Dec) and the air gap and camera pages compared, Bing and Brave checked for the brand and the brand sentence put first in llms.txt, fence loop measured on the live page and crossfaded, In brief in two columns with before and after at 1440, registrar re checked; the two Saturday lines wait for Saturday",
+    "Loop seam judged by a number on the live page before and after, not by eye",
+    "Deploy green first try; live check and IndexNow done before the ledgers"
+   ],
+   "not_good": [
+    "The five locked terms are still absent from the Google top 30. Next run (7 Dec): request indexing for the five owning pages in URL Inspection, read Last crawl on each, and compare the sovereignty, air gap and camera pages against today's 52.8, 46.8 and 64.1.",
+    "Brave lists only the GitHub repo for the brand name, so Claude web search most likely still cannot find the company. Next run: search Brave for the quoted brand again and note whether arabamerican.ai appears; on Saturday ask b1 to b3 on Claude web search first.",
+    "/hardware/charging-dock/ at 1440 is thin: a narrow What it does column, one At a glance row and an empty middle. Next run: lay the two blocks out without the gap, before and after at 1440, and check the other seven device pages for the same.",
+    "GA4 was not read this run. Next run: read the last 7 days at the direct AAI Analytics address and put users and views in channels.inbound.",
+    "The lab has had no new note since 1 Dec. Next run on Tuesday 8 Dec: one note titled for a real query, with a gated Pexels cover.",
+    "The domain registrar is still signed out, so form mail is still sent from noreply@codeatoms.ai. Next run: re check; if signed in, create the SES identity and add the three DKIM records.",
+    "Perplexity blocked c8 and c9 last Saturday and citation rows were typed by hand. Next Saturday: ask Perplexity c8 and c9 first, keep top_urls to three and build the rows in one script."
    ]
   }
  ],

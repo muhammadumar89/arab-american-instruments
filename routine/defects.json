@@ -238,17 +238,26 @@
   "page": "",
   "defect": "fence-dusk clip (Security header and tile): first and last frames differ by 39 of 255 mean, so the 7 second loop may jump; header text reads at 1440 and 375 (raw/shots/2026-12-05/live-security-sheet.png); next run watch the loop in a browser and crossfade the ends in the encode if it jumps",
   "fix": "",
-  "state": "open",
-  "day": "2026-12-05",
-  "note": "fence-dusk clip (Security header and tile): first and last frames differ by 39 of 255 mean, so the 7 second loop may jump; header text reads at 1440 and 375 (raw/shots/2026-12-05/live-security-sheet.png); next run watch the loop in a browser and crossfade the ends in the encode if it jumps"
+  "state": "fixed",
+  "day": "2026-12-06",
+  "note": "measured on the live page: seam 38.4 against 18.6 between neighbouring frames, so it jumped; last second crossfaded into the first, loop now 6 seconds, seam 2.8 (a6b1058); original in raw/fence-dusk-pre-ep17.mp4; revert: git checkout fdda31f -- assets/video/fence-dusk.mp4 assets/video/fence-dusk.jpg"
  },
  {
   "id": "about-brief-void",
   "page": "",
   "defect": "/about/ at 1440: the In brief block fills the left half and leaves the right half empty black; next run set it in two columns above 900px",
   "fix": "",
+  "state": "fixed",
+  "day": "2026-12-06",
+  "note": "In brief in two columns above 900px, a6b1058; raw/shots/2026-12-06/about-brief-before-after-1440.png"
+ },
+ {
+  "id": "charging-dock-thin",
+  "page": "",
+  "defect": "/hardware/charging-dock/ at 1440: What it does sits in a narrow left column, At a glance has one row, and the middle of the page is empty black (raw/shots/2026-12-06/charging-dock-1440.png); next run widen the What it does list or set the two blocks side by side without the gap",
+  "fix": "",
   "state": "open",
-  "day": "2026-12-05",
-  "note": "/about/ at 1440: the In brief block fills the left half and leaves the right half empty black; next run set it in two columns above 900px"
+  "day": "2026-12-06",
+  "note": "/hardware/charging-dock/ at 1440: What it does sits in a narrow left column, At a glance has one row, and the middle of the page is empty black (raw/shots/2026-12-06/charging-dock-1440.png); next run widen the What it does list or set the two blocks side by side without the gap"
  }
 ]

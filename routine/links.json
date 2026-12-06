@@ -163,6 +163,20 @@
    "github_mentions": 0,
    "github_repos": [],
    "note": "Search Console external links 0; Bing Backlinks (Saturday read) shows No data available; Bing sitemap 34 URLs = live 34; ChatGPT cites a NovumSignals startup directory listing for the brand, not counted until seen as a link"
+  },
+  {
+   "day": "2026-12-06",
+   "gsc": {
+    "external_links": 0,
+    "sites": []
+   },
+   "bing": {
+    "backlinks": null,
+    "note": "signed in, property held: No data available"
+   },
+   "github_mentions": 0,
+   "github_repos": [],
+   "note": "Search Console external links 0; Bing Backlinks still No data available; Bing lists /about/ and /platform/ for the quoted brand name, Brave lists only the GitHub repo"
   }
  ]
 }
