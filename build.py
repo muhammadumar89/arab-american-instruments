@@ -1495,9 +1495,9 @@ def last_change():
 
 def llms():
     """llms.txt (an index for AI readers) and llms-full.txt (every page as Markdown) at the root."""
-    head = (f"# Arab American Instruments\n\n> {TAGLINE} A technology company headquartered in Riyadh and Dallas, "
-            "working from the Gulf, Pakistan and the United States, and a fully owned subsidiary of CodeNinja. "
-            "The devices run open weight vision and language models inside the customer's perimeter.\n\n")
+    head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
+            f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
+            "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
     groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),

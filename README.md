@@ -1,5 +1,7 @@
 # Arab American Instruments site
 
+Arab American Instruments is a technology company headquartered in Riyadh and Dallas, a fully owned subsidiary of CodeNinja. It builds low power edge devices for sensing, satellite links and real time control that run vision and language models inside the customer's perimeter. Website: https://arabamerican.ai/ About: https://arabamerican.ai/about/
+
 Static site. `python3 build.py` writes `site/`. Local preview: `python3 build.py && python3 -m http.server 8041 --directory site`. Deploy: push to main; `.github/workflows/pages.yml` builds and publishes to GitHub Pages.
 
 - Copy, products, industries and Design Lab notes are data in `build.py`.
