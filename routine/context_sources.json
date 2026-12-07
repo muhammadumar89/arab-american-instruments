@@ -1,0 +1,70 @@
+{
+ "note": "Personal Context Stream sources for the AAI site routine (Part Five, Umar 7 Dec 2026). Each run reads the newest rd_context_stream snapshot of each source (written daily by research-distribute-daily) and the newest 3 rows of any source with no snapshot in 2 days, then proposes ONE net new move in aai_moves. Read only: never write another agent's collection. Mondays: engram_get_schema and add any new agent collection here.",
+ "groups": {
+  "sales and outreach": [
+   "gigasales_outreach_events",
+   "gigasales_episodes",
+   "gigasales_lessons",
+   "leadloop_ledger",
+   "outreach_history",
+   "send_queue",
+   "video_campaigns",
+   "demo_deal_ledger",
+   "sales_engine_weekly",
+   "oss_digest_prospects",
+   "lookalike_candidates"
+  ],
+  "relationships": [
+   "rg_response_intelligence",
+   "rg_connection_followups",
+   "pcs_bedrock",
+   "pcs_moves",
+   "pcs_efforts",
+   "pcs_agentic",
+   "dfb_dormancy_index"
+  ],
+  "founder operating system": [
+   "iron_man_moves",
+   "iron_man_okr_snapshots",
+   "iron_man_okr_plan",
+   "iron_man_interventions",
+   "daily_pulse_tracker",
+   "hari_seldon_icrl_ledger",
+   "brainstorm_ideas",
+   "doctrine"
+  ],
+  "product and delivery": [
+   "praxis_builds",
+   "praxis_build_feedback",
+   "fde_episodes",
+   "rsi_episodes",
+   "pragma_episodes",
+   "adi_live_asks",
+   "adi_routine_runs",
+   "domain_demand",
+   "domain_outcomes"
+  ],
+  "public voice": [
+   "counterbalance_video_tracker",
+   "counterbalance_warm_signals",
+   "counterbalance_x_response",
+   "counterbalance_linkedin_posts",
+   "personal_agi_events",
+   "gi_x_replies"
+  ],
+  "sister sites": [
+   "rd_episodes",
+   "rd_moves",
+   "pks_episodes",
+   "pks_pieces"
+  ],
+  "research and hiring": [
+   "interp_signals",
+   "interp_targets",
+   "dallas_hiring_memory",
+   "finance_outcomes",
+   "fin_episodes"
+  ]
+ },
+ "digest": "rd_context_stream"
+}

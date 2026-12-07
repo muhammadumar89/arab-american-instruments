@@ -1,0 +1,25 @@
+[
+ {
+  "day": "2026-12-07",
+  "episode": 18,
+  "owner": "routine",
+  "move": "Give Utilities and grid its own page on arabamerican.ai: the first industry page, written as one job a utility inspection or grid operations lead owns (line, pole and substation inspection at sites with no network), answered by Site Camera, Solar Relay and Patrol Gateway, with operator ownership stated up front and its own Request a deployment form link",
+  "hypothesis": "Three CodeNinja agents are putting named utility and grid operators in front of our story this fortnight, and Saudi plant and asset owners answer when one exact job and operator control are named. Today a utility person who looks for the hardware side finds one tile on a shared industries page. A page that names their job gives them, and Google, something to land on.",
+  "grounded_in": [
+   "video_campaigns: the vegetation inspection and grid patching videos went to ten US utility operators between 2 and 7 Dec, each linking a codeatoms.ai design",
+   "rg_connection_followups: a Saudi utility inspection director gets a second touch on 15 Dec pointing at codeatoms.ai",
+   "rg_response_intelligence: a Saudi smart manufacturing manager replied in two minutes to one remit specific line plus operator control and asked for a company profile",
+   "rd_moves: the research routine is building a Saudi operator brief page on codeatoms.ai this week; the AAI page is its hardware counterpart"
+  ],
+  "why_new": "The site has no industry page at all: industries are nine tiles on one shared page. The routine has never built a page from another agent's buyer data; every page so far came from a search term.",
+  "first_step": "Run of 8 Dec: in build.py add an industry page builder and ONE page /industries/utilities-and-grid/ from the existing INDUSTRIES and device data: film header with a gated clip already in assets (substation or solar), title leading with 'Edge AI for utility and grid inspection', first screen = the one job in two lines and 'Built inside your perimeter. Owned outright.', three device cards (Site Camera, Solar Relay, Patrol Gateway), a short What the operator keeps block, three questions with FAQ data, Request a deployment button to /build/?industry=utilities. Link the Utilities and grid tile and the industries page to it, add it to the sitemap, llms.txt and the Markdown copy, IndexNow it. No operator, prospect or person named anywhere. Then mark the move executed with the commit.",
+  "metric": "GA4 views and form starts on /industries/utilities-and-grid/ and Search Console impressions on it by 21 Dec; if it draws any, the next industry page follows the sector with the most live signals",
+  "revert": "git revert the commit that adds the page; the tile links back to /industries/#utilities-and-grid",
+  "n": 1,
+  "status": "proposed",
+  "execute_day": "2026-12-08",
+  "judge_day": "2026-12-21",
+  "outcome": "",
+  "executed_in_episode": null
+ }
+]

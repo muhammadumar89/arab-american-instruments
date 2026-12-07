@@ -46,6 +46,9 @@ REWARD = {
     "design_broke": -2,              # a shipped change found broken later (overflow, console error, unreadable text)
     "brand_hit_live": -2,            # the gate found a banned word or number on the live site
     "connector_failure": -1,         # Engram, Search Console or Chrome could not be read
+    "move_executed": 2,              # yesterday's net new move (aai_moves) carried out this run, live, with a named revert
+    "move_proposed": 1,              # one net new move written to aai_moves, joining two or more sources the routine does not own
+    "move_skipped": -2,              # a due move neither executed nor marked blocked or dropped with a reason
 }
 
 BACKLOG = [
