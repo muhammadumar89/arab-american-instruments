@@ -1181,6 +1181,64 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 17 (Sunday). Google US: brand holds position 1; the five locked terms still absent from the top 30. Search Console 28 days: 1 click, 135 impressions (+32), position 39.8 (was 36.0, more long tail queries entering low); data ends 4 Dec. Sovereignty page up from 81 to 52.8 on 4 impressions; air gap page 46.8 on 6; camera page 64.1 on 7; /hardware/ and /products/ still no row. Shipped a6b1058, live, deploy green first try: In brief on /about/ in two columns on wide screens (before and after at 1440, phone unchanged); the fence clip on Security loops without a jump (seam 34.9 to 2.8); llms.txt and the GitHub README open with the brand sentence and the repo homepage points to the site, because Brave shows only the GitHub repo for the brand name and Claude web search does not find the company. Bing lists /about/ and /platform/ for the brand. Rotation read at both widths: home, /build/, /hardware/charging-dock/; one new open defect (Charging Dock page thin and empty in the middle at 1440). No owning page edited; indexing requests due 7 Dec. Form log: 0 requests. GA4 not read. Links: 0 external; Bing Backlinks no data. Registrar signed out. Reward 3."
+  },
+  {
+   "episode": 18,
+   "day": "2026-12-07",
+   "run_id": "aai-site-daily-2026-12-07",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 143,
+     "position": 38.4,
+     "window": "28d",
+     "note": "data ends 5 Dec; owning pages unchanged; all five Last crawl 30 Nov"
+    },
+    "links": "gsc external 0, bing not read, github mentions 0, earned 0",
+    "design": "one section device pages set the list in two columns and drop the repeated heading; 630d45b",
+    "inbound": "form log 0 events in two days; GA4 7 days: 25 users, 32 views",
+    "ai_citations": null
+   },
+   "defects": [
+    "charging-dock-thin fixed 630d45b",
+    "gallery-odd-phone open"
+   ],
+   "decisions": [
+    {
+     "what": "Indexing requested for the five owning pages (three confirmed, cameras and sovereignty unconfirmed)",
+     "why": "7 day rule, Last crawl 30 Nov on all five",
+     "revert": "none"
+    },
+    {
+     "what": "Owning pages not edited",
+     "why": "no crawl since 30 Nov",
+     "revert": "none"
+    },
+    {
+     "what": "One section device pages: list in two columns, repeated heading dropped",
+     "why": "defect charging-dock-thin",
+     "revert": "git revert 630d45b"
+    }
+   ],
+   "feedback_applied": [
+    "6be2ee2b-7df4-4e45-b05b-8235cd8448a5"
+   ],
+   "lessons_added": [
+    "[ep18 2026-12-07] One indexing request per browser batch: each request waits about a minute, two in one batch pass the tool's time limit and the confirmation of the later ones is never seen, though the page carries on. Read the Indexing requested dialog before starting the next URL. And build scratch copies for screenshots with AAI_BASE=file://<scratch folder>, because a copy built with AAI_BASE unset loads no CSS from a file address."
+   ],
+   "gap_records": [],
+   "reward": 3,
+   "summary": "Episode 18 (Monday). Brand 1; five locked terms absent from the top 30. Search Console 28 days: 1 click, 143 impressions, position 38.4, data ends 5 Dec. All five owning pages Last crawl 30 Nov; indexing requested. Shipped 630d45b: one section device pages fixed at 1440. GA4 25 users, 32 views. Links 0. Reward 3."
   }
  ],
  "feedback": [
@@ -1532,6 +1590,28 @@
     "The lab has had no new note since 1 Dec. Next run on Tuesday 8 Dec: one note titled for a real query, with a gated Pexels cover.",
     "The domain registrar is still signed out, so form mail is still sent from noreply@codeatoms.ai. Next run: re check; if signed in, create the SES identity and add the three DKIM records.",
     "Perplexity blocked c8 and c9 last Saturday and citation rows were typed by hand. Next Saturday: ask Perplexity c8 and c9 first, keep top_urls to three and build the rows in one script."
+   ]
+  },
+  {
+   "episode": 18,
+   "day": "2026-12-07",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Last crawl read on all five owning pages before any edit",
+    "Charging Dock gap fixed with before and after; Guide Hub and Solar Relay fixed by the same rule",
+    "GA4 and form log read"
+   ],
+   "not_good": [
+    "Locked terms absent; Google's copy of every owning page is from 30 Nov. Next run: read Last crawl on all five.",
+    "Cameras and sovereignty indexing requests unconfirmed. Next run: if still 30 Nov on 9 Dec, request once more, one URL per batch.",
+    "Deploy failed twice with the missing artifact error. Next run: go straight to gh workflow run.",
+    "gallery-odd-phone open. Next run: last odd image spans both columns under 760px.",
+    "Brave lists only GitHub. Next run: search again.",
+    "Bing not opened. Next run: read the sitemap count.",
+    "No lab note since 1 Dec. Next run (Tuesday 8 Dec): one note.",
+    "Registrar signed out. Next run: re check.",
+    "Perplexity c8 and c9. Next Saturday: ask them first."
    ]
   }
  ],

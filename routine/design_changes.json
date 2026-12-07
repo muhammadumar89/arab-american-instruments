@@ -227,6 +227,18 @@
    "commit": "a6b1058",
    "revert": "delete the last line of assets/site.css (@media(min-width:900px){section.faq>.wrap...})",
    "episode": 17
+  },
+  {
+   "day": "2026-12-07",
+   "page": "/hardware/charging-dock/ (also /hardware/guide-hub/ and /hardware/solar-relay/)",
+   "width": "1440",
+   "what": "device pages with one What it does section set its list in two columns across the full block and drop the heading that repeated the label; phone layout unchanged",
+   "why": "defect charging-dock-thin: the list sat in a narrow left column and left the middle of the page empty black at 1440",
+   "before": "raw/shots/2026-12-07/before-charging-dock-1440.png",
+   "after": "raw/shots/2026-12-07/after-charging-dock-1440.png, charging-dock-before-after-1440.png, devices-sheet-1440.png, phone-sheet-375.png",
+   "commit": "630d45b",
+   "revert": "git revert 630d45b (or delete the last line of assets/site.css and restore the h3 in product_page in build.py)",
+   "episode": 18
   }
  ]
 }

@@ -256,8 +256,17 @@
   "page": "",
   "defect": "/hardware/charging-dock/ at 1440: What it does sits in a narrow left column, At a glance has one row, and the middle of the page is empty black (raw/shots/2026-12-06/charging-dock-1440.png); next run widen the What it does list or set the two blocks side by side without the gap",
   "fix": "",
+  "state": "fixed",
+  "day": "2026-12-07",
+  "note": "one section device pages set the list in two columns and drop the repeated heading, 630d45b; raw/shots/2026-12-07/charging-dock-before-after-1440.png"
+ },
+ {
+  "id": "gallery-odd-phone",
+  "page": "",
+  "defect": "device pages at 375: a gallery with two images shows the second at half width with an empty black half beside it (Guide Hub, Charging Dock has one image so is fine); raw/shots/2026-12-07/phone-sheet-375.png; next run let the last odd image span both columns under 760px",
+  "fix": "",
   "state": "open",
-  "day": "2026-12-06",
-  "note": "/hardware/charging-dock/ at 1440: What it does sits in a narrow left column, At a glance has one row, and the middle of the page is empty black (raw/shots/2026-12-06/charging-dock-1440.png); next run widen the What it does list or set the two blocks side by side without the gap"
+  "day": "2026-12-07",
+  "note": "device pages at 375: a gallery with two images shows the second at half width with an empty black half beside it (Guide Hub, Charging Dock has one image so is fine); raw/shots/2026-12-07/phone-sheet-375.png; next run let the last odd image span both columns under 760px"
  }
 ]
