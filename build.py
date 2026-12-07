@@ -1271,7 +1271,7 @@ def product_page(p):
     if p["images"]:
         figs = "".join(f'<figure class="panel"><img src="{u("/assets/img/stock/" + f)}" alt="{e(cp)}" loading="lazy"><figcaption>{e(cp)}</figcaption></figure>' for f, cp in p["images"])
         gal = f'<section class="gallery"><div class="gal">{figs}</div></section>'
-    secs = "".join(f'<div class="feat"><h3>{e(h)}</h3><ul>{"".join("<li>" + e(i) + "</li>" for i in items)}</ul></div>' for h, items in p["sections"])
+    secs = "".join(f'<div class="feat">{"" if len(p["sections"]) == 1 else "<h3>" + e(h) + "</h3>"}<ul>{"".join("<li>" + e(i) + "</li>" for i in items)}</ul></div>' for h, items in p["sections"])
     specs = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in p["specs"])
     pairs = "".join(product_card(PBY[s]) for s in p.get("pairs", []))
     sols = "".join(sol_card(s) for s in SOLUTIONS if p["slug"] in s["devices"])
