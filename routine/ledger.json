@@ -1239,6 +1239,34 @@
    "gap_records": [],
    "reward": 3,
    "summary": "Episode 18 (Monday). Brand 1; five locked terms absent from the top 30. Search Console 28 days: 1 click, 143 impressions, position 38.4, data ends 5 Dec. All five owning pages Last crawl 30 Nov; indexing requested. Shipped 630d45b: one section device pages fixed at 1440. GA4 25 users, 32 views. Links 0. Reward 3."
+  },
+  {
+   "episode": 19,
+   "day": "2026-12-08",
+   "run_id": "aai-site-daily-2026-12-08",
+   "kind": "routine",
+   "reward": 6,
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "Arab American Instruments (brand)": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 143,
+     "position": 38.4,
+     "window": "28d"
+    },
+    "design": "last odd gallery image spans both columns under 760px; 8da4685",
+    "move_executed": "move 1 utilities and grid page 8da4685",
+    "move_proposed": "move 2 /saudi-arabia/"
+   },
+   "summary": "Episode 19: move 1 live (/industries/utilities-and-grid/), lab note on remote site monitoring, gallery fix at 375, Bing sitemap resubmitted, move 2 proposed (first country page). Reward 6."
   }
  ],
  "feedback": [
@@ -1612,6 +1640,24 @@
     "No lab note since 1 Dec. Next run (Tuesday 8 Dec): one note.",
     "Registrar signed out. Next run: re check.",
     "Perplexity c8 and c9. Next Saturday: ask them first."
+   ]
+  },
+  {
+   "episode": 19,
+   "day": "2026-12-08",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "move executed first and live",
+    "Tuesday lab note on time",
+    "gallery defect fixed with before and after"
+   ],
+   "not_good": [
+    "push deploy failed for the third run running. Next run: find the cause in pages.yml and nightly_push.sh or make the script start the fresh run itself.",
+    "Brave not searched. Next run: one Brave brand search.",
+    "Last crawl read on two of five owning pages. Next run: the other three, visible panel only.",
+    "GA4 not read. Next run: GA4 7 days and views on the utilities page.",
+    "Search Console data ends 5 Dec. Next run: read Queries only if past 7 Dec."
    ]
   }
  ],

@@ -239,6 +239,18 @@
    "commit": "630d45b",
    "revert": "git revert 630d45b (or delete the last line of assets/site.css and restore the h3 in product_page in build.py)",
    "episode": 18
+  },
+  {
+   "page": "/hardware/guide-hub/",
+   "width": "375",
+   "what": "a last odd gallery image spans both columns under 760px (Guide Hub, Patrol Gateway, Site Camera galleries)",
+   "why": "defect gallery-odd-phone and ep18 feedback: the second of two images sat at half width beside an empty black half",
+   "before": "raw/shots/2026-12-08/guide-hub-before-375.png",
+   "after": "raw/shots/2026-12-08/guide-hub-after-375.png",
+   "commit": "8da4685",
+   "revert": "remove .gal .panel:last-child:nth-child(even){grid-column:span 2} from the 760px rule in assets/site.css",
+   "episode": 19,
+   "day": "2026-12-08"
   }
  ]
 }

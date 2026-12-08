@@ -2827,6 +2827,116 @@
    "page": "/",
    "gsc_impressions": null,
    "gsc_position": null
+  },
+  {
+   "day": "2026-12-08",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "amd.com",
+    "cisco.com",
+    "dell.com",
+    "redhat.com",
+    "premai.io",
+    "mistral.ai",
+    "hpe.com",
+    "palantir.com",
+    "reddit.com"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-08",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "redhat.com",
+    "nvidia.com",
+    "reddit.com",
+    "arm.com",
+    "docs.edgeimpulse.com",
+    "ti.com",
+    "ibm.com",
+    "intel.com",
+    "cisco.com",
+    "advantech.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-08",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "domino.ai",
+    "iternal.ai",
+    "f5.com",
+    "hpe.com",
+    "dspace.mit.edu",
+    "mattermost.com",
+    "ibl.ai",
+    "reddit.com",
+    "youtube.com",
+    "community.openai.com"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-08",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "everfocus.com",
+    "securityinfowatch.com",
+    "i-pro.com",
+    "surveillancesecure.com",
+    "hailo.ai",
+    "amdmachines.com",
+    "newsroom.axis.com",
+    "reddit.com",
+    "ieeexplore.ieee.org"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-08",
+   "term": "sovereign edge AI",
+   "google_position": null,
+   "top10": [
+    "nutanix.com",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "cisco.com",
+    "redhat.com",
+    "sovaihub.com",
+    "cgi.com",
+    "cset.georgetown.edu",
+    "soff.se",
+    "connect.coforge.com"
+   ],
+   "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-08",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai"
+   ],
+   "page": "/",
+   "gsc_impressions": null,
+   "gsc_position": null
   }
  ]
 }

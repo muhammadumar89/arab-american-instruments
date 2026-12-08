@@ -16,9 +16,31 @@
   "metric": "GA4 views and form starts on /industries/utilities-and-grid/ and Search Console impressions on it by 21 Dec; if it draws any, the next industry page follows the sector with the most live signals",
   "revert": "git revert the commit that adds the page; the tile links back to /industries/#utilities-and-grid",
   "n": 1,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-08",
   "judge_day": "2026-12-21",
+  "outcome": "Built /industries/utilities-and-grid/ (Edge AI for utility and grid inspection: job, three steps, Site Camera, Solar Relay, Patrol Gateway, what the operator keeps, three FAQ with FAQPage data, Request a deployment prefilled by ?industry=utilities); Utilities tile on home, solutions and industries links to it; sitemap, llms.txt, index.md, IndexNow. Commit 8da4685, live. Revert: git revert 8da4685",
+  "executed_in_episode": 19
+ },
+ {
+  "day": "2026-12-08",
+  "episode": 19,
+  "owner": "routine",
+  "move": "Give arabamerican.ai its first country page, /saudi-arabia/: the hardware side of the in Kingdom story, from the Riyadh headquarters. Which devices run inside a Saudi perimeter, that models and records stay in the Kingdom on the operator's own servers, links to the Utilities and grid page and to the new codeatoms.ai/saudi-arabia/ operator brief, and a Request a deployment button prefilled with the country",
+  "hypothesis": "Saudi buyers ask for in country hosting and full ownership unprompted, and the research routine has just given them a Saudi operator brief on codeatoms.ai. A Saudi operator who wants to know what physical equipment runs inside the Kingdom has no page to land on at AAI; a country page that answers it, and that the codeatoms.ai brief can point to, gives both sites a pair and Google a Saudi landing for sovereign edge hardware.",
+  "grounded_in": [
+   "rd_moves: the research routine built https://codeatoms.ai/saudi-arabia/ on 8 Dec (in Kingdom hosting, operator owns code and data, named approver) and will hand it to a Saudi utility follow up on 15 Dec",
+   "pcs_bedrock: go to market is shifting to country stacks and ArabAmerican.ai is named among them; Saudi web form inbound asks for sovereignty terms unprompted",
+   "rg_connection_followups: a Saudi utility inspection director is queued for a second touch 14 to 18 Dec"
+  ],
+  "why_new": "The site has no country page; every page is organised by device, solution or industry. It would be the first AAI page paired with a page another agent built, linking both ways.",
+  "first_step": "Run of 9 Dec: in build.py add COUNTRY_PAGES and one page /saudi-arabia/ (title 'Sovereign edge AI devices in Saudi Arabia'; film header with a gated clip already in assets, riyadh-day or desert-aerial; first screen: headquartered in Riyadh, devices run their models inside your perimeter in the Kingdom, 'Built inside your perimeter. Owned outright.'; a block of four devices most asked for there (Fleet Vision Unit, Site Camera, Solar Relay, Field Band); a What stays in the Kingdom list; three questions with FAQ data; links to /industries/utilities-and-grid/ and to https://codeatoms.ai/saudi-arabia/; Request a deployment to /build/?country=sa which prefills Country with Saudi Arabia). Link it from /about/ and the footer, sitemap, llms.txt, index.md, IndexNow. No company, prospect or person named. Do not link saudistack.ai while its certificate is broken.",
+  "metric": "GA4 views and form starts on /saudi-arabia/ and referrals from codeatoms.ai, Search Console impressions on it by 23 Dec",
+  "revert": "git revert the commit that adds the page",
+  "n": 2,
+  "status": "proposed",
+  "execute_day": "2026-12-09",
+  "judge_day": "2026-12-22",
   "outcome": "",
   "executed_in_episode": null
  }

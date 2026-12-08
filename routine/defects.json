@@ -265,8 +265,8 @@
   "page": "",
   "defect": "device pages at 375: a gallery with two images shows the second at half width with an empty black half beside it (Guide Hub, Charging Dock has one image so is fine); raw/shots/2026-12-07/phone-sheet-375.png; next run let the last odd image span both columns under 760px",
   "fix": "",
-  "state": "open",
-  "day": "2026-12-07",
-  "note": "device pages at 375: a gallery with two images shows the second at half width with an empty black half beside it (Guide Hub, Charging Dock has one image so is fine); raw/shots/2026-12-07/phone-sheet-375.png; next run let the last odd image span both columns under 760px"
+  "state": "fixed",
+  "day": "2026-12-08",
+  "note": "a last odd gallery image spans both columns under 760px, 8da4685; raw/shots/2026-12-08/guide-hub-before-after-375.png"
  }
 ]
