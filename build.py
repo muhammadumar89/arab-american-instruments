@@ -288,7 +288,7 @@ INDUSTRIES = [
     ("Fleets and logistics", "dashcam-desert", "Driver safety, vehicle data and video for fleets of heavy trucks.", ["fleet-vision-unit", "vehicle-interface-module"]),
     ("Crowd and walker safety", "walkers-desert", "Bands, hubs and relays that keep large groups covered on long routes far from the network.", ["field-band", "guide-hub", "solar-relay"]),
     ("Energy and pipelines", "pumpjacks-desert", "Sensing and control on wells, valves and lines, on links you own.", ["solar-relay", "vehicle-interface-module"]),
-    ("Utilities and grid", "substation", "Monitoring and control near the equipment, isolated from the public internet.", []),
+    ("Utilities and grid", "substation", "Monitoring and control near the equipment, isolated from the public internet.", ["site-camera", "solar-relay", "patrol-gateway"]),
     ("Agriculture and water", "irrigation", "Low power sensing and pump control across fields and wells.", ["solar-relay"]),
     ("Government and critical sites", "cams-sunset", "Vehicles, people and sites that must run inside a perimeter, on air gapped links, with hardware you can audit part by part.", ["fleet-vision-unit", "field-band", "patrol-gateway", "solar-relay"]),
     ("Remote and closed sites", "desert-aerial", "Border, camp and range sites where nothing may leave the perimeter.", ["patrol-gateway", "guide-hub"]),
@@ -296,7 +296,62 @@ INDUSTRIES = [
     ("Ports and supply chain", "harbor-night", "Tracking and sensing for yards, terminals and the trucks that serve them.", ["fleet-vision-unit"]),
 ]
 
+# Industry pages: one job an operator owns, answered by named devices (move 1, 8 Dec 2026).
+IND_PAGES = {
+    "Utilities and grid": {
+        "slug": "utilities-and-grid",
+        "seo": "Edge AI for utility and grid inspection",
+        "tagline": "Line, pole and substation inspection at sites with no network.",
+        "job": "One job: know the state of every line, pole and substation yard, including the ones far from coverage. Devices on the pole and at the gate read what they see on the unit and report over links the utility owns.",
+        "desc": "Edge AI for utility and grid inspection: cameras and relays that watch lines, poles and substation yards with no network, owned by the operator.",
+        "devices": ["site-camera", "solar-relay", "patrol-gateway"],
+        "steps": [
+            ("At the substation", "A Site Camera watches the yard, the gate and the fence line. It raises an event when a person or vehicle enters a zone, and keeps the video on site."),
+            ("Along the line", "Solar Relays bolt onto poles, run on the sun and carry sensor readings and events pole to pole until one reaches an uplink."),
+            ("On patrol", "A Patrol Gateway on the inspection vehicle picks up the mesh where it ends and shows each event on a live map in the cab."),
+        ],
+        "keeps": [
+            "The video, which stays on the unit and leaves only as the clips you choose",
+            "The models, as open weights you host and update with keys you hold",
+            "The links, over your own mesh, radio, satellite or private network",
+            "The records, on Command running on your own servers",
+            "The design, the parts list and the firmware, handed over at the end of the build",
+        ],
+    },
+}
+
 NOTES = [
+    {
+        "slug": "how-to-monitor-remote-sites-with-no-network",
+        "title": "How to monitor remote sites with no network",
+        "sub": "A remote site with no coverage can still be watched in real time. The decision moves onto the device, and the link carries only what matters.",
+        "date": "8 Dec 2026",
+        "film": "pumpjacks-desert",
+        "body": [
+            ("p", "Remote site monitoring with no network means the devices on the site decide for themselves, and only events travel."),
+            ("p", "Wells, substations, pumping stations and relay huts sit far from coverage. The work of watching them should not depend on a link that comes and goes."),
+            ("h", "Why the old way breaks at remote sites"),
+            ("p", "A camera that streams video to a control room needs a fat, steady link. Far from town, that link is the first thing to fail."),
+            ("p", "When it fails, the site goes dark. Someone drives out to check, often hours later."),
+            ("h", "Move the decision onto the device"),
+            ("p", "An edge AI device carries its own model. It reads every frame or reading where it is captured, and raises an event when it sees what it was asked to find."),
+            ("p", "The site keeps watching with every link down. The record is kept on the unit until a link returns."),
+            ("h", "What travels, and over what"),
+            ("table", [
+                ["What", "How big", "How it travels"],
+                ["An event: a person at a gate, a fault, a level crossed", "A few bytes", "Mesh, radio or satellite, in seconds"],
+                ["A short clip of the event", "Small", "When a link allows, or on request"],
+                ["Continuous video", "Large", "Stays on the unit; pulled only when needed"],
+            ]),
+            ("h", "How a remote site stays connected"),
+            ("p", "Relays on poles run on the sun and pass events from one to the next until one reaches an uplink. Where nothing reaches, a patrol vehicle collects the records as it drives past."),
+            ("p", "Every link is one the operator owns, so nothing leaves the perimeter by accident."),
+            ("h", "What to ask before you deploy"),
+            ("p", "Ask whether each device still decides with every link down. Ask what leaves the site, and who chooses. Ask who holds the keys that sign an update."),
+            ("p", "When the answers are on the device, only what you choose, and you, the site is monitored and stays yours."),
+            ("links", [("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI devices", "/products/"), ("Sovereign AI hardware", "/hardware/")]),
+        ],
+    },
     {
         "slug": "what-is-sovereign-ai-hardware",
         "title": "What is sovereign AI hardware?",
@@ -693,7 +748,7 @@ BING_VERIFY = "C0BA30668F739D132B60D2147D569A8E"
 BING_VERIFY_2 = "46BBC66EF7F3D4373C1B99162097366F"  # second Bing Webmaster Tools account (the work account signed in to Chrome), added 4 Dec 2026
 
 ORG_ID = SITE_URL + "/#organization"
-CRUMBS = {"/": "Home", "/products/": "Products", "/hardware/": "Hardware", "/solutions/": "Solutions", "/lab/": "Design Lab"}
+CRUMBS = {"/": "Home", "/products/": "Products", "/hardware/": "Hardware", "/solutions/": "Solutions", "/lab/": "Design Lab", "/industries/": "Industries"}
 
 # Search titles: what a searcher types comes first; locked terms lead on their owning page (routine/locked.json).
 # The home page is frozen (brand query at Google position 1) and is not listed here. H1 and breadcrumbs keep the short title.
@@ -725,7 +780,7 @@ SEO_TITLES = {
     "/lab/what-is-sovereign-ai-hardware/": "What Is Sovereign AI Hardware? Four Layers You Should Hold",
 }
 # Lab notes that serve as stepping stones to a locked term: each is shown on the term's owning page and links back to it.
-LAB_FOR = {"/products/cameras/": ["how-to-choose-an-edge-ai-camera"], "/hardware/": ["what-is-sovereign-ai-hardware"]}
+LAB_FOR = {"/industries/utilities-and-grid/": ["how-to-monitor-remote-sites-with-no-network"], "/products/cameras/": ["how-to-choose-an-edge-ai-camera"], "/hardware/": ["what-is-sovereign-ai-hardware"]}
 # One sentence under the H1 of each locked term's owning page that answers the term in its own words (routine/locked.json).
 ANSWERS = {
     "/hardware/": "Sovereign AI hardware is a device that runs its vision and language models on the unit, with open weights you host and keys you hold.",
@@ -800,6 +855,11 @@ TERM_CMP = {
     ], ("See the sovereign AI hardware these models run on", "/hardware/")),
 }
 TERM_FAQ = {
+    "/industries/utilities-and-grid/": ("Questions about edge AI for utilities", [
+        ("How is edge AI used in utility and grid inspection?", "Cameras and sensors at substations and on poles run their models on the unit. They raise events for intrusions, faults and changes in the yard or along the line, and send them over links the utility owns.", None),
+        ("Does grid inspection with edge AI need a network?", "No. Each device decides alone and stores what it sees. Relays carry events pole to pole, and a patrol vehicle collects them where nothing else reaches.", ("See how air gapped AI works", "/solutions/airgap/")),
+        ("Who owns the video and the data?", "The operator does. Video stays on the unit, the models are open weights you host, and every update is signed with keys you hold.", ("How ownership works", "/supply-chain/")),
+    ]),
     "/solutions/airgap/": ("Questions about air gapped AI", [
         ("What is an air gap in AI?", "An air gap in AI is the absence of any path between the system and a public network. The models, the data they see and their answers stay inside one perimeter.", None),
         ("What does air gapped mean for the devices?", "Each device carries its own model and keeps working with every link down. It stores what it sees and forwards it over links you own.", None),
@@ -1103,8 +1163,12 @@ def sol_card(s):
     return f'<a class="card sol" href="{u("/solutions/" + s["slug"] + "/")}"><div class="cm"><img src="{u("/assets/video/" + s["film"] + ".jpg")}" alt="" loading="lazy">{video_tag(s["film"])}</div><div class="cb"><h3>{e(s["name"])}</h3><p>{e(s["tag"])}</p><span class="more">See the solution <i>&rarr;</i></span></div></a>'
 
 
+def ind_url(n):
+    return u("/industries/" + IND_PAGES[n]["slug"] + "/") if n in IND_PAGES else u("/industries/") + "#" + slugify(n)
+
+
 def ind_tile(n, f):
-    return f'<a class="itile" href="{u("/industries/")}#{slugify(n)}"><div class="cm"><img src="{u("/assets/video/" + f + ".jpg")}" alt="" loading="lazy">{video_tag(f)}</div><h3>{e(n)}</h3></a>'
+    return f'<a class="itile" href="{ind_url(n)}"><div class="cm"><img src="{u("/assets/video/" + f + ".jpg")}" alt="" loading="lazy">{video_tag(f)}</div><h3>{e(n)}</h3></a>'
 
 
 OWN = [
@@ -1331,8 +1395,36 @@ def industries():
     rows = ""
     for i, (n, f, d, ps) in enumerate(INDUSTRIES):
         links = "".join(f'<a href="{dev_url(PBY[s])}">{e(PBY[s]["name"])} <i>&rarr;</i></a>' for s in ps) or f'<a href="{u("/build/")}">Request a deployment <i>&rarr;</i></a>'
+        if n in IND_PAGES:
+            links = f'<a href="{ind_url(n)}">{e(IND_PAGES[n]["seo"])} <i>&rarr;</i></a>' + links
         rows += f'<div id="{slugify(n)}">' + split(f"0{i + 1}", e(n), e(d), panel_video(f), links, side="right" if i % 2 == 0 else "left", cls="line") + "</div>"
     page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + cta(), "/solutions/")
+
+    for n, f, d, ps in INDUSTRIES:
+        if n in IND_PAGES:
+            industry_page(n, f, IND_PAGES[n])
+
+
+def industry_page(n, f, ip):
+    path = f"/industries/{ip['slug']}/"
+    q = ip["slug"].split("-")[0]
+    actions = f'<div class="actions">{pill(u("/build/") + "?industry=" + q, "Request a deployment", True)}{pill(u("/industries/"), "All industries")}</div>'
+    head = film_head(f, f"Industries · {n}", e(ip["seo"]), ip["tagline"], e(ip["job"]) + "<br><br>Built inside your perimeter. Owned outright.", actions)
+    steps = "".join(f'<div class="card flat"><div class="cb"><h3>{e(a)}</h3><p>{e(b)}</p></div></div>' for a, b in ip["steps"])
+    devs = "".join(product_card(PBY[d]) for d in ip["devices"])
+    keeps = "".join(f"<li>{e(x)}</li>" for x in ip["keeps"])
+    body = (
+        head
+        + f'<section class="cards"><div class="wrap"><div class="head">{label("How it runs")}<h2>From the yard to the line.</h2></div><div class="grid3">{steps}</div></div></section>'
+        + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What the operator keeps")}<ul class="points">{keeps}</ul></div><aside>{label("Built inside your perimeter")}<p>Every unit runs its models on site and keeps working with every link down. Nothing depends on a service outside the operator&rsquo;s network.</p>{pill(u("/solutions/airgap/"), "Air gapped AI")}{pill(u("/supply-chain/"), "How ownership works")}</aside></div></div></section>'
+        + own_strip()
+        + term_faq(path)
+        + lab_section(path)
+        + cta("Deploy inspection inside your perimeter.")
+    )
+    SEO_TITLES.setdefault(path, ip["seo"])
+    page(path, n, ip["desc"], body, "/solutions/", ld=ld_faq(path))
 
 
 def lab():
@@ -1475,7 +1567,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request a deployment of Arab American Instruments edge devices.", head + form, "")
 
