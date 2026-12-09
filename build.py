@@ -320,6 +320,29 @@ IND_PAGES = {
     },
 }
 
+# Country pages: the hardware side of an in country story, paired with a sister site page (move 2, 9 Dec 2026).
+COUNTRY_PAGES = {
+    "saudi-arabia": {
+        "name": "Saudi Arabia",
+        "code": "sa",
+        "film": "riyadh-day",
+        "seo": "Sovereign edge AI devices in Saudi Arabia",
+        "tagline": "Headquartered in Riyadh. Built inside your perimeter in the Kingdom.",
+        "lede": "Our devices run their vision and language models on the unit, inside your perimeter in the Kingdom. Models, video and records stay on your own servers.",
+        "desc": "Sovereign edge AI devices in Saudi Arabia: cameras, relays and wearables that run open weight models inside your perimeter, from our Riyadh headquarters.",
+        "devices": ["fleet-vision-unit", "site-camera", "solar-relay", "field-band"],
+        "stays": [
+            "The models, as open weights hosted on your servers in the Kingdom",
+            "The video and sensor data, read on the unit where it is captured",
+            "The records and the event history, on Command running inside your network",
+            "The keys that sign every update, held by your own team",
+            "The design, the parts list and the firmware, handed over at the end of the build",
+        ],
+        "links": [("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Air gapped AI", "/solutions/airgap/"), ("Sovereignty", "/solutions/sovereignty/")],
+        "sister": ("Read the sovereign AI operator brief for Saudi Arabia", "https://codeatoms.ai/saudi-arabia/"),
+    },
+}
+
 NOTES = [
     {
         "slug": "how-to-monitor-remote-sites-with-no-network",
@@ -701,7 +724,7 @@ def footer():
 <div><h4>Products</h4>{prods}</div>
 <div><h4>Solutions</h4>{sols}</div>
 <div><h4>Company</h4>{comp}</div>
-<div><h4>Headquarters</h4><p>Riyadh, Saudi Arabia</p><p>Dallas, Texas, United States</p></div>
+<div><h4>Headquarters</h4><p><a href="{u("/saudi-arabia/")}">Riyadh, Saudi Arabia</a></p><p>Dallas, Texas, United States</p></div>
 </div>
 <div class="legal"><span>Arab American Instruments is a fully owned subsidiary of CodeNinja</span><span>&copy; 2026 Arab American Instruments</span></div>
 </div></footer>'''
@@ -855,6 +878,11 @@ TERM_CMP = {
     ], ("See the sovereign AI hardware these models run on", "/hardware/")),
 }
 TERM_FAQ = {
+    "/saudi-arabia/": ("Questions about sovereign edge AI in Saudi Arabia", [
+        ("Can the AI models stay inside Saudi Arabia?", "Yes. Every device runs open weight models on the unit, and Command runs on your own servers in the Kingdom. Nothing needs a service outside your network.", None),
+        ("Which devices are deployed most in the Kingdom?", "Fleet Vision Units on trucks and buses, Site Cameras at gates and yards, Solar Relays across open ground, and Field Bands for crews working in heat and remote sites.", ("All hardware", "/hardware/")),
+        ("Who owns the devices and the data?", "You do, outright. The video stays on the unit, the models are yours to host and update, and every update is signed with keys you hold.", ("How ownership works", "/supply-chain/")),
+    ]),
     "/industries/utilities-and-grid/": ("Questions about edge AI for utilities", [
         ("How is edge AI used in utility and grid inspection?", "Cameras and sensors at substations and on poles run their models on the unit. They raise events for intrusions, faults and changes in the yard or along the line, and send them over links the utility owns.", None),
         ("Does grid inspection with edge AI need a network?", "No. Each device decides alone and stores what it sees. Relays carry events pole to pole, and a patrol vehicle collects them where nothing else reaches.", ("See how air gapped AI works", "/solutions/airgap/")),
@@ -1427,6 +1455,26 @@ def industry_page(n, f, ip):
     page(path, n, ip["desc"], body, "/solutions/", ld=ld_faq(path))
 
 
+def country_page(slug, c):
+    path = f"/{slug}/"
+    actions = f'<div class="actions">{pill(u("/build/") + "?country=" + c["code"], "Request a deployment", True)}{pill(u("/hardware/"), "All hardware")}</div>'
+    head = film_head(c["film"], f"Deployments · {c['name']}", e(c["seo"]), c["tagline"], e(c["lede"]) + "<br><br>Built inside your perimeter. Owned outright.", actions)
+    devs = "".join(product_card(PBY[d]) for d in c["devices"])
+    stays = "".join(f"<li>{e(x)}</li>" for x in c["stays"])
+    links = "".join(pill(u(h), t) for t, h in c["links"])
+    st, sh = c["sister"]
+    body = (
+        head
+        + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices asked for most in the Kingdom.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4">{devs}</div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What stays in the Kingdom")}<ul class="points">{stays}</ul></div><aside>{label("From Riyadh")}<p>Our headquarters is in Riyadh. Every unit runs its models on site and keeps working with every link down.</p><div class="actions">{links}</div><p><a href="{sh}">{e(st)} <i>&rarr;</i></a></p></aside></div></div></section>'
+        + own_strip()
+        + term_faq(path)
+        + cta(f"Deploy inside your perimeter in {c['name']}.")
+    )
+    SEO_TITLES.setdefault(path, c["seo"])
+    page(path, c["name"], c["desc"], body, "/about/", ld=ld_faq(path))
+
+
 def lab():
     head = film_head("smt-line", "Design Lab", "We publish what we learn.", "Engineering notes from Arab American Instruments.", "The decisions behind our devices, the numbers behind our links, and the tradeoffs we weighed. Our customers own their designs; the method we share with everyone.")
     notes = "".join(note_card(n) for n in NOTES)
@@ -1567,7 +1615,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request a deployment of Arab American Instruments edge devices.", head + form, "")
 
@@ -1590,7 +1638,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -1655,7 +1703,10 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); extras()
+    industries(); lab(); supply(); about(); build_page()
+    for k, c in COUNTRY_PAGES.items():
+        country_page(k, c)
+    extras()
     print(f"built {len(PAGES)} pages into {OUT}")
 
 
