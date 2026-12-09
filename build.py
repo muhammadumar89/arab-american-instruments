@@ -338,7 +338,7 @@ COUNTRY_PAGES = {
             "The keys that sign every update, held by your own team",
             "The design, the parts list and the firmware, handed over at the end of the build",
         ],
-        "links": [("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Air gapped AI", "/solutions/airgap/"), ("Sovereignty", "/solutions/sovereignty/")],
+        "links": [("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Air gapped AI", "/solutions/airgap/"), ("Sovereign edge AI", "/solutions/sovereignty/")],
         "sister": ("Read the sovereign AI operator brief for Saudi Arabia", "https://codeatoms.ai/saudi-arabia/"),
     },
 }
