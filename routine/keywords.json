@@ -2937,6 +2937,97 @@
    "page": "/",
    "gsc_impressions": null,
    "gsc_position": null
+  },
+  {
+   "day": "2026-12-09",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "amd.com",
+    "cisco.com",
+    "dell.com",
+    "redhat.com",
+    "mistral.ai",
+    "finance.yahoo.com",
+    "hpe.com",
+    "premai.io"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-09",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "redhat.com",
+    "nvidia.com",
+    "reddit.com",
+    "cisco.com",
+    "arm.com",
+    "docs.edgeimpulse.com",
+    "ibm.com",
+    "ti.com",
+    "intel.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-09",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "domino.ai",
+    "iternal.ai",
+    "f5.com",
+    "hpe.com",
+    "dspace.mit.edu",
+    "mattermost.com",
+    "ibl.ai"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-09",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "everfocus.com",
+    "securityinfowatch.com",
+    "i-pro.com",
+    "newsroom.axis.com",
+    "surveillancesecure.com",
+    "hailo.ai",
+    "amdmachines.com"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-09",
+   "term": "sovereign edge AI",
+   "google_position": 20,
+   "top10": [
+    "nutanix.com",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "redhat.com",
+    "cgi.com",
+    "cisco.com",
+    "cset.georgetown.edu",
+    "connect.coforge.com",
+    "sovaihub.com"
+   ],
+   "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
   }
  ]
 }

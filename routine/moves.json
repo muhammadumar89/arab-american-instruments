@@ -38,9 +38,31 @@
   "metric": "GA4 views and form starts on /saudi-arabia/ and referrals from codeatoms.ai, Search Console impressions on it by 23 Dec",
   "revert": "git revert the commit that adds the page",
   "n": 2,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-09",
   "judge_day": "2026-12-22",
+  "outcome": "Built /saudi-arabia/ (Sovereign edge AI devices in Saudi Arabia): riyadh-day film header, four devices, What stays in the Kingdom list, three FAQ with FAQPage data, links to utilities page, air gap, sovereignty and codeatoms.ai/saudi-arabia/, Request a deployment prefilled by ?country=sa; Riyadh in the footer links to it on every page; sitemap, llms.txt, index.md, IndexNow 200. Commit dfc8430, live 9 Dec. Revert: git revert dfc8430",
+  "executed_in_episode": 20
+ },
+ {
+  "day": "2026-12-09",
+  "episode": 20,
+  "owner": "routine",
+  "move": "Let a buyer choose the origin of the models their devices run: a 'Model origin' choice on the request form (US origin open weights for US federal and critical infrastructure buyers / any open weights, our recommendation) and a /united-states/ page from the Dallas headquarters that answers whether the devices run US origin open weights, linking the americanstack.ai register of American open weight models",
+  "hypothesis": "A US channel partner asked on 8 Dec whether US only models work, and American Stack published a register of American open weight models on 9 Dec. A US buyer bound by a US origin rule has nowhere on arabamerican.ai to learn that the devices honour it, and the form cannot record it; a page that answers it and a form field that captures it turn the question into a request.",
+  "grounded_in": [
+   "rd_moves 9 Dec: a US channel partner asked on 8 Dec whether US only models work; codeatoms.ai plans /us-origin-open-weights/",
+   "pks_episodes ep8 9 Dec: americanstack.ai/american-open-weight-models/ register live (698523b), linked from /american-sovereign-ai/",
+   "pcs_bedrock 8 Dec: US-only model question read as demand for a US-origin weights answer"
+  ],
+  "why_new": "The form has never asked about the model itself and no page states model origin; both earlier moves were organised by industry or country, this one by a buyer rule about the weights, and it is the first link from AAI to americanstack.ai.",
+  "first_step": "Run of 10 Dec: in build.py add a Model origin fieldset to /build/ (radio: 'Any open weights, chosen per device (recommended)' checked, 'US origin open weights only', 'Not known yet'), sent with the form as Model origin; ?origin=us preselects US origin. Add COUNTRY_PAGES['united-states'] (title 'Sovereign edge AI devices in the United States'; film a gated US clip already in assets, mojave-hwy or truck-desert; first screen: headquartered in Dallas, devices run open weights inside your perimeter, US origin open weights for buyers whose rules require them; four devices; What stays inside your perimeter list; three FAQ incl. 'Can the devices run only US origin models?'; links to /solutions/sovereignty/, /solutions/airgap/ and https://americanstack.ai/american-open-weight-models/; Request a deployment to /build/?country=us&origin=us). Dallas in the footer links to it; sitemap, llms.txt, index.md, IndexNow. Name no model maker, company or person; no word defence or military. Check the Lambda passes unknown fields through before shipping the field.",
+  "metric": "GA4 views and form starts on /united-states/, form requests carrying Model origin, Search Console impressions on the page by 23 Dec",
+  "revert": "git revert the commit that adds the page and the form field",
+  "n": 3,
+  "status": "proposed",
+  "execute_day": "2026-12-10",
+  "judge_day": "2026-12-23",
   "outcome": "",
   "executed_in_episode": null
  }

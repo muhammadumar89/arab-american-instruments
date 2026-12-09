@@ -251,6 +251,18 @@
    "revert": "remove .gal .panel:last-child:nth-child(even){grid-column:span 2} from the 760px rule in assets/site.css",
    "episode": 19,
    "day": "2026-12-08"
+  },
+  {
+   "page": "/industries/utilities-and-grid/ (every film header under 600px)",
+   "width": "375",
+   "what": "film header lede white 94 percent with a soft shadow; phero scrim middle stop .5 to .6 under 600px",
+   "why": "lede at 78 percent white over the bright substation lattice read about 3.6:1, under 4.5:1 for body copy",
+   "before": "raw/shots/2026-12-09/industries_utilities-and-grid-375.png",
+   "after": "raw/shots/2026-12-09/after-utilities-375.png, utilities-lede-before-after-375.png",
+   "commit": "d679855",
+   "revert": "delete the .banner.phero .lede line in the max-width:600px block of assets/site.css and set the scrim middle stop back to .5, or git revert d679855",
+   "episode": 20,
+   "day": "2026-12-09"
   }
  ]
 }

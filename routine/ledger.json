@@ -1267,6 +1267,31 @@
     "move_proposed": "move 2 /saudi-arabia/"
    },
    "summary": "Episode 19: move 1 live (/industries/utilities-and-grid/), lab note on remote site monitoring, gallery fix at 375, Bing sitemap resubmitted, move 2 proposed (first country page). Reward 6."
+  },
+  {
+   "episode": 20,
+   "day": "2026-12-09",
+   "run_id": "aai-site-daily-2026-12-09",
+   "kind": "routine",
+   "reward": 6,
+   "channels": {
+    "google": {
+     "sovereign edge AI": 20,
+     "brand": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 157,
+     "position": 37.6,
+     "window": "28d"
+    },
+    "move_executed": "move 2 /saudi-arabia/ dfc8430",
+    "move_proposed": "move 3 Model origin + /united-states/"
+   },
+   "defects": [
+    "phero-lede-grey fixed d679855"
+   ],
+   "summary": "Move 2 /saudi-arabia/ live; deploy jobs split; sovereign edge AI at 20; lede contrast fix; move 3 proposed."
   }
  ],
  "feedback": [
@@ -1659,6 +1684,23 @@
     "GA4 not read. Next run: GA4 7 days and views on the utilities page.",
     "Search Console data ends 5 Dec. Next run: read Queries only if past 7 Dec."
    ]
+  },
+  {
+   "episode": 20,
+   "day": "2026-12-09",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "move live first",
+    "deploy cause fixed",
+    "first locked term in top 30 left alone"
+   ],
+   "not_good": [
+    "Next run: confirm /saudi-arabia/ 200 for the stacks routine",
+    "Next run: live phone check of /saudi-arabia/",
+    "Next run: read Queries if Search Console ends 8 Dec or later",
+    "Next run: Bing discovered URL count"
+   ]
   }
  ],
  "seen": {
@@ -1694,7 +1736,9 @@
   "/solutions/safety/": "2026-12-03",
   "/solutions/security/": "2026-12-04",
   "/solutions/sovereignty/": "2026-12-04",
-  "/supply-chain/": "2026-12-05"
+  "/supply-chain/": "2026-12-05",
+  "/industries/utilities-and-grid/": "2026-12-09",
+  "/lab/how-to-monitor-remote-sites-with-no-network/": "2026-12-09"
  },
  "backlog": {
   "gsc-bing": {

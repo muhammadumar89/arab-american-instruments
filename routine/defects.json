@@ -268,5 +268,14 @@
   "state": "fixed",
   "day": "2026-12-08",
   "note": "a last odd gallery image spans both columns under 760px, 8da4685; raw/shots/2026-12-08/guide-hub-before-after-375.png"
+ },
+ {
+  "id": "phero-lede-grey",
+  "page": "",
+  "defect": "film header lede grey 78 percent over bright footage at 375 (about 3.6:1 on the utilities substation frame); lede white 94 percent with shadow and scrim middle .6 under 600px, d679855; raw/shots/2026-12-09/utilities-lede-before-after-375.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-09",
+  "note": "film header lede grey 78 percent over bright footage at 375 (about 3.6:1 on the utilities substation frame); lede white 94 percent with shadow and scrim middle .6 under 600px, d679855; raw/shots/2026-12-09/utilities-lede-before-after-375.png"
  }
 ]
