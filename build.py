@@ -340,6 +340,36 @@ COUNTRY_PAGES = {
         ],
         "links": [("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Air gapped AI", "/solutions/airgap/"), ("Sovereign edge AI", "/solutions/sovereignty/")],
         "sister": ("Read the sovereign AI operator brief for Saudi Arabia", "https://codeatoms.ai/saudi-arabia/"),
+        "devices_h": "The devices asked for most in the Kingdom.",
+        "stays_label": "What stays in the Kingdom",
+        "from_label": "From Riyadh",
+        "from_text": "Our headquarters is in Riyadh. Every unit runs its models on site and keeps working with every link down.",
+    },
+    # Move 3, 10 Dec 2026: the United States page answers the model origin question for US buyers.
+    "united-states": {
+        "name": "United States",
+        "code": "us",
+        "film": "dallas-sunset",
+        "seo": "Sovereign edge AI devices in the United States",
+        "tagline": "Headquartered in Dallas. US origin open weights where your rules require them.",
+        "lede": "Our devices run open weight vision and language models on the unit, inside your perimeter. For buyers whose rules require it, every model on every device is a US origin open weight model.",
+        "desc": "Sovereign edge AI devices in the United States: open weight models inside your perimeter, and US origin open weights for buyers whose rules require them.",
+        "devices": ["fleet-vision-unit", "site-camera", "patrol-gateway", "vehicle-interface-module"],
+        "stays": [
+            "The models, as open weights hosted on your own servers, US origin when your rules require it",
+            "The video and sensor data, read on the unit where it is captured",
+            "The records and the event history, on Command running inside your network",
+            "The keys that sign every update, held by your own team",
+            "The design, the parts list and the firmware, handed over at the end of the build",
+        ],
+        "links": [("Sovereign edge AI", "/solutions/sovereignty/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/")],
+        "sister": ("See the register of American open weight models", "https://americanstack.ai/american-open-weight-models/"),
+        "devices_h": "The devices asked for most in the United States.",
+        "stays_label": "What stays inside your perimeter",
+        "from_label": "From Dallas",
+        "from_text": "Our United States headquarters is in Dallas. You choose the origin of every model, and each unit keeps working with every link down.",
+        "origin": "us",
+        "sister2": ("Which open weight models in our published designs come from US labs", "https://codeatoms.ai/us-origin-open-weights/"),
     },
 }
 
@@ -724,7 +754,7 @@ def footer():
 <div><h4>Products</h4>{prods}</div>
 <div><h4>Solutions</h4>{sols}</div>
 <div><h4>Company</h4>{comp}</div>
-<div><h4>Headquarters</h4><p><a href="{u("/saudi-arabia/")}">Riyadh, Saudi Arabia</a></p><p>Dallas, Texas, United States</p></div>
+<div><h4>Headquarters</h4><p><a href="{u("/saudi-arabia/")}">Riyadh, Saudi Arabia</a></p><p><a href="{u("/united-states/")}">Dallas, Texas, United States</a></p></div>
 </div>
 <div class="legal"><span>Arab American Instruments is a fully owned subsidiary of CodeNinja</span><span>&copy; 2026 Arab American Instruments</span></div>
 </div></footer>'''
@@ -878,6 +908,16 @@ TERM_CMP = {
     ], ("See the sovereign AI hardware these models run on", "/hardware/")),
 }
 TERM_FAQ = {
+    "/products/workforce/": ("Questions about equipment for remote workers", [
+        ("What equipment do remote workers need when there is no signal?", "A wearable that reports position, heart rate and skin temperature on its own, a hub that collects those reports on site, and a dock that charges and syncs the bands at the end of a shift. Field Band, Guide Hub and Charging Dock do this with no cellular or satellite link at all.", ("See the Field Band", "/hardware/field-band/")),
+        ("How does a remote worker call for help with no network?", "One button on the Field Band raises an alert. The band passes it hand to hand through other bands and hubs nearby until it reaches a Guide Hub, which tells the supervisor on site.", ("See the Guide Hub", "/hardware/guide-hub/")),
+        ("Who sees the location and health data?", "Only your own team. The readings stay on the band, the hub and Command running inside your network, and nothing is sent to an outside service.", ("How ownership works", "/supply-chain/")),
+    ]),
+    "/united-states/": ("Questions about sovereign edge AI in the United States", [
+        ("Can the devices run only US origin models?", "Yes. Choose US origin open weights on the request and every vision and language model on every device comes from a US developer, hosted on your own servers.", ("See the register of American open weight models", "https://americanstack.ai/american-open-weight-models/")),
+        ("Where do the models run?", "On the unit itself, and on Command running inside your network. Nothing needs a service outside your perimeter, and every device keeps working with every link down.", ("How air gapped AI works", "/solutions/airgap/")),
+        ("Who owns the devices and the data?", "You do, outright. The video stays on the unit, the models are yours to host and update, and every update is signed with keys you hold.", ("How ownership works", "/supply-chain/")),
+    ]),
     "/saudi-arabia/": ("Questions about sovereign edge AI in Saudi Arabia", [
         ("Can the AI models stay inside Saudi Arabia?", "Yes. Every device runs open weight models on the unit, and Command runs on your own servers in the Kingdom. Nothing needs a service outside your network.", None),
         ("Which devices are deployed most in the Kingdom?", "Fleet Vision Units on trucks and buses, Site Cameras at gates and yards, Solar Relays across open ground, and Field Bands for crews working in heat and remote sites.", ("All hardware", "/hardware/")),
@@ -927,7 +967,7 @@ def term_faq(path):
     if path not in TERM_FAQ:
         return ""
     h, qs = TERM_FAQ[path]
-    items = "".join(f'<div class="faq"><h3>{e(q)}</h3><p>{e(a)}</p>{f"""<p><a href="{u(l[1])}">{e(l[0])}</a></p>""" if l else ""}</div>' for q, a, l in qs)
+    items = "".join(f'<div class="faq"><h3>{e(q)}</h3><p>{e(a)}</p>{f"""<p><a href="{l[1] if l[1].startswith("http") else u(l[1])}">{e(l[0])}</a></p>""" if l else ""}</div>' for q, a, l in qs)
     return f'<section class="detail faqs"><div class="wrap">{label("Questions")}<h2>{e(h)}</h2><div class="faqgrid">{items}</div></div></section>'
 
 
@@ -1457,7 +1497,8 @@ def industry_page(n, f, ip):
 
 def country_page(slug, c):
     path = f"/{slug}/"
-    actions = f'<div class="actions">{pill(u("/build/") + "?country=" + c["code"], "Request a deployment", True)}{pill(u("/hardware/"), "All hardware")}</div>'
+    q = "?country=" + c["code"] + ("&origin=" + c["origin"] if c.get("origin") else "")
+    actions = f'<div class="actions">{pill(u("/build/") + q, "Request a deployment", True)}{pill(u("/hardware/"), "All hardware")}</div>'
     head = film_head(c["film"], f"Deployments · {c['name']}", e(c["seo"]), c["tagline"], e(c["lede"]) + "<br><br>Built inside your perimeter. Owned outright.", actions)
     devs = "".join(product_card(PBY[d]) for d in c["devices"])
     stays = "".join(f"<li>{e(x)}</li>" for x in c["stays"])
@@ -1465,8 +1506,8 @@ def country_page(slug, c):
     st, sh = c["sister"]
     body = (
         head
-        + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices asked for most in the Kingdom.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4">{devs}</div></div></section>'
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What stays in the Kingdom")}<ul class="points">{stays}</ul></div><aside>{label("From Riyadh")}<p>Our headquarters is in Riyadh. Every unit runs its models on site and keeps working with every link down.</p><div class="actions">{links}</div><p><a href="{sh}">{e(st)} <i>&rarr;</i></a></p></aside></div></div></section>'
+        + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>{e(c["devices_h"])}</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4">{devs}</div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label(c["stays_label"])}<ul class="points">{stays}</ul></div><aside>{label(c["from_label"])}<p>{e(c["from_text"])}</p><div class="actions">{links}</div><p><a href="{sh}">{e(st)} <i>&rarr;</i></a></p>{"".join(f'<p><a href="{c["sister2"][1]}">{e(c["sister2"][0])} <i>&rarr;</i></a></p>' for _ in [0] if c.get("sister2"))}</aside></div></div></section>'
         + own_strip()
         + term_faq(path)
         + cta(f"Deploy inside your perimeter in {c['name']}.")
@@ -1596,6 +1637,8 @@ def build_page():
     qty = [("Pilot run, 10 to 100 units (recommended first step)", True), ("Prototype, under 10 units", False), ("Production, 100 to 1,000 units", False), ("Fleet or national scale, over 1,000 units", False)]
     qopts = "".join(f'<label class="opt"><input type="radio" name="Quantity" value="{e(q)}"{" checked" if c else ""}><span>{e(q)}</span></label>' for q, c in qty)
     env = [("Air gapped: nothing may leave the site (recommended default)", True), ("Private network or private cloud", False), ("Public cellular or satellite is acceptable", False), ("Not known yet", False)]
+    org = [("Any open weights, the best fit for each device (recommended)", True), ("US origin open weights only", False), ("Not known yet", False)]
+    oopts = "".join(f'<label class="opt"><input type="radio" name="Origin" value="{e(q)}"{" checked" if c else ""}><span>{e(q)}</span></label>' for q, c in org)
     eopts = "".join(f'<label class="opt"><input type="radio" name="Connectivity" value="{e(q)}"{" checked" if c else ""}><span>{e(q)}</span></label>' for q, c in env)
     form = f'''<section class="formwrap paper"><div class="wrap grid2">
 <div class="col text">{label("Request a deployment")}<h2>Describe the requirement. We scope the deployment.</h2>
@@ -1607,6 +1650,7 @@ def build_page():
 <label>Closest device<select name="Platform"><option value="Not yet decided">Not yet decided, recommend one</option>{opts}<option value="Command platform">Command platform</option><option value="Other controller">Other controller</option></select></label>
 <label>What must it sense, send or control?<textarea name="Requirement" rows="4" required placeholder="For example: cab and road cameras for a heavy truck fleet, vehicle data from the fleet port, events over cellular."></textarea></label>
 <fieldset><legend>Where will the data go?</legend>{eopts}</fieldset>
+<fieldset><legend>Where must the models come from?</legend>{oopts}</fieldset>
 <fieldset><legend>How many units to start?</legend>{qopts}</fieldset>
 <label>Timeline<input name="Timeline" placeholder="For example: pilot in Q1 2027"></label>
 <button class="btn" type="submit">Send the request</button>
@@ -1615,7 +1659,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request a deployment of Arab American Instruments edge devices.", head + form, "")
 
@@ -1638,7 +1682,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),

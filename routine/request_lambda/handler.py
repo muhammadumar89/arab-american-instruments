@@ -16,7 +16,7 @@ RECIPIENTS = [r.strip() for r in os.getenv("RECIPIENTS", "hello@codeninjaconsult
 MAIL_FROM = os.getenv("MAIL_FROM", "Arab American Instruments <noreply@codeatoms.ai>")
 EMAIL = re.compile(r"^[^@\s<>]+@[^@\s<>]+\.[A-Za-z]{2,}$")
 LIMITS = {"Name": 120, "Organisation": 160, "Email": 200, "Country": 120, "Platform": 120, "Requirement": 4000,
-          "Connectivity": 160, "Quantity": 160, "Timeline": 200, "page": 300}
+          "Connectivity": 160, "Origin": 160, "Quantity": 160, "Timeline": 200, "page": 300}
 FREE_MAIL = {"gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "aol.com", "proton.me", "protonmail.com"}
 
 
@@ -59,6 +59,7 @@ def handler(event, context):
     lines = [f"Name: {f['Name']}", f"Email: {f['Email']}" + ("  (personal address)" if domain in FREE_MAIL else ""),
              f"Organisation: {f['Organisation']}", f"Country: {f['Country'] or 'not given'}",
              f"Closest device: {f['Platform'] or 'not given'}", f"Where the data goes: {f['Connectivity'] or 'not given'}",
+             f"Model origin: {f['Origin'] or 'not given'}",
              f"Units to start: {f['Quantity'] or 'not given'}", f"Timeline: {f['Timeline'] or 'not given'}", "",
              "Requirement:", f["Requirement"], "",
              f"Sent from {f['page'] or 'https://arabamerican.ai/build/'} at {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}.",
