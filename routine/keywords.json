@@ -91,14 +91,14 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "page",
    "term": "/",
    "page": "/",
    "clicks": 1,
-   "impressions": 22,
-   "position": 2.4,
+   "impressions": 24,
+   "position": 2.3,
    "window_days": 28
   },
   {
@@ -127,14 +127,14 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "page",
    "term": "/about/",
    "page": "/about/",
    "clicks": 0,
-   "impressions": 13,
-   "position": 8.4,
+   "impressions": 22,
+   "position": 24.0,
    "window_days": 28
   },
   {
@@ -211,15 +211,21 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "query",
    "term": "arabic equipment for remote workers",
    "page": "/products/workforce/",
    "clicks": 0,
-   "impressions": 13,
-   "position": 8.5,
-   "window_days": 28
+   "impressions": 20,
+   "position": 8.0,
+   "window_days": 28,
+   "last_fix": {
+    "commit": "c6f7282",
+    "what": "FAQ section headed Questions about equipment for remote workers, three answers in the searcher words (query arabic equipment for remote workers at position 8)",
+    "clicks_at_fix": 0,
+    "day": "2026-12-10"
+   }
   },
   {
    "first_seen": "2026-11-27",
@@ -247,15 +253,21 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "page",
    "term": "/products/workforce/",
    "page": "/products/workforce/",
    "clicks": 0,
-   "impressions": 16,
-   "position": 8.9,
-   "window_days": 28
+   "impressions": 24,
+   "position": 8.2,
+   "window_days": 28,
+   "last_fix": {
+    "commit": "c6f7282",
+    "what": "FAQ section headed Questions about equipment for remote workers, three answers in the searcher words (query arabic equipment for remote workers at position 8)",
+    "clicks_at_fix": 0,
+    "day": "2026-12-10"
+   }
   },
   {
    "first_seen": "2026-11-27",
@@ -331,7 +343,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "query",
    "term": "air gapped ai",
@@ -373,19 +385,19 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "page",
    "term": "/hardware/vehicle-interface-module/",
    "page": "/hardware/vehicle-interface-module/",
    "clicks": 0,
-   "impressions": 22,
-   "position": 49.5,
+   "impressions": 28,
+   "position": 48.7,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "page",
    "term": "/lab/what-is-air-gapped-ai/",
@@ -397,7 +409,7 @@
   },
   {
    "first_seen": "2026-11-29",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "query",
    "term": "vehicle interface module",
@@ -481,14 +493,14 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-10",
    "status": "open",
    "kind": "page",
    "term": "/hardware/patrol-gateway/",
    "page": "/hardware/patrol-gateway/",
    "clicks": 0,
-   "impressions": 12,
-   "position": 5.5,
+   "impressions": 15,
+   "position": 5.1,
    "window_days": 28,
    "last_fix": {
     "commit": "fdda31f",
@@ -3023,6 +3035,102 @@
     "cisco.com",
     "cset.georgetown.edu",
     "connect.coforge.com",
+    "sovaihub.com"
+   ],
+   "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-10",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "amd.com",
+    "cisco.com",
+    "dell.com",
+    "redhat.com",
+    "hpe.com",
+    "premai.io",
+    "mistral.ai",
+    "palantir.com"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-10",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "redhat.com",
+    "nvidia.com",
+    "reddit.com",
+    "cisco.com",
+    "arm.com",
+    "edgeimpulse.com",
+    "ti.com",
+    "ibm.com",
+    "intel.com",
+    "advantech.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-10",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "iternal.ai",
+    "domino.ai",
+    "f5.com",
+    "reddit.com",
+    "hpe.com",
+    "mit.edu",
+    "go.ai",
+    "cyberagi.ai",
+    "youtube.com",
+    "ibl.ai"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-10",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "everfocus.com",
+    "securityinfowatch.com",
+    "i-pro.com",
+    "surveillancesecure.com",
+    "hailo.ai",
+    "amdmachines.com",
+    "ieee.org",
+    "reddit.com",
+    "axis.com"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-10",
+   "term": "sovereign edge AI",
+   "google_position": 21,
+   "top10": [
+    "nutanix.com",
+    "redhat.com",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "cisco.com",
+    "cgi.com",
+    "georgetown.edu",
     "sovaihub.com"
    ],
    "page": "/solutions/sovereignty/",

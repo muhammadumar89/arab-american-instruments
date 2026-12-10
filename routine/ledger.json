@@ -1292,6 +1292,37 @@
     "phero-lede-grey fixed d679855"
    ],
    "summary": "Move 2 /saudi-arabia/ live; deploy jobs split; sovereign edge AI at 20; lede contrast fix; move 3 proposed."
+  },
+  {
+   "episode": 21,
+   "day": "2026-12-10",
+   "kind": "routine",
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": 21,
+     "brand": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 177,
+     "position": 37,
+     "window": "28d"
+    },
+    "move_executed": "move 3 c6f7282",
+    "move_proposed": "move 4 device chooser"
+   },
+   "defects": [
+    "build-form-depth fixed"
+   ],
+   "feedback_applied": [
+    "895fa54c-e678-4728-b66b-999af4979ba3"
+   ],
+   "reward": 6,
+   "summary": "Move 3 live (/united-states/, Model origin, Lambda Origin); workforce FAQ fix; /build/ form on first phone screen; move 4 proposed: device chooser."
   }
  ],
  "feedback": [
@@ -1701,6 +1732,23 @@
     "Next run: read Queries if Search Console ends 8 Dec or later",
     "Next run: Bing discovered URL count"
    ]
+  },
+  {
+   "episode": 21,
+   "day": "2026-12-10",
+   "verdict": "pending",
+   "went_well": [
+    "Move live first with the Lambda extended",
+    "US page links both sister answers",
+    "Form on first phone screen"
+   ],
+   "not_good": [
+    "GA4 and live phone checks owed. Next run: GA4 views on /saudi-arabia/ and /united-states/, live 375 check.",
+    "Links not read. Next run: Search Console Links.",
+    "Preview pane full. Next run: preview_start first, shot.sh if refused.",
+    "GSC ends 7 Dec. Next run: read sovereignty row once it ends 8 Dec or later."
+   ],
+   "status": "open"
   }
  ],
  "seen": {
@@ -1738,7 +1786,9 @@
   "/solutions/sovereignty/": "2026-12-04",
   "/supply-chain/": "2026-12-05",
   "/industries/utilities-and-grid/": "2026-12-09",
-  "/lab/how-to-monitor-remote-sites-with-no-network/": "2026-12-09"
+  "/lab/how-to-monitor-remote-sites-with-no-network/": "2026-12-09",
+  "/saudi-arabia/": "2026-12-10",
+  "/united-states/": "2026-12-10"
  },
  "backlog": {
   "gsc-bing": {

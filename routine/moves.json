@@ -60,9 +60,31 @@
   "metric": "GA4 views and form starts on /united-states/, form requests carrying Model origin, Search Console impressions on the page by 23 Dec",
   "revert": "git revert the commit that adds the page and the form field",
   "n": 3,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-10",
   "judge_day": "2026-12-23",
+  "outcome": "10 Dec ep21: /united-states/ live from Dallas (dallas-sunset film, four devices, perimeter list, three FAQ incl. US origin models, links to americanstack.ai register and codeatoms.ai/us-origin-open-weights/), Model origin fieldset on /build/ with ?origin=us preselect, Lambda aai-deployment-request now carries Origin into the email, Dallas footer link; commit c6f7282; revert: git revert c6f7282 and redeploy the previous handler.py",
+  "executed_in_episode": 21
+ },
+ {
+  "day": "2026-12-10",
+  "episode": 21,
+  "move": "Give arabamerican.ai its first interactive tool: a device chooser at /hardware/choose/ where a buyer answers three questions (what is watched: people, vehicles or a fixed site; what link exists: none, private, public; whose models: any open weights or US origin) and gets the two or three devices that fit, each linking to /build/ prefilled with platform, origin and connectivity",
+  "hypothesis": "Operator buyers answer one remit specific line, not a catalogue, and every inbound form so far came from job seekers or software buyers, never an operator. A tool that turns three plain answers into the devices that fit, and opens a request already filled in, gives a plant, fleet or utility visitor a two minute path from question to request.",
+  "grounded_in": [
+   "rg_response_intelligence 6 Dec: a Saudi plant owner replied in 2 minutes to one remit specific line with operator control; generalist pitches were declined",
+   "outreach_history 7 Dec: inbound forms are job seekers and software buyers, no operator inquiry",
+   "pks_episodes ep9 10 Dec: American Stack plans a model chooser (move 8, 11 Dec), the chooser form is being adopted on the sister sites"
+  ],
+  "why_new": "The site has never had an interactive page: every page so far is static copy (industry, country, model origin). This is a new content form, organised by the buyer's situation rather than by industry, country or device.",
+  "first_step": "Run of 11 Dec: in build.py add choose_page() writing /hardware/choose/ (title 'Which edge AI device fits your site', film_head with a gated clip already in assets). Three radio fieldsets (Watched: people in the field / vehicles / a fixed site; Link: none at all / private network / public cellular or satellite; Models: any open weights / US origin only). A small inline script maps answers to devices from PRODUCTS (people: field-band, guide-hub, charging-dock; vehicles: fleet-vision-unit, vehicle-interface-module, patrol-gateway; fixed site: site-camera, solar-relay, patrol-gateway) and renders their product cards with a Request a deployment link to /build/?platform=<slug>&origin=us when chosen, and connectivity preselected; gtag event chooser_result. Extend the /build/ script to preselect Connectivity from ?link=none|private|public. Link the chooser from /hardware/ and /products/ heads and the home Hardware section. Works with JS off (all devices listed). Sitemap, llms, index.md, IndexNow. No prices, no counts, public device names only.",
+  "owner": "routine",
+  "metric": "GA4 chooser_result events and form starts arriving with platform prefilled from /hardware/choose/ by 24 Dec; Search Console impressions on the page",
+  "revert": "git revert the commit that adds /hardware/choose/ and the link param",
+  "n": 4,
+  "status": "proposed",
+  "execute_day": "2026-12-11",
+  "judge_day": "2026-12-24",
   "outcome": "",
   "executed_in_episode": null
  }

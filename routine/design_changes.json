@@ -263,6 +263,18 @@
    "revert": "delete the .banner.phero .lede line in the max-width:600px block of assets/site.css and set the scrim middle stop back to .5, or git revert d679855",
    "episode": 20,
    "day": "2026-12-09"
+  },
+  {
+   "page": "/build/",
+   "width": "375",
+   "what": "request form starts on the first phone screen: decorative panel video hidden under 760px, send button full width with 48px height under 600px",
+   "why": "the first form field sat about 1000px down, two screens of scroll before a visitor could start a request",
+   "before": "raw/shots/2026-12-10/build_index-375.png",
+   "after": "raw/shots/2026-12-10/build_index-375-after.png",
+   "commit": "58d82b9",
+   "revert": "git revert 58d82b9",
+   "episode": 21,
+   "day": "2026-12-10"
   }
  ]
 }

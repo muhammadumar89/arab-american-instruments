@@ -277,5 +277,14 @@
   "state": "fixed",
   "day": "2026-12-09",
   "note": "film header lede grey 78 percent over bright footage at 375 (about 3.6:1 on the utilities substation frame); lede white 94 percent with shadow and scrim middle .6 under 600px, d679855; raw/shots/2026-12-09/utilities-lede-before-after-375.png"
+ },
+ {
+  "id": "build-form-depth",
+  "page": "",
+  "defect": "on phones the request form began about 1000px down behind a decorative panel video; panel hidden and send button full width under 760px, 58d82b9; raw/shots/2026-12-10/build-form-before-after-375.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-10",
+  "note": "on phones the request form began about 1000px down behind a decorative panel video; panel hidden and send button full width under 760px, 58d82b9; raw/shots/2026-12-10/build-form-before-after-375.png"
  }
 ]
