@@ -396,3 +396,6 @@ form button[disabled]{opacity:.6;cursor:default}
 .lpanel .in{font-size:12px;color:var(--text2);align-self:flex-start;padding:13px 0;margin-top:5px}
 @media(min-width:900px){section.faq>.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}section.faq>.wrap>.label{grid-column:1/-1}section.faq>.wrap>.qa{max-width:none}}
 @media(min-width:621px){.feats .feat:only-child{grid-column:1/-1}.feats .feat:only-child ul{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}}
+/* ep21 10 Dec 2026: on phones the request form starts on the second screen, not the third; the decorative panel is hidden and the send button spans the form. Revert: delete these two rules. */
+@media (max-width:760px){.formwrap .col.text .panel{display:none}.formwrap{margin-top:0;padding-top:40px}}
+@media (max-width:600px){#buildform button[type=submit]{width:100%;min-height:48px}}
