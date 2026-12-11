@@ -286,5 +286,14 @@
   "state": "fixed",
   "day": "2026-12-10",
   "note": "on phones the request form began about 1000px down behind a decorative panel video; panel hidden and send button full width under 760px, 58d82b9; raw/shots/2026-12-10/build-form-before-after-375.png"
+ },
+ {
+  "id": "anchor-under-header",
+  "page": "",
+  "defect": "anchor targets (chooser Start button, products jump links) landed with the first label under the floating header: label top 73px at 1440 and 41px at 600 against a header bottom of 74 and 72; main [id]{scroll-margin-top:84px}, 5184f00; after: 157 and 125; raw/shots/2026-12-11/chooser-anchor-measure.txt",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-11",
+  "note": "anchor targets (chooser Start button, products jump links) landed with the first label under the floating header: label top 73px at 1440 and 41px at 600 against a header bottom of 74 and 72; main [id]{scroll-margin-top:84px}, 5184f00; after: 157 and 125; raw/shots/2026-12-11/chooser-anchor-measure.txt"
  }
 ]

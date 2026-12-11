@@ -282,7 +282,7 @@
    "window_days": 28,
    "last_fix": {
     "day": "2026-12-11",
-    "commit": "pending ep22 push",
+    "commit": "5184f00",
     "what": "title led by a searcher phrase: Guide Hub: Portable Gateway for Group Tracking (was Guide Hub: Backpack gateway); page row 7.0, 11 impressions, queries hidden by the privacy threshold",
     "clicks_at_fix": 0
    }
@@ -3173,6 +3173,116 @@
     "sovaihub.com"
    ],
    "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-11",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "amd.com",
+    "cisco.com",
+    "dell.com",
+    "redhat.com",
+    "hpe.com",
+    "palantir.com",
+    "premai.io",
+    "nvidia.com"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-11",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "ibm.com",
+    "redhat.com",
+    "arm.com",
+    "reddit.com",
+    "nvidia.com",
+    "cisco.com",
+    "docs.edgeimpulse.com",
+    "ti.com",
+    "intel.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-11",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "f5.com",
+    "iternal.ai",
+    "domino.ai",
+    "reddit.com",
+    "hpe.com",
+    "dspace.mit.edu",
+    "ibl.ai",
+    "cyberdefensemagazine.com"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-11",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "everfocus.com",
+    "securityinfowatch.com",
+    "chipsee.com",
+    "i-pro.com",
+    "hailo.ai",
+    "surveillancesecure.com",
+    "ieeexplore.ieee.org"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-11",
+   "term": "sovereign edge AI",
+   "google_position": 20,
+   "top10": [
+    "nutanix.com",
+    "redhat.com",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "cisco.com",
+    "cgi.com",
+    "cset.georgetown.edu",
+    "sovaihub.com",
+    "connect.coforge.com"
+   ],
+   "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-11",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai",
+    "arabamerican.ai/about/",
+    "cyso.org",
+    "arabamericafoundation.org",
+    "en.wikipedia.org",
+    "scalar.usc.edu",
+    "arabamerican.ai/products/workforce/",
+    "arabamerica.com"
+   ],
+   "page": "/",
    "gsc_impressions": null,
    "gsc_position": null
   }

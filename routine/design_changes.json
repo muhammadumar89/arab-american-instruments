@@ -275,6 +275,18 @@
    "revert": "git revert 58d82b9",
    "episode": 21,
    "day": "2026-12-10"
+  },
+  {
+   "day": "2026-12-11",
+   "page": "/hardware/choose/",
+   "width": "375",
+   "what": "anchor targets clear the floating header: main [id]{scroll-margin-top:84px}, so the chooser Start button and the products jump links land with their label below the header pill",
+   "why": "measured on the scratch build: label top 73px at 1440 and 41px at 600 wide against a header bottom of 74 and 72, so the label sat under the pill; after the rule 157 and 125",
+   "before": "raw/shots/2026-12-11/chooser-anchor-measure.txt (before rows) and raw/shots/2026-12-11/chooser-375-tall.png",
+   "after": "raw/shots/2026-12-11/chooser-anchor-measure.txt (after rows) and raw/shots/2026-12-11/live-choose-375.png",
+   "commit": "5184f00",
+   "revert": "delete the rule main [id]{scroll-margin-top:84px} in assets/site.css",
+   "episode": 22
   }
  ]
 }

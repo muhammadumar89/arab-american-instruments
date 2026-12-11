@@ -82,11 +82,11 @@
   "metric": "GA4 chooser_result events and form starts arriving with platform prefilled from /hardware/choose/ by 24 Dec; Search Console impressions on the page",
   "revert": "git revert the commit that adds /hardware/choose/ and the link param",
   "n": 4,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-11",
   "judge_day": "2026-12-24",
-  "outcome": "",
-  "executed_in_episode": null
+  "outcome": "11 Dec ep22: /hardware/choose/ live (Which edge AI device fits your site?): three radio fieldsets (watched, link, models), eight device cards filtered by the answer, each Request a deployment link carries platform, link and origin into /build/, which now preselects Connectivity from ?link=; gtag chooser_result; linked from /hardware/ head, /products/ jump strip and the home Hardware section; works with JS off (all devices listed); sitemap, llms.txt, index.md, IndexNow 200. Commit 5184f00. Revert: git revert 5184f00",
+  "executed_in_episode": 22
  },
  {
   "day": "2026-12-11",

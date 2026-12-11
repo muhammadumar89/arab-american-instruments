@@ -1323,6 +1323,69 @@
    ],
    "reward": 6,
    "summary": "Move 3 live (/united-states/, Model origin, Lambda Origin); workforce FAQ fix; /build/ form on first phone screen; move 4 proposed: device chooser."
+  },
+  {
+   "episode": 22,
+   "day": "2026-12-11",
+   "run_id": "aai-site-daily-2026-12-11",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": 20,
+     "brand": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 201,
+     "position": 35.8,
+     "window": "28d to 8 Dec"
+    },
+    "links": "external 0, github 0, earned 0",
+    "design": "main [id]{scroll-margin-top:84px}, 5184f00",
+    "ai_citations": null,
+    "inbound": "0 real requests; GA4 28d 57 views",
+    "move_executed": "move 4: /hardware/choose/ live, 5184f00",
+    "move_proposed": "move 5: company profile page and PDF, 12 Dec"
+   },
+   "defects": [
+    "anchor-under-header fixed 5184f00"
+   ],
+   "decisions": [
+    {
+     "what": "Move 4 executed as proposed",
+     "why": "Z6",
+     "revert": "git revert 5184f00"
+    },
+    {
+     "what": "Guide Hub title led by a searcher phrase (pick)",
+     "why": "page row 7.0, 11 impressions, queries hidden",
+     "revert": "remove the SEO_TITLES entry"
+    },
+    {
+     "what": "site wide scroll margin on anchor targets",
+     "why": "products jump links share the defect",
+     "revert": "delete main [id]{scroll-margin-top:84px}"
+    },
+    {
+     "what": "Move 5 company profile page and PDF",
+     "why": "two Saudi profile or proposal requests in nine days; nothing on the site can be attached",
+     "revert": "aai_moves.py mark 5 dropped"
+    }
+   ],
+   "feedback_applied": [
+    "d9abac2f-3f92-4186-a111-ef08414ed711"
+   ],
+   "lessons_added": [
+    "[ep22 2026-12-11] headless Chrome screenshots of #anchor file URLs are black; prove with a dump-dom script"
+   ],
+   "gap_records": [],
+   "reward": 6,
+   "summary": "Episode 22. Move 4 executed first: /hardware/choose/ device chooser live (5184f00). Google US: sovereign edge AI 20 (was 21), brand 1, four locked terms absent. Search Console 28d to 8 Dec: 1 click, 201 impressions, 35.8. Fix: Guide Hub title. Design: anchor targets clear the floating header. Links 0. Move 5 proposed: company profile page with PDF. Reward 6."
   }
  ],
  "feedback": [
@@ -1749,6 +1812,23 @@
     "GSC ends 7 Dec. Next run: read sovereignty row once it ends 8 Dec or later."
    ],
    "status": "open"
+  },
+  {
+   "episode": 22,
+   "day": "2026-12-11",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Move 4 live first, tested headless",
+    "Five terms read on pages 1 to 3, no wall",
+    "Links and GA4 read; all four ep21 lines closed"
+   ],
+   "not_good": [
+    "Guide Hub queries hidden; title fix is a guess. Next run: read its Queries over 3 months and the Bing page report.",
+    "Bing Webmaster not opened. Next run: resubmit the sitemap and read the discovered count.",
+    "Chooser events unseen until visitors. Next run: read GA4 Events for chooser_result and form starts with ?platform=.",
+    "Live CSS check first read a cached stylesheet. Next run: load with a query string and read computed style."
+   ]
   }
  ],
  "seen": {
