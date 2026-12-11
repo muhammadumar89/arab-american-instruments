@@ -188,6 +188,17 @@
    "github_mentions": 0,
    "github_repos": [],
    "note": "Search Console external links 0 (No data); Bing Backlinks not read (Saturdays); Brave still lists only the GitHub repo for the quoted brand name"
+  },
+  {
+   "day": "2026-12-11",
+   "gsc": {
+    "external_links": 0,
+    "sites": []
+   },
+   "bing": null,
+   "github_mentions": 0,
+   "github_repos": [],
+   "note": "Search Console Links read 11 Dec: external links total 0, no linking sites; GitHub mentions 0; earned referring domains 0"
   }
  ]
 }

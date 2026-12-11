@@ -87,5 +87,27 @@
   "judge_day": "2026-12-24",
   "outcome": "",
   "executed_in_episode": null
+ },
+ {
+  "day": "2026-12-11",
+  "episode": 22,
+  "move": "Give arabamerican.ai a company profile a buyer can send on: a printable /profile/ page built from the site's own data (who we are, Riyadh and Dallas, the devices by public name, the platform, what the operator owns, how a deployment is scoped, how to request one) with print styles, and a PDF of it at /assets/arab-american-instruments-profile.pdf rendered at push time, linked from /about/ below the fold, the footer and the request form's confirmation line",
+  "hypothesis": "Saudi enterprise buyers ask for a formal company profile before any call: a pharma digital director asked for it by email on 2 Dec right after connecting, and an industrial group asked through the Arabia form on 9 Dec for a technical and financial proposal. Every AAI page is a web page; nothing can be attached, forwarded or printed. A profile that is also a file turns a profile request into a same hour reply for the KSA team and gives AI engines one document that states who AAI is.",
+  "grounded_in": [
+   "rg_response_intelligence 2 Dec: a Saudi pharma digital leader accepted and asked for the company profile and portfolio by email before any call; the agent's lesson is that Saudi enterprise buyers want a formal profile first",
+   "outreach_history 9 Dec: a Saudi industrial group asked through the Arabia form for a technical and financial proposal, routed to the KSA rep",
+   "pks_episodes ep10 11 Dec: saudistack.ai published a sovereign AI procurement checklist for Saudi buyers, so the document form is being adopted on the sister sites"
+  ],
+  "why_new": "No AAI page is a document: nothing on the site can be attached to an email or printed. Every earlier move was a web page or a form field. This is the first file the site produces and the first page written for the person forwarding it rather than the person searching.",
+  "first_step": "Run of 12 Dec: in build.py add profile_page() writing /profile/ (title 'Arab American Instruments company profile'; no film header, a print first paper layout) with sections from existing data only: who we are (ABOUT_FAQ, MISSION), headquarters (Riyadh and Dallas), the devices (PRODUCTS names, kinds and shorts; public names only), the platform (PLATFORM, MODELS), what the operator owns (OWN), how a deployment is scoped (the /build/ steps), request a deployment (URL and CONTACT). Add @media print rules to site.css (white paper, header and footer menus hidden, no video, a page break before each section) and a 'Save as PDF' line. In routine/nightly_push.sh, before the commit, render site/profile/index.html with headless Chrome --print-to-pdf to assets/arab-american-instruments-profile.pdf when the page changed, so the PDF ships with the build. Link the PDF from /profile/, from /about/ below the In brief block, from the footer Company list, and name it in the request form's sent line. Sitemap, llms.txt, index.md, IndexNow. No prices, no customer names, no part or camera counts, no defence word; the founding team stays as on /about/.",
+  "owner": "routine",
+  "metric": "GA4 views on /profile/ and file_download events on the PDF by 26 Dec; Search Console impressions on /profile/; any reply in rg_response_intelligence that names the profile",
+  "revert": "git revert the commit that adds /profile/ and the PDF; remove the PDF step from nightly_push.sh",
+  "n": 5,
+  "status": "proposed",
+  "execute_day": "2026-12-12",
+  "judge_day": "2026-12-25",
+  "outcome": "",
+  "executed_in_episode": null
  }
 ]

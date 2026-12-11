@@ -814,6 +814,8 @@ SEO_TITLES = {
     "/platform/": "Edge AI Platform: Models On the Device",
     "/about/": "About Arab American Instruments, Riyadh and Dallas",
     "/build/": "Request an Edge AI Deployment",
+    "/hardware/choose/": "Which Edge AI Device Fits Your Site?",
+    "/hardware/guide-hub/": "Guide Hub: Portable Gateway for Group Tracking",
     "/solutions/": "Sovereign AI Solutions for Edge Operations",
     "/industries/": "Edge AI by Industry: Fleets, Energy, Ports",
     "/lab/": "Design Lab: Notes on Edge AI Hardware",
@@ -1272,7 +1274,7 @@ def mosaic():
             media = f'<img src="{u("/assets/video/" + p["film"] + ".jpg")}" alt="" loading="lazy">{video_tag(p["film"])}'
         tiles += f'<a class="tile {cls}" href="{dev_url(p)}">{media}<div class="tt"><span class="cat">{e(CBY[CAT_OF[slug]]["name"])}</span><span class="name">{e(p["name"])}</span><span class="tag">{e(TAGLINES[slug])}</span></div></a>'
     cmd = f'<a class="tile wide" href="{u("/products/command/")}"><img src="{u("/assets/video/net-cables.jpg")}" alt="" loading="lazy">{video_tag("net-cables")}<div class="tt"><span class="cat">Platform</span><span class="name">Command</span><span class="tag">The whole operation, inside your perimeter.</span></div></a>'
-    return f'<section class="sec" style="border-top:0;padding-bottom:0"><div class="wrap"><div class="head">{label("Hardware")}<h2>Every device built inside your perimeter. Every one of them yours.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div></div></section><section class="mosaic">{tiles}{cmd}</section>'
+    return f'<section class="sec" style="border-top:0;padding-bottom:0"><div class="wrap"><div class="head">{label("Hardware")}<h2>Every device built inside your perimeter. Every one of them yours.</h2><div class="actions"><a class="btn ghost" href="{u("/hardware/choose/")}">Which device fits?</a><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div></div></div></section><section class="mosaic">{tiles}{cmd}</section>'
 
 
 def platform_block(full=False):
@@ -1348,7 +1350,7 @@ def platform_page():
 
 def products():
     head = film_head("oasis-road", "Products", "One stack, inside your perimeter.", "Cameras, telematics, wearables, air gapped links and the platform they report to.", "Every device is built inside your perimeter and handed over whole. The models run on the hardware, the data stays on your site, and the design stays with you.", f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}{pill(u("/hardware/"), "See all hardware")}</div>', path="/products/")
-    jump = '<section class="jump"><div class="wrap"><span class="mono">Explore the products</span><div class="jumps">' + "".join(f'<a href="#{c["slug"]}">{e(c["name"])} <i>&darr;</i></a>' for c in CATEGORIES) + f'<a href="{u("/hardware/")}">All hardware <i>&rarr;</i></a><a href="{u("/platform/")}">AI platform <i>&rarr;</i></a></div></div></section>'
+    jump = '<section class="jump"><div class="wrap"><span class="mono">Explore the products</span><div class="jumps">' + "".join(f'<a href="#{c["slug"]}">{e(c["name"])} <i>&darr;</i></a>' for c in CATEGORIES) + f'<a href="{u("/hardware/choose/")}">Which device fits? <i>&rarr;</i></a><a href="{u("/hardware/")}">All hardware <i>&rarr;</i></a><a href="{u("/platform/")}">AI platform <i>&rarr;</i></a></div></div></section>'
     secs = ""
     for i, c in enumerate(CATEGORIES):
         devs = "".join(product_card(PBY[d]) for d in c["devices"])
@@ -1380,7 +1382,7 @@ def category_page(c):
 
 
 def hardware():
-    head = film_head("smt-line", "All hardware", "Every device in the stack.", "Built inside your perimeter. Owned outright.", "Nothing here has a list price. Each deployment is scoped to where it will live and built for the customer who will own it.", f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}</div>', path="/hardware/")
+    head = film_head("smt-line", "All hardware", "Every device in the stack.", "Built inside your perimeter. Owned outright.", "Nothing here has a list price. Each deployment is scoped to where it will live and built for the customer who will own it.", f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}{pill(u("/hardware/choose/"), "Which device fits?")}</div>', path="/hardware/")
     rows = ""
     for c in CATEGORIES:
         for d in c["devices"]:
@@ -1631,6 +1633,72 @@ def about():
     )
     page("/about/", "About", "Arab American Instruments is a technology company in Riyadh and Dallas that builds sovereign edge AI devices. A fully owned subsidiary of CodeNinja.", body, "/about/", [ld_org(), ld_faq])
 
+# Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
+# devices that fit and open the request form with the answers already in it. Revert: git revert the ep22 commit.
+CHOOSE = [
+    ("watched", "What is watched?", [
+        ("people", "People in the field", "Crews, guards and lone workers, on foot and far from a desk."),
+        ("vehicles", "Vehicles on the move", "Trucks, buses, patrol cars and plant, in the cab and on the road."),
+        ("site", "A fixed site", "Yards, gates, substations, pipelines and perimeters."),
+    ]),
+    ("link", "What link does the site have?", [
+        ("none", "None at all", "Air gapped. Nothing may leave the site."),
+        ("private", "A private network", "Your own radio, fibre or private cloud."),
+        ("public", "Public cellular or satellite", "Acceptable for events and short clips."),
+    ]),
+    ("models", "Whose models may it run?", [
+        ("any", "Any open weights", "The best fit for each device, self hosted by you."),
+        ("us", "US origin open weights only", "For buyers whose rules require them."),
+    ]),
+]
+FIT = {
+    "people": ["field-band", "guide-hub", "charging-dock"],
+    "vehicles": ["fleet-vision-unit", "vehicle-interface-module", "patrol-gateway"],
+    "site": ["site-camera", "solar-relay", "patrol-gateway"],
+}
+LINK_NOTE = {
+    "none": "With no link at all, each device keeps its records on the unit, and the Patrol Gateway or the Solar Relay carries events over a radio you own.",
+    "private": "On a private network the devices report to Command on your own servers. Nothing crosses to a public carrier.",
+    "public": "Over public cellular or satellite the devices send only events and short clips. The video stays on the unit.",
+}
+CHOOSE_LABEL = {v: t for _, _, opts in CHOOSE for v, t, _ in opts}
+
+
+def choose_card(p):
+    fits = " ".join(k for k, v in FIT.items() if p["slug"] in v)
+    img = p["images"][0][0] if p["images"] else None
+    if img:
+        media = f'<img src="{u("/assets/img/stock/" + img)}" alt="{e(p["images"][0][1])}" loading="lazy">'
+    else:
+        media = f'<img src="{u("/assets/video/" + p["film"] + ".jpg")}" alt="" loading="lazy">{video_tag(p["film"])}'
+    cat = CBY[CAT_OF[p["slug"]]]["name"] if p["slug"] in CAT_OF else ""
+    req = u("/build/") + "?platform=" + p["slug"]
+    return (f'<div class="card prod choice" data-fit="{fits}"><a class="cm" href="{dev_url(p)}">{media}</a>'
+            f'<div class="cb"><div class="meta"><span class="mono">{e(cat)}</span></div>'
+            f'<h3><a href="{dev_url(p)}">{e(p["name"])}</a></h3><p class="kind">{e(TAGLINES.get(p["slug"], p["kind"]))}</p><p>{e(p["short"])}</p>'
+            f'<div class="actions"><a class="btn small" data-req data-base="{req}" href="{req}">Request a deployment</a><a class="more" href="{dev_url(p)}">Deployment details <i>&rarr;</i></a></div></div></div>')
+
+
+def choose_page():
+    path = "/hardware/choose/"
+    head = film_head("cams-sunset", "Hardware · Which device fits", "Which edge AI device fits your site?", "Three answers. The devices that fit. A request already filled in.", "Say what is watched, what link the site has and whose models it may run. The chooser names the devices that fit and opens a deployment request with your answers already in it.", f'<div class="actions">{pill("#chooser", "Start", True)}{pill(u("/hardware/"), "All hardware")}</div>')
+    sets = ""
+    for key, q, opts in CHOOSE:
+        o = "".join(f'<label class="opt"><input type="radio" name="{key}" value="{v}"{" checked" if i == 0 else ""}><span><b>{e(t)}</b><small>{e(d)}</small></span></label>' for i, (v, t, d) in enumerate(opts))
+        sets += f'<fieldset><legend>{e(q)}</legend>{o}</fieldset>'
+    form = f'<section class="chooser" id="chooser"><div class="wrap">{label("Three answers")}<form class="chooseform" onsubmit="return false">{sets}</form></div></section>'
+    cards = "".join(choose_card(p) for p in PRODUCTS)
+    results = f'<section class="cards tight results"><div class="wrap"><div class="head">{label("The devices that fit")}<h2 id="fitsum">Every device, until you answer.</h2></div><p class="lede" id="linknote">Every device runs its models on the unit and keeps working with every link down.</p><div class="grid3">{cards}</div></div></section>'
+    script = ("<script>(function(){var f=document.querySelector('.chooseform');if(!f)return;var cards=[].slice.call(document.querySelectorAll('.choice'));var note=document.getElementById('linknote'),sum=document.getElementById('fitsum');"
+              f"var notes={json.dumps(LINK_NOTE)},labels={json.dumps(CHOOSE_LABEL)};"
+              "function v(n){var r=f.querySelector('input[name='+n+']:checked');return r?r.value:'';}"
+              "function run(ev){var w=v('watched'),l=v('link'),m=v('models');cards.forEach(function(c){var ok=(' '+c.getAttribute('data-fit')+' ').indexOf(' '+w+' ')>-1;c.hidden=!ok;if(ok){var a=c.querySelector('[data-req]');a.href=a.getAttribute('data-base')+'&link='+l+(m==='us'?'&origin=us':'');}});"
+              "if(note)note.textContent=notes[l]||'';if(sum)sum.textContent='For '+labels[w].toLowerCase()+', '+labels[l].toLowerCase()+', '+labels[m].toLowerCase()+'.';"
+              "if(ev&&window.gtag)gtag('event','chooser_result',{watched:w,link:l,models:m});}"
+              "f.addEventListener('change',run);run();})();</script>")
+    body = head + form + results + own_strip() + cta("Tell us what you need to sense, send or control.")
+    page(path, "Which device fits", "Answer three questions about what is watched, what link the site has and whose models it may run, and see the Arab American Instruments devices that fit.", body + script, "/products/")
+
 
 def build_page():
     opts = "".join(f'<option value="{e(p["name"])}">{e(p["name"])} ({e(p["kind"])})</option>' for p in PRODUCTS)
@@ -1659,7 +1727,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request a deployment of Arab American Instruments edge devices.", head + form, "")
 
@@ -1747,7 +1815,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

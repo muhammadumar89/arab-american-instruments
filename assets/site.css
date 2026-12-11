@@ -399,3 +399,25 @@ form button[disabled]{opacity:.6;cursor:default}
 /* ep21 10 Dec 2026: on phones the request form starts on the second screen, not the third; the decorative panel is hidden and the send button spans the form. Revert: delete these two rules. */
 @media (max-width:760px){.formwrap .col.text .panel{display:none}.formwrap{margin-top:0;padding-top:40px}}
 @media (max-width:600px){#buildform button[type=submit]{width:100%;min-height:48px}}
+
+/* ep22 11 Dec 2026: the device chooser at /hardware/choose/ (move 4). Revert: delete these rules. */
+.chooser{padding:clamp(40px,5vw,72px) 0 0;border-top:1px solid var(--rule)}
+/* ep22 11 Dec 2026: anchor targets (the products jump links, the chooser Start button) land under the floating header; scroll margin clears it. Revert: delete this rule. */
+main [id]{scroll-margin-top:84px}
+.chooseform{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:transparent;border:0;padding:0;color:var(--text)}
+.chooseform fieldset{border:1px solid var(--rule);background:var(--bg2);padding:18px 20px 14px;margin:0}
+.chooseform legend{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:0 6px}
+.chooseform .opt{display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:10px 0;font-size:15px;color:var(--text);cursor:pointer;min-height:44px}
+.chooseform .opt input{width:18px;height:18px;margin-top:3px;accent-color:#fff;flex:none}
+.chooseform .opt span{display:flex;flex-direction:column;gap:2px}
+.chooseform .opt b{font-weight:500}
+.chooseform .opt small{font-size:13px;color:var(--text2)}
+.results .head{margin-bottom:12px}
+.results .lede{margin:0 0 28px;max-width:760px}
+.choice[hidden]{display:none}
+.choice h3 a{color:inherit;text-decoration:none}
+.choice .cm{display:block}
+.choice .cb .actions{margin-top:auto;padding-top:14px;gap:16px}
+.choice .cb .actions .more{margin-top:0}
+.head .actions{margin-top:0}
+@media(max-width:900px){.chooseform{grid-template-columns:1fr}}
