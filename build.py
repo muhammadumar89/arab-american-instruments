@@ -1434,7 +1434,7 @@ def product_page(p):
 
 
 def solutions():
-    head = film_head("truck-desert", "Solutions", "Sovereignty first.", "Then safety, security, records, cost and coverage, on hardware you own.", "The outcomes operators are measured on, delivered by devices that run their models on the unit and report to a platform you host.", f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}</div>')
+    head = film_head("truck-desert", "Solutions", "Sovereignty first.", "Then safety, security, records, cost and coverage, on hardware you own.", "The outcomes operators are measured on, delivered by devices that run their models on the unit and report to a platform you host.", f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}</div>', path="/solutions/")
     cards = "".join(sol_card(s) for s in SOLUTIONS)
     grid = f'<section class="cards"><div class="wrap"><div class="grid3">{cards}</div></div></section>'
     inds = "".join(ind_tile(n, f) for n, f, _, _ in INDUSTRIES)
