@@ -1386,6 +1386,55 @@
    "gap_records": [],
    "reward": 6,
    "summary": "Episode 22. Move 4 executed first: /hardware/choose/ device chooser live (5184f00). Google US: sovereign edge AI 20 (was 21), brand 1, four locked terms absent. Search Console 28d to 8 Dec: 1 click, 201 impressions, 35.8. Fix: Guide Hub title. Design: anchor targets clear the floating header. Links 0. Move 5 proposed: company profile page with PDF. Reward 6."
+  },
+  {
+   "episode": 23,
+   "day": "2026-12-12",
+   "run_id": "aai-site-daily-2026-12-12",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": 13,
+     "brand": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 240,
+     "position": 34.3,
+     "window": "28d to 10 Dec"
+    },
+    "links": "external 2 from novumsignals.com (first earned domain, aggregator); GitHub 0",
+    "design": "profile PDF pagination",
+    "ai_citations": {
+     "week": "2026-W50",
+     "google_ai_mode": "5 of 12",
+     "perplexity": "5 of 10, 2 blocked",
+     "chatgpt_search": "3 of 12",
+     "bing_web": "3 of 12",
+     "claude_websearch": "0 of 12"
+    },
+    "inbound": "GA4 28d 71 views 49 users; chooser 3 views; form unmeasured",
+    "move_executed": "move 5 /profile/ + PDF 08323c5",
+    "move_proposed": "move 6 /pilot/ for 13 Dec"
+   },
+   "defects": [
+    "profile-pdf-gaps fixed"
+   ],
+   "decisions": [],
+   "feedback_applied": [
+    "705349bb-c488-4aaf-93f8-b8230c3fe5a6"
+   ],
+   "lessons_added": [
+    "[ep23 2026-12-12] Bing redirects, engine selectors, Perplexity limit, PDF hash"
+   ],
+   "gap_records": [],
+   "reward": 7,
+   "summary": "Episode 23 (Saturday): move 5 profile page and PDF live; sovereign edge AI 13; GSC 1 click 240 impressions 34.3; first earned domain novumsignals.com; citations AI Mode 5, Perplexity 5 of 10, ChatGPT 3, Bing 3, Claude 0; move 6 pilot plan proposed; reward 7"
   }
  ],
  "feedback": [
@@ -1828,6 +1877,23 @@
     "Bing Webmaster not opened. Next run: resubmit the sitemap and read the discovered count.",
     "Chooser events unseen until visitors. Next run: read GA4 Events for chooser_result and form starts with ?platform=.",
     "Live CSS check first read a cached stylesheet. Next run: load with a query string and read computed style."
+   ]
+  },
+  {
+   "episode": 23,
+   "day": "2026-12-12",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "move 5 live first; PDF render wired into the push",
+    "12 questions on 5 engines, four tabs per batch",
+    "Search Console, Bing, GA4 read; first earned domain found"
+   ],
+   "not_good": [
+    "ChatGPT sources panel not opened; six answers had no anchors. Next run: open Sources before scoring.",
+    "Perplexity c8 c9 blocked. Next run: ask them first.",
+    "Form requests unmeasured. Next run: read the Lambda log after aws sts get-caller-identity.",
+    "PDF Headquarters prints one column. Next run: check .pcols at A4."
    ]
   }
  ],

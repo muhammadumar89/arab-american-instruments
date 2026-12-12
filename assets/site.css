@@ -460,7 +460,8 @@ main [id]{scroll-margin-top:84px}
   .phead{padding:0 0 12px}.phead h1{font-size:30px;color:#000}.phead .lede{color:#333;font-size:14px}
   .profile,.paper{background:#fff;color:#000;padding:0}
   .profile .wrap{max-width:none;padding:0}
-  .psec{break-inside:avoid;padding:22px 0;grid-template-columns:48px 1fr}
+  .psec{break-inside:auto;padding:22px 0;grid-template-columns:48px 1fr}
+  .psec h2,.psec h3{break-after:avoid}.ptab tr,.pcols>div,.psteps li,.pmast{break-inside:avoid}
   .psec h2{font-size:22px}.psec p,.pcols p,.psteps p,.ptab{font-size:12.5px}.psec h3{font-size:14px}
   .pcols.four{grid-template-columns:1fr 1fr}
   a{color:#000;text-decoration:none}

@@ -295,5 +295,14 @@
   "state": "fixed",
   "day": "2026-12-11",
   "note": "anchor targets (chooser Start button, products jump links) landed with the first label under the floating header: label top 73px at 1440 and 41px at 600 against a header bottom of 74 and 72; main [id]{scroll-margin-top:84px}, 5184f00; after: 157 and 125; raw/shots/2026-12-11/chooser-anchor-measure.txt"
+ },
+ {
+  "id": "profile-pdf-gaps",
+  "page": "",
+  "defect": "company profile PDF: page 1 ended at about 55 percent with white space because every section avoided a page break (raw/shots/2026-12-12/before-profile-pdf-p1.png)",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-12",
+  "note": "print rules let sections break; page 1 flows into Headquarters; raw/shots/2026-12-12/profile-pdf-before-after-p1.png"
  }
 ]

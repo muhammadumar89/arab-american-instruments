@@ -104,9 +104,31 @@
   "metric": "GA4 views on /profile/ and file_download events on the PDF by 26 Dec; Search Console impressions on /profile/; any reply in rg_response_intelligence that names the profile",
   "revert": "git revert the commit that adds /profile/ and the PDF; remove the PDF step from nightly_push.sh",
   "n": 5,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-12",
   "judge_day": "2026-12-25",
+  "outcome": "12 Dec ep23: /profile/ live (Arab American Instruments company profile): eight numbered sections from existing data only (who we are, mission, headquarters, the eight devices, the platform, what the operator owns, six deployment steps, request a deployment), paper layout on screen with print styles, Download the PDF and Print buttons; routine/profile_pdf.sh renders assets/arab-american-instruments-profile.pdf (5 pages, A4, 256 KB) at push time when the page changed; linked from /about/ under In brief, the footer Company list and the form's sent line; sitemap, llms.txt, index.md, IndexNow 200. Commit 08323c5. Revert: git revert 08323c5",
+  "executed_in_episode": 23
+ },
+ {
+  "day": "2026-12-12",
+  "episode": 23,
+  "move": "Give arabamerican.ai its first page organised by time: /pilot/, the ninety day device pilot week by week (requirement, reference design, pilot batch, field trial, handover and the decision on the next thousand), built from the six deployment steps and the request form quantities already on the site, with a Request this pilot button that opens /build/ with Pilot run and the timeline already filled in, linked from /build/, /supply-chain/, the profile section 07 and the country pages",
+  "hypothesis": "Buyers this fortnight are asking for the plan before the device: PakistanStack priced a ninety day trial for three state owned operators and published a trial plan page, a Saudi industrial group asked through the Arabia form for a technical proposal, and five US railroads were emailed about one measurable problem. A hardware pilot stated as a dated plan is the technical half of a proposal and gives a buyer arriving from any of those conversations a page that says what happens in the first ninety days and lets them ask for exactly that.",
+  "grounded_in": [
+   "pks_episodes ep11 12 Dec: pakistanstack.com/trial-plan/ live (move 10) and a trial plan PDF with sector examples proposed as move 13, so the plan page form is being adopted on the sister sites",
+   "pcs_bedrock 12 Dec: PakistanStack priced a ninety day SOE trial for shipping, gas transmission and fuel distribution operators (11 Dec), and Umar emailed five US railroads on 11 Dec about catching overheating bearings early",
+   "outreach_history 9 Dec (via aai_moves 5): a Saudi industrial group asked through the Arabia form for a technical and financial proposal; the profile answered the company half, the pilot plan is the technical half"
+  ],
+  "why_new": "Every AAI page so far is organised by device, solution, industry, country, buyer situation (the chooser) or the company (the profile). None is organised by time. A dated plan is a new content form and the first page that answers how long and in what order, which is the question a proposal request carries.",
+  "first_step": "Run of 13 Dec: in build.py add PILOT = [(weeks, step title, what happens, what the buyer sees)] from STEPS and the form quantities (weeks 1 to 2 Requirement; 3 to 4 Reference design and tradeoffs; 5 to 8 Pilot batch of 10 to 100 units built and tested with every part traced; 9 to 12 Field trial measured against the targets set together; week 12 Handover of design files, bill of materials, firmware source and keys, and the decision on the next thousand) and pilot_page() writing /pilot/ (title The ninety day device pilot, week by week; film a gated clip already in assets, print-timelapse or robot-lab; first screen: one paragraph on what a pilot is and Built inside your perimeter. Owned outright.; a week by week timeline in the paper style; a What you hold at week 12 list from OWN; three questions with FAQPage data: how many units, what if the site has no network, who owns the result; Request this pilot to /build/?qty=pilot&timeline=pilot which preselects Pilot run and fills Timeline with the pilot in the next quarter). Link it from /build/ (lede), /supply-chain/ (after the six steps), /profile/ section 07, /saudi-arabia/ and /united-states/. Sitemap, llms.txt, index.md, IndexNow. No prices, no customer names, no part or camera counts, no defence word, no hyphens.",
+  "owner": "routine",
+  "metric": "GA4 views on /pilot/ and form starts arriving with qty=pilot by 27 Dec; Search Console impressions on /pilot/; any reply in rg_response_intelligence or outreach_history that names the pilot plan",
+  "revert": "git revert the commit that adds /pilot/ and the qty and timeline prefill",
+  "n": 6,
+  "status": "proposed",
+  "execute_day": "2026-12-13",
+  "judge_day": "2026-12-26",
   "outcome": "",
   "executed_in_episode": null
  }

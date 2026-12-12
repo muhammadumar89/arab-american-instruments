@@ -838,6 +838,7 @@ SEO_TITLES = {
 LAB_FOR = {"/industries/utilities-and-grid/": ["how-to-monitor-remote-sites-with-no-network"], "/products/cameras/": ["how-to-choose-an-edge-ai-camera"], "/hardware/": ["what-is-sovereign-ai-hardware"]}
 # One sentence under the H1 of each locked term's owning page that answers the term in its own words (routine/locked.json).
 ANSWERS = {
+    "/solutions/": "Seven edge AI solutions on hardware you own: sovereignty, air gapped operations, safety and risk, security, compliance and records, efficiency and cost, and coverage off the network.",
     "/hardware/": "Sovereign AI hardware is a device that runs its vision and language models on the unit, with open weights you host and keys you hold.",
     "/products/": "Edge AI devices run vision and language models on the unit itself, so decisions are made where the data is captured.",
     "/solutions/airgap/": "Air gapped AI runs open weight vision and language models on devices and servers that never touch a public network.",

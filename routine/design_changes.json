@@ -287,6 +287,18 @@
    "commit": "5184f00",
    "revert": "delete the rule main [id]{scroll-margin-top:84px} in assets/site.css",
    "episode": 22
+  },
+  {
+   "day": "2026-12-12",
+   "page": "/profile/ (PDF render)",
+   "width": "A4 print",
+   "what": "print rules let a section break across pages and keep only headings, table rows, columns and steps together; page 1 now runs into Headquarters instead of ending at 55 percent",
+   "why": "new defect profile-pdf-gaps: every .psec avoided a page break, so the PDF left the bottom half of page 1 white before a short section",
+   "before": "raw/shots/2026-12-12/before-profile-pdf-p1.png",
+   "after": "raw/shots/2026-12-12/after-profile-pdf-p1.png, profile-pdf-before-after-p1.png",
+   "commit": "pending ep23 push",
+   "revert": "in assets/site.css @media print set .psec{break-inside:avoid} back and delete the break-after line",
+   "episode": 23
   }
  ]
 }
