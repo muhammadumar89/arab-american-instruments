@@ -747,7 +747,7 @@ def header(active=""):
 def footer():
     prods = "".join(f'<a href="{u("/products/" + c["slug"] + "/")}">{e(c["name"])}</a>' for c in CATEGORIES) + f'<a href="{u("/hardware/")}">All hardware</a><a href="{u("/platform/")}">AI platform</a>'
     sols = "".join(f'<a href="{u("/solutions/" + s["slug"] + "/")}">{e(s["name"])}</a>' for s in SOLUTIONS) + f'<a href="{u("/industries/")}">Industries</a>'
-    comp = "".join(f'<a href="{u(h)}">{n}</a>' for n, h in [("Supply chain", "/supply-chain/"), ("Design Lab", "/lab/"), ("Request a deployment", "/build/")])
+    comp = "".join(f'<a href="{u(h)}">{n}</a>' for n, h in [("Supply chain", "/supply-chain/"), ("Design Lab", "/lab/"), ("Company profile", "/profile/"), ("Request a deployment", "/build/")])
     return f'''<footer class="foot"><div class="wrap">
 <div class="ftop"><p class="tag">{e(TAGLINE)}</p><a class="btn ghost" href="{u("/build/")}">Request a deployment</a></div>
 <div class="fgrid">
@@ -1543,16 +1543,19 @@ def lab():
         page(f"/lab/{n['slug']}/", n["title"], n["sub"], head + art + cta(), "/lab/", ld)
 
 
+STEPS = [
+    ("Requirement", "What must be sensed, sent or controlled, where, for how long, and what may never leave the site."),
+    ("Reference design", "We start from the closest platform and show you the tradeoffs: battery, range, size, cost."),
+    ("Your board", "We adapt the schematic, layout and shell to your vehicles, your climate and your rules."),
+    ("Pilot run", "A small batch built and tested with you, with every part traced to its maker."),
+    ("Field trial", "Units in the field, measured against the targets we set together."),
+    ("Handover", "Design files, bill of materials, firmware source and keys. Build the rest wherever you trust."),
+]
+
+
 def supply():
     head = film_head("terminal-timelapse", "Supply chain", "Own the stack, down to the part.", "Design, parts, firmware, keys. Handed over whole.", "Most edge devices arrive as sealed boxes from a supply chain you cannot see. Ours arrive with their design, their parts list and their keys.")
-    steps = [
-        ("Requirement", "What must be sensed, sent or controlled, where, for how long, and what may never leave the site."),
-        ("Reference design", "We start from the closest platform and show you the tradeoffs: battery, range, size, cost."),
-        ("Your board", "We adapt the schematic, layout and shell to your vehicles, your climate and your rules."),
-        ("Pilot run", "A small batch built and tested with you, with every part traced to its maker."),
-        ("Field trial", "Units in the field, measured against the targets we set together."),
-        ("Handover", "Design files, bill of materials, firmware source and keys. Build the rest wherever you trust."),
-    ]
+    steps = STEPS
     st = "".join(f'<li><span class="mono n">0{i + 1}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(steps))
     body = (
         head
@@ -1617,7 +1620,7 @@ def about():
         brows += f'<div class="leader">{fig}{pan}</div>'
     board = f'<section class="team"><div class="wrap"><div class="head">{label("Board")}<h2>Backed by sAi Venture Capital.</h2><p class="lede">sAi Venture Capital led CodeNinja\'s investment round in December 2023 and holds a seat on the board.</p></div>{brows}</div></section>'
     faq_html = "".join(f'<div class="qa"><h2>{e(q)}</h2><p class="lede">{e(a)}</p></div>' for q, a in ABOUT_FAQ)
-    faq = f'<section class="faq"><div class="wrap">{label("In brief")}{faq_html}</div></section>'
+    faq = f'<section class="faq"><div class="wrap">{label("In brief")}{faq_html}<p class="plink"><a href="{u("/profile/")}">Read the company profile</a> or <a href="{u(PROFILE_PDF)}" download>download it as a PDF</a>.</p></div></section>'
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ABOUT_FAQ]}
     body = (
@@ -1632,6 +1635,51 @@ def about():
         + cta()
     )
     page("/about/", "About", "Arab American Instruments is a technology company in Riyadh and Dallas that builds sovereign edge AI devices. A fully owned subsidiary of CodeNinja.", body, "/about/", [ld_org(), ld_faq])
+
+
+# Move 5 (ep22 proposed, ep23 built, 12 Dec 2026): the company profile at /profile/, the first AAI page that is also a
+# file. Built only from data already on the site; routine/profile_pdf.sh renders PROFILE_PDF from it at push time.
+# Revert: git revert the ep23 commit.
+PROFILE_PDF = "/assets/arab-american-instruments-profile.pdf"
+
+
+def profile_page():
+    def sec(n, title, inner):
+        return f'<section class="psec"><div class="pnum mono">{n}</div><div class="pbody"><h2>{e(title)}</h2>{inner}</div></section>'
+    who = "".join(f'<p>{e(a)}</p>' for _, a in ABOUT_FAQ[:3])
+    mission = "".join(f'<p>{e(x)}</p>' for x in MISSION)
+    hq = ('<div class="pcols"><div><h3>Riyadh, Saudi Arabia</h3><p>Headquarters for the Kingdom and the Gulf.</p></div>'
+          '<div><h3>Dallas, Texas, United States</h3><p>Headquarters for the United States.</p></div></div>'
+          '<p>Teams work from the Gulf, Pakistan and the United States, for commercial and national buyers.</p>')
+    devs = "".join(f'<tr><td><strong>{e(p["name"])}</strong><br><span class="pk">{e(p["kind"])}</span></td><td>{e(p["short"])}</td></tr>' for p in PRODUCTS)
+    devices = f'<p>Eight devices, deployed inside your perimeter and owned outright. Every one runs its models on the unit or on your own servers.</p><table class="ptab">{devs}</table>'
+    plat = "".join(f'<div><span class="mono">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, a, b in PLATFORM)
+    models = "".join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in MODELS)
+    platform = f'<p>Vision models run on the unit and language models on your servers. One AI platform, built by our parent CodeNinja, designs the system, holds the object model, runs the models and keeps the memory, all inside your perimeter.</p><div class="pcols four">{plat}</div><div class="pcols">{models}</div>'
+    own = '<div class="pcols four">' + "".join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in OWN) + '</div>'
+    steps = '<ol class="psteps">' + "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in STEPS) + '</ol>'
+    req = (f'<p>Every deployment is scoped to the site it will run on, so nothing here has a list price. Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot.</p>'
+           f'<p class="pcontact"><a href="{u("/build/")}">{SITE_URL}/build/</a><br><a href="mailto:{CONTACT}">{CONTACT}</a></p>')
+    body = (
+        f'<section class="phead"><div class="wrap">{label("Company profile")}<h1>Arab American Instruments company profile.</h1>'
+        f'<p class="lede">Who we are, where we work, the devices and the platform, what the operator owns and how a deployment is scoped. One document, written to be sent on.</p>'
+        f'<div class="actions"><a class="btn" href="{u(PROFILE_PDF)}" download>Download the PDF</a><a class="btn ghost noprint" href="#" onclick="window.print();return false">Print or save as PDF</a></div></div></section>'
+        f'<article class="profile paper"><div class="wrap">'
+        f'<div class="pmast"><span>{MARK}</span><div><strong>Arab American Instruments</strong><br>{e(TAGLINE)}</div><div class="pdate mono">Company profile. {profile_date()}</div></div>'
+        + sec("01", "Who we are", who)
+        + sec("02", "Our mission", mission)
+        + sec("03", "Headquarters", hq)
+        + sec("04", "The devices", devices)
+        + sec("05", "The platform", platform)
+        + sec("06", "What the operator owns", own)
+        + sec("07", "How a deployment is scoped", steps)
+        + sec("08", "Request a deployment", req)
+        + f'<p class="pfoot mono">Arab American Instruments is a fully owned subsidiary of CodeNinja. {SITE_URL}/</p>'
+        f'</div></article>'
+        + cta()
+    )
+    page("/profile/", "Arab American Instruments company profile", "The company profile of Arab American Instruments: who we are, Riyadh and Dallas, the eight edge AI devices, the platform, what the operator owns and how a deployment is scoped. Also a PDF.", body, "/about/")
+
 
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
 # devices that fit and open the request form with the answers already in it. Revert: git revert the ep22 commit.
@@ -1724,7 +1772,7 @@ def build_page():
 <button class="btn" type="submit">Send the request</button>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="fine">Your request goes straight to our engineers. Nothing is stored on this site.</p>
-<p class="sent" hidden>Request received. An engineer will reply by email.</p>
+<p class="sent" hidden>Request received. An engineer will reply by email. Meanwhile, <a href="{u(PROFILE_PDF)}" download>our company profile</a> is yours to send on.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
 <script>(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
@@ -1745,12 +1793,20 @@ def last_change():
         return None
 
 
+def profile_date():
+    """Month and year of the last change to the site's data (the PDF carries it), never today."""
+    import datetime
+    d = last_change() or datetime.date.today().isoformat()
+    y, m, _ = d.split("-")
+    return f"{'January February March April May June July August September October November December'.split()[int(m) - 1]} {y}"
+
+
 def llms():
     """llms.txt (an index for AI readers) and llms-full.txt (every page as Markdown) at the root."""
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -1815,7 +1871,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

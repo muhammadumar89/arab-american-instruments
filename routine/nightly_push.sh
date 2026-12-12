@@ -3,6 +3,7 @@
 # (never site/, which GitHub Actions builds) and pushes main. Never force pushes, never rewrites history.
 #   sh routine/nightly_push.sh "episode 3: structured data on every page"
 cd "$(dirname "$0")/.." || exit 1
+sh routine/profile_pdf.sh
 python3 routine/aai_daily.py gate >/tmp/aai_gate.json 2>&1 || { echo "GATE FAILED, NOTHING PUSHED:"; cat /tmp/aai_gate.json; exit 2; }
 git add build.py assets routine README.md .gitignore .github 2>/dev/null
 if git diff --cached --quiet; then echo "NOTHING TO PUSH"; exit 0; fi
