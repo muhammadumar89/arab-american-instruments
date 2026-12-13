@@ -304,5 +304,32 @@
   "state": "fixed",
   "day": "2026-12-12",
   "note": "print rules let sections break; page 1 flows into Headquarters; raw/shots/2026-12-12/profile-pdf-before-after-p1.png"
+ },
+ {
+  "id": "profile-pdf-phone-layout",
+  "page": "",
+  "defect": "the PDF printed with the phone layout because A4 is narrower than 760px: columns stacked, device table stacked; print rules restore two columns and the table, 5 pages to 4, 1dbfd02; raw/shots/2026-12-13/after-pdf-1.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-13",
+  "note": "the PDF printed with the phone layout because A4 is narrower than 760px: columns stacked, device table stacked; print rules restore two columns and the table, 5 pages to 4, 1dbfd02; raw/shots/2026-12-13/after-pdf-1.png"
+ },
+ {
+  "id": "grid4-phone-cramped",
+  "page": "",
+  "defect": "country pages at 375 (/united-states/, /saudi-arabia/): the four device cards sit two across and the body text wraps at about twelve characters (raw/shots/2026-12-13/united-states-375.png); next run set .grid4 to one column under 520px on country pages and check home and /hardware/ at 375",
+  "fix": "",
+  "state": "open",
+  "day": "2026-12-13",
+  "note": "country pages at 375 (/united-states/, /saudi-arabia/): the four device cards sit two across and the body text wraps at about twelve characters (raw/shots/2026-12-13/united-states-375.png); next run set .grid4 to one column under 520px on country pages and check home and /hardware/ at 375"
+ },
+ {
+  "id": "vim-solutions-orphan",
+  "page": "",
+  "defect": "/hardware/vehicle-interface-module/ at 1440: What it is for shows four solution cards in a three column grid, the fourth alone on a second row (raw/shots/2026-12-13/hardware-vehicle-interface-module-1440.png); next run let four cards sit two by two or four across",
+  "fix": "",
+  "state": "open",
+  "day": "2026-12-13",
+  "note": "/hardware/vehicle-interface-module/ at 1440: What it is for shows four solution cards in a three column grid, the fourth alone on a second row (raw/shots/2026-12-13/hardware-vehicle-interface-module-1440.png); next run let four cards sit two by two or four across"
  }
 ]

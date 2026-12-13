@@ -225,6 +225,23 @@
    "github_mentions": 0,
    "github_repos": [],
    "note": "first earned referring domain: novumsignals.com, a startup discovery aggregator (New startups, found as their sites go live), two links to the home page with the anchor arabamerican ai and visit arabamerican ai; seen in both Search Console Links and Bing Backlinks"
+  },
+  {
+   "day": "2026-12-13",
+   "gsc": {
+    "external_links": 2,
+    "sites": [
+     {
+      "domain": "novumsignals.com",
+      "links": 2,
+      "pages": 1
+     }
+    ]
+   },
+   "bing": null,
+   "github_mentions": 0,
+   "github_repos": [],
+   "note": "unchanged: one earned referring domain (novumsignals.com, aggregator), 2 links to the home page; Bing Backlinks read on Saturdays only"
   }
  ]
 }

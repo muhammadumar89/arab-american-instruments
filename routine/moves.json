@@ -126,9 +126,31 @@
   "metric": "GA4 views on /pilot/ and form starts arriving with qty=pilot by 27 Dec; Search Console impressions on /pilot/; any reply in rg_response_intelligence or outreach_history that names the pilot plan",
   "revert": "git revert the commit that adds /pilot/ and the qty and timeline prefill",
   "n": 6,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-13",
   "judge_day": "2026-12-26",
+  "outcome": "13 Dec ep24: /pilot/ live (The ninety day device pilot, week by week): robot-lab film header, five stages on paper (weeks 1 to 2 requirement, 3 to 4 reference design, 5 to 8 pilot batch of 10 to 100 units, 9 to 12 field trial, week 12 handover and the decision), each with What you see; What you hold at week 12 from OWN; three questions with FAQPage data; Request this pilot opens /build/?qty=pilot&timeline=pilot, which selects Pilot run, fills Timeline and fires pilot_request_open; linked from /build/, /supply-chain/, /profile/ 07 and both country pages; sitemap, llms.txt, index.md, IndexNow. Commit 1dbfd02. Revert: git revert 1dbfd02",
+  "executed_in_episode": 24
+ },
+ {
+  "day": "2026-12-13",
+  "episode": 24,
+  "move": "Give arabamerican.ai its first page written for the person who can veto the purchase: /security-review/, the security review of an edge AI device answered in advance. Ten questions an operational technology security team asks before a device may enter a site (what leaves the site, where the models run, who signs an update, who holds the keys, what happens with every link down, where each part comes from, what is handed over), each answered in two lines from what the site already states, printable and rendered to a PDF at push time like the profile, linked from /solutions/security/, /solutions/airgap/, /pilot/ and /profile/",
+  "hypothesis": "The group's story moved this week to physical infrastructure protected from cyber attacks, and the research routine is building pipeline and critical infrastructure cyber pages on codeatoms.ai. A security reader arriving from that work finds device, solution, country, pilot and company pages on arabamerican.ai, but nothing shaped like the review their own team runs. A partner this week asked for the operating model on paper before a call and booked the call once it had it. An answered review is the paper a security team needs before a pilot can start.",
+  "grounded_in": [
+   "pcs_bedrock 12 Dec: the founder's video channel and the group's framing moved to physical infrastructure protected from cyber attacks; five of the last eight Shorts are US infrastructure cyber (water, battery plant, port, utility patching, pipeline)",
+   "rd_moves 13 Dec: codeatoms.ai proposed a US pipeline cybersecurity buyer intent page and a US critical infrastructure cyber hub joining the five cyber Shorts to their designs; no AAI page is the hardware side of that",
+   "rg_response_intelligence 11 Dec: a US channel partner booked a call after receiving a one page operators brief in writing (air gapped, bring your own model); lesson logged that partners want the operating model on paper before the call"
+  ],
+  "why_new": "Every AAI page so far is written for the buyer or the operator: by device, solution, industry, country, situation (chooser), company (profile) or time (pilot). None is written for the reviewer who says no, and none takes the form of a questionnaire already answered. It is a new reader and a new content form, and the first AAI page paired with the cyber pages on codeatoms.ai.",
+  "first_step": "Run of 14 Dec: in build.py add REVIEW = [(question, answer, link)] with ten questions answered ONLY from copy already on the site (ANSWERS, OWN, COUNTRY_PAGES stays, LINK_NOTE, the air gap and sovereignty pages, STEPS): 1 What leaves the site; 2 Where do the models run; 3 Whose models are they and can we read the weights; 4 Who can change a model or push an update; 5 Who holds the signing keys; 6 What happens with every link down; 7 Can it run with no network at all; 8 Where does each part come from; 9 What do we hold if the supplier closes; 10 Can every model be US origin. Add review_page() writing /security-review/ (title Edge AI device security review: ten questions answered; no film header, the paper document layout of /profile/ with numbered rows; first screen one paragraph saying who it is for and Built inside your perimeter. Owned outright.; Download the PDF and Print buttons; FAQPage data for all ten; Request a deployment and See the ninety day pilot at the foot). Generalise routine/profile_pdf.sh to render a second PDF, assets/arab-american-instruments-security-review.pdf, with its own hash. Link it from /solutions/security/, /solutions/airgap/, /solutions/sovereignty/ aside, /pilot/ (beside Company profile) and /profile/ section 08. If codeatoms.ai has its pipeline cyber page or cyber hub live by then, link it once as the sister page. Sitemap, llms.txt, index.md, IndexNow. State no certification, standard, audit or test result that the site does not already state; no ports, chips, boards or part names; no customer or competitor names; no prices; no defence word; no hyphens.",
+  "owner": "routine",
+  "metric": "GA4 views on /security-review/ and file_download events on its PDF by 27 Dec; Search Console impressions on the page; referrals from codeatoms.ai cyber pages; any reply in rg_response_intelligence that names a security review",
+  "revert": "git revert the commit that adds /security-review/ and the second PDF render",
+  "n": 7,
+  "status": "proposed",
+  "execute_day": "2026-12-14",
+  "judge_day": "2026-12-27",
   "outcome": "",
   "executed_in_episode": null
  }

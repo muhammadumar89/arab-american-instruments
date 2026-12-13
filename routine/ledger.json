@@ -1435,6 +1435,50 @@
    "gap_records": [],
    "reward": 7,
    "summary": "Episode 23 (Saturday): move 5 profile page and PDF live; sovereign edge AI 13; GSC 1 click 240 impressions 34.3; first earned domain novumsignals.com; citations AI Mode 5, Perplexity 5 of 10, ChatGPT 3, Bing 3, Claude 0; move 6 pilot plan proposed; reward 7"
+  },
+  {
+   "episode": 24,
+   "day": "2026-12-13",
+   "run_id": "aai-site-daily-2026-12-13",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": 13,
+     "brand": 1
+    },
+    "gsc": {
+     "clicks": 1,
+     "impressions": 258,
+     "position": 34.5,
+     "window": "28d to 11 Dec"
+    },
+    "links": "external links 2 from novumsignals.com, unchanged; earned domains 1; GitHub 0",
+    "design": "profile PDF keeps its document layout on A4, 5 pages to 4, 1dbfd02",
+    "ai_citations": null,
+    "inbound": "GA4 28 days to 12 Dec: 76 views, 51 users, key events 0; form requests unmeasured (AWS session expired)",
+    "move_executed": "move 6: /pilot/, 1dbfd02",
+    "move_proposed": "move 7: /security-review/ with a PDF, for 14 Dec"
+   },
+   "defects": [
+    "profile-pdf-phone-layout fixed",
+    "grid4-phone-cramped open",
+    "vim-solutions-orphan open"
+   ],
+   "decisions": [],
+   "feedback_applied": [
+    "a9846a93-7bc9-4a7e-9378-d9a63eb113aa"
+   ],
+   "lessons_added": [
+    "[ep24 2026-12-13] A4 is narrower than 760px, so phone rules apply in print"
+   ],
+   "gap_records": [],
+   "reward": 7,
+   "summary": "Episode 24. Move 6 /pilot/ live (1dbfd02). Sovereign edge AI 13 held, brand 1. Search Console 1 click, 258 impressions, 34.5. PDF layout fixed. Move 7 proposed: /security-review/. Full row in Engram aai_episodes. Reward 7."
   }
  ],
  "feedback": [
@@ -1894,6 +1938,25 @@
     "Perplexity c8 c9 blocked. Next run: ask them first.",
     "Form requests unmeasured. Next run: read the Lambda log after aws sts get-caller-identity.",
     "PDF Headquarters prints one column. Next run: check .pcols at A4."
+   ]
+  },
+  {
+   "episode": 24,
+   "day": "2026-12-13",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Move 6 live before any other work",
+    "PDF feedback line became the design fix",
+    "context read handed to a side agent"
+   ],
+   "not_good": [
+    "Form requests unmeasured: AWS session expired. Next run: check identity in setup and read the log since 11 Dec.",
+    "Preview pane declined; console not read. Next run: try once, then fall back and say so.",
+    "Two live defects open. Next run: fix grid4-phone-cramped first.",
+    "rd_context_stream mostly a 7 Dec snapshot. Next run: read the five live sources directly.",
+    "Carried for 19 Dec: ChatGPT Sources panel. Next run (19 Dec): read its links.",
+    "Carried for 19 Dec: Perplexity limit. Next run (19 Dec): ask c8 and c9 first."
    ]
   }
  ],

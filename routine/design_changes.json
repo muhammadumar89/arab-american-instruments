@@ -299,6 +299,18 @@
    "commit": "pending ep23 push",
    "revert": "in assets/site.css @media print set .psec{break-inside:avoid} back and delete the break-after line",
    "episode": 23
+  },
+  {
+   "day": "2026-12-13",
+   "page": "/profile/ (PDF render)",
+   "width": "A4 print",
+   "what": "the PDF keeps its document layout on paper: Headquarters and the six steps in two columns, the devices as a two column table, the masthead date on the right; 5 pages to 4",
+   "why": "open feedback from ep23: A4 is narrower than 760px, so the phone rules stacked every column and the device table in the PDF",
+   "before": "raw/shots/2026-12-13/before-pdf-1.png, before-pdf-2.png",
+   "after": "raw/shots/2026-12-13/after-pdf-1.png, after-pdf-2.png",
+   "commit": "1dbfd02",
+   "revert": "in assets/site.css @media print delete the three lines under the ep24 comment",
+   "episode": 24
   }
  ]
 }
