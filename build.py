@@ -1510,7 +1510,7 @@ def country_page(slug, c):
     body = (
         head
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>{e(c["devices_h"])}</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4">{devs}</div></div></section>'
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label(c["stays_label"])}<ul class="points">{stays}</ul></div><aside>{label(c["from_label"])}<p>{e(c["from_text"])}</p><div class="actions">{links}</div><p><a href="{sh}">{e(st)} <i>&rarr;</i></a></p>{"".join(f'<p><a href="{c["sister2"][1]}">{e(c["sister2"][0])} <i>&rarr;</i></a></p>' for _ in [0] if c.get("sister2"))}</aside></div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label(c["stays_label"])}<ul class="points">{stays}</ul></div><aside>{label(c["from_label"])}<p>{e(c["from_text"])}</p><div class="actions">{links}</div><p>{pilot_link()}</p><p><a href="{sh}">{e(st)} <i>&rarr;</i></a></p>{"".join(f'<p><a href="{c["sister2"][1]}">{e(c["sister2"][0])} <i>&rarr;</i></a></p>' for _ in [0] if c.get("sister2"))}</aside></div></div></section>'
         + own_strip()
         + term_faq(path)
         + cta(f"Deploy inside your perimeter in {c['name']}.")
@@ -1561,7 +1561,7 @@ def supply():
     body = (
         head
         + split("How we work", "We own the design. You own the supply chain.", "We are a technology company that owns its hardware designs. We keep and improve our reference designs, publish what we learn in the Design Lab, and for each customer we build a purpose built device on top of them. When the work is done, the customer holds everything needed to build it again without us.", panel_video("engineer-scope"), side="right")
-        + f'<section class="steps"><div class="wrap">{label("Six steps")}<ol>{st}</ol></div></section>'
+        + f'<section class="steps"><div class="wrap">{label("Six steps")}<ol>{st}</ol><p class="plink">{pilot_link("See the first ninety days of a deployment, week by week")}</p></div></section>'
         + own_strip()
         + split("Built where you trust", "Your fab, your line, your country.", "After the pilot, the next thousand units can be built by any qualified manufacturer you choose, in the Gulf, in Pakistan, in the United States or anywhere else you trust.", panel_video("robot-lab"), side="left")
         + split("Traceable by default", "Every part with its maker and its origin.", "Each bill of materials we hand over names the maker of every part and where it was made, so your security team can audit the device the way it audits code.", panel_video("chip-macro"), side="right")
@@ -1658,7 +1658,7 @@ def profile_page():
     models = "".join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in MODELS)
     platform = f'<p>Vision models run on the unit and language models on your servers. One AI platform, built by our parent CodeNinja, designs the system, holds the object model, runs the models and keeps the memory, all inside your perimeter.</p><div class="pcols four">{plat}</div><div class="pcols">{models}</div>'
     own = '<div class="pcols four">' + "".join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in OWN) + '</div>'
-    steps = '<ol class="psteps">' + "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in STEPS) + '</ol>'
+    steps = '<ol class="psteps">' + "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in STEPS) + '</ol>' + f'<p>The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>.</p>'
     req = (f'<p>Every deployment is scoped to the site it will run on, so nothing here has a list price. Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot.</p>'
            f'<p class="pcontact"><a href="{u("/build/")}">{SITE_URL}/build/</a><br><a href="mailto:{CONTACT}">{CONTACT}</a></p>')
     body = (
@@ -1680,6 +1680,41 @@ def profile_page():
         + cta()
     )
     page("/profile/", "Arab American Instruments company profile", "The company profile of Arab American Instruments: who we are, Riyadh and Dallas, the eight edge AI devices, the platform, what the operator owns and how a deployment is scoped. Also a PDF.", body, "/about/")
+
+
+# Move 6 (ep23 proposed, ep24 built, 13 Dec 2026): /pilot/, the first AAI page organised by time. The ninety day device
+# pilot week by week, from STEPS, OWN and the request form quantities. Revert: git revert the ep24 commit.
+PILOT_Q = "?qty=pilot&timeline=pilot"
+PILOT = [
+    ("Weeks 1 to 2", "Requirement", "We sit with the team that will run the devices and write down what must be sensed, sent or controlled, where, for how long, and what may never leave the site.", "A written requirement, and the targets the field trial will be measured against."),
+    ("Weeks 3 to 4", "Reference design", "We start from the closest device in our range and show you the tradeoffs: battery, range and size. Then we adapt the device and its shell to your vehicles, your climate and your rules.", "The device chosen, the tradeoffs on one page, and the plan for the pilot batch."),
+    ("Weeks 5 to 8", "Pilot batch", "A batch of 10 to 100 units is built and tested with you, with every part traced to its maker.", "Working units on your bench, and a parts list that names the maker and origin of every part."),
+    ("Weeks 9 to 12", "Field trial", "The units go to your site, your vehicles or your crews, and are measured against the targets we set together.", "A reading against each target every week, from the first unit in the field to the last."),
+    ("Week 12", "Handover and the decision", "You receive the design files, the bill of materials, the firmware source and the keys. Then you decide on the next thousand units, built wherever you trust.", "Everything needed to build the device again without us."),
+]
+TERM_FAQ["/pilot/"] = ("Questions about the ninety day pilot", [
+    ("How many units are in a pilot?", "A pilot batch is 10 to 100 units, enough to cover one site, one route or one crew and to measure the result. Under 10 units is a prototype, and the request form takes either.", ("Request this pilot", "/build/" + PILOT_Q)),
+    ("What if the site has no network?", "The pilot runs the same way. Every device runs its models on the unit and keeps its records there, and a Patrol Gateway or a Solar Relay carries events over a radio you own.", ("Air gapped AI", "/solutions/airgap/")),
+    ("Who owns the result of the pilot?", "You do. At week 12 you hold the design files, the bill of materials, the firmware source and the signing keys, and you can build the next thousand units with any manufacturer you trust.", ("How the handover works", "/supply-chain/")),
+])
+
+
+def pilot_link(text="See the ninety day pilot, week by week"):
+    return f'<a href="{u("/pilot/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def pilot_page():
+    path = "/pilot/"
+    actions = f'<div class="actions">{pill(u("/build/") + PILOT_Q, "Request this pilot", True)}{pill(u("/hardware/choose/"), "Which device fits")}</div>'
+    head = film_head("robot-lab", "Deployments · The first ninety days", "The ninety day device pilot, week by week.", "Twelve weeks from a written requirement to units in the field.", "A pilot is a small batch of one device, built for your site and measured there against targets we set together. At the end you hold the design, the parts list and the keys.<br><br>Built inside your perimeter. Owned outright.", actions)
+    rows = "".join(f'<li><div class="pw mono">{e(w)}</div><div class="pd"><h3>{e(t)}</h3><p>{e(a)}</p></div><div class="ps"><span class="mono">What you see</span><p>{e(b)}</p></div></li>' for w, t, a, b in PILOT)
+    plan = (f'<section class="pilot paper"><div class="wrap">{label("Week by week")}<h2>Five stages. One decision at the end.</h2>'
+            f'<ol class="ptime">{rows}</ol>'
+            f'<div class="actions"><a class="btn" href="{u("/build/") + PILOT_Q}">Request this pilot</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a></div></div></section>')
+    hold = "".join(f'<div><span class="mono n">0{i + 1}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(OWN))
+    own = f'<section class="own"><div class="wrap">{label("What you hold at week 12")}<div class="own4">{hold}</div></div></section>'
+    body = head + plan + own + term_faq(path) + cta("Start with ninety days.", "print-timelapse")
+    page(path, "The ninety day device pilot, week by week", "The ninety day edge AI device pilot, week by week: requirement, reference design, a pilot batch of 10 to 100 units, field trial and handover.", body, "/supply-chain/", ld=ld_faq(path))
 
 
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
@@ -1760,6 +1795,7 @@ def build_page():
     form = f'''<section class="formwrap paper"><div class="wrap grid2">
 <div class="col text">{label("Request a deployment")}<h2>Describe the requirement. We scope the deployment.</h2>
 <p class="lede">No prices on this site, because every deployment is scoped to the site it will run on. Send the outline and an engineer replies with questions, a deployment outline and a plan for a pilot.</p>
+<p class="plink">{pilot_link()}</p>
 {panel_video("print-timelapse")}</div>
 <div class="col"><form id="buildform">
 <div class="two"><label>Name<input name="Name" required autocomplete="name"></label><label>Organisation<input name="Organisation" required autocomplete="organization"></label></div>
@@ -1776,7 +1812,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email. Meanwhile, <a href="{u(PROFILE_PDF)}" download>our company profile</a> is yours to send on.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request a deployment of Arab American Instruments edge devices.", head + form, "")
 
@@ -1807,7 +1843,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -1872,7 +1908,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

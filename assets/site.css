@@ -464,5 +464,25 @@ main [id]{scroll-margin-top:84px}
   .psec h2,.psec h3{break-after:avoid}.ptab tr,.pcols>div,.psteps li,.pmast{break-inside:avoid}
   .psec h2{font-size:22px}.psec p,.pcols p,.psteps p,.ptab{font-size:12.5px}.psec h3{font-size:14px}
   .pcols.four{grid-template-columns:1fr 1fr}
+  /* ep24: A4 is narrower than 760px, so the phone rules stacked the PDF; restore the document layout on paper */
+  .pcols,.psteps{grid-template-columns:1fr 1fr}
+  .ptab td,.ptab td:first-child,.ptab td:last-child{display:table-cell;padding:8px 14px 8px 0;border-top:1px solid var(--prule)}.ptab td:first-child{width:32%}
+  .pmast{flex-wrap:nowrap}.pmast .pdate{margin-left:auto;text-align:right;white-space:nowrap}
   a{color:#000;text-decoration:none}
 }
+
+/* ep24 move 6: the ninety day pilot at /pilot/, a week by week plan on paper. Revert: delete from this line to the end. */
+.pilot{padding:clamp(48px,6vw,96px) 0}
+.pilot .wrap{max-width:1080px}
+.pilot h2{font-size:clamp(28px,3.2vw,44px);margin:10px 0 28px;max-width:20ch}
+.ptime{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--ink)}
+.ptime li{display:grid;grid-template-columns:150px 1.25fr 1fr;gap:0 32px;padding:26px 0;border-bottom:1px solid var(--prule)}
+.ptime .pw{padding-top:5px;color:var(--ink);font-size:12.5px}
+.ptime h3{font-size:21px;margin:0 0 8px}
+.ptime p{font-size:15.5px;line-height:1.55;margin:0}
+.ptime .ps .mono{display:block;margin:5px 0 8px;font-size:11.5px}
+.ptime .ps p{font-size:14.5px}
+.pilot .actions{display:flex;gap:12px;flex-wrap:wrap}
+.paper .plink,.paper .plink a{color:var(--ink2)}.paper .plink a{border-bottom:1px solid rgba(0,0,0,.3)}
+.steps .plink a,.detail aside p a{border-bottom:1px solid var(--rule2)}
+@media(max-width:760px){.ptime li{grid-template-columns:1fr;gap:8px;padding:22px 0}.ptime .pw{padding:0}.ptime .ps{padding-top:6px}}
