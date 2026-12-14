@@ -153,5 +153,28 @@
   "judge_day": "2026-12-27",
   "outcome": "14 Dec ep25: /security-review/ live (Edge AI device security review: ten questions answered): paper layout of /profile/, ten numbered questions each answered from copy already on the site with a link to the page it comes from, FAQPage data for all ten, Download the PDF and Print buttons, Next section with the pilot, the request form and one sister link to the codeatoms.ai critical infrastructure cybersecurity page; routine/profile_pdf.sh now renders a second PDF assets/arab-american-instruments-security-review.pdf (3 pages A4, own hash in assets/.review.sha); linked from the security, air gap and sovereignty solution asides, /pilot/ (beside Company profile) and /profile/ section 08; sitemap, llms.txt, index.md. Commit 93155fb. Revert: git revert 93155fb",
   "executed_in_episode": 25
+ },
+ {
+  "day": "2026-12-14",
+  "episode": 25,
+  "move": "Give arabamerican.ai its first drawn page: /inside-the-control-network/, one architecture diagram built by build.py as inline SVG showing where Site Camera, Solar Relay and Patrol Gateway sit between the field equipment, the link you own and Command on your servers, with what crosses each boundary written on the line (video read on the unit, events and short clips over the link you own, updates carried in and signed by you, no path to a public network unless you place one uplink), paired with the device security review and the codeatoms.ai critical infrastructure cybersecurity page",
+  "hypothesis": "The platform side of the group shipped a Cyber Defence view this week and codeatoms.ai is building pages in the OT operator search words (scada security, water utility cybersecurity, rail cybersecurity), and on 23 Dec US water utility security and OT leaders receive a film about reading the control network. A reviewer arriving from that work can now read ten answers on arabamerican.ai but cannot see where the device sits: which side of the control network, what crosses each boundary, where the one uplink is. Security teams review a diagram before they read prose; a drawn boundary is the visual half of the security review and the page the software pages can point to for the hardware.",
+  "grounded_in": [
+   "pcs_bedrock 13 Dec: the platform shipped a Cyber Defence view (water system defence and mining haul road demos) whose design puts every outside command to a controller through one brokered door, watch only for ninety days then enforcing",
+   "domain_demand 13 Dec: the same control network design text recorded as live demand",
+   "rd_moves 14 Dec: codeatoms.ai proposes US intent pages for scada security (100 to 1K searches a month, rising), water utility cybersecurity and rail cybersecurity, each ending in Build this with us; no AAI page shows the device as the control network boundary",
+   "video_campaigns: 23 Dec send to US water utility security and OT leaders on open weights on own hardware and reading the control network"
+  ],
+  "why_new": "Every AAI page is copy, cards, a form, a chooser, a document or a dated plan; none is a drawing. This is the first diagram page, the first page organised by boundary rather than by device, solution, industry, country, time or reader, and the hardware picture that the cyber pages on codeatoms.ai and the security review both lack.",
+  "first_step": "Run of 15 Dec: in build.py add diagram_page() writing /inside-the-control-network/ (title Where an edge AI device sits inside the control network). One inline SVG drawn by a small Python function from a list of boxes and labelled arrows, left to right: Field equipment (gates, yards, lines, vehicles) | The device: Site Camera, Solar Relay, Patrol Gateway, models on the unit | The link you own: mesh, radio, private network | Command on your servers | nothing beyond unless you place one uplink. Every label on an arrow ONLY from copy already on the site (LINK_NOTE, the air gap points, OWN, REVIEW): video and sensor data read on the unit; events and short clips over the link you own; updates carried in, checked and signed by you; no path to a public network. Desktop: the diagram across the page in the paper style; under 760px a stacked vertical version of the same SVG (second drawing or viewBox switch). Under it three short rows, What the device reads, What crosses the link, What never leaves, each linking to its source page. One line naming the sister software page on codeatoms.ai (critical infrastructure cybersecurity). Three questions with FAQPage data (which side of the control network, what if there is no network, who sees the video). Link it from /security-review/ (question 1 link and the Next section), /solutions/airgap/ aside, /products/network/ and /industries/utilities-and-grid/. Sitemap, llms.txt, index.md with the diagram labels as a text list, IndexNow. No ports, protocols, chips, boards or part names; no claim of a three check door, enforcement or a one way read (platform claims stay on codeatoms.ai); no customer or competitor names; no prices; no defence word; no hyphens; the SVG is gated like an image (no logos, no names).",
+  "owner": "routine",
+  "metric": "GA4 views on /inside-the-control-network/ and clicks from it to /security-review/ and /build/ by 28 Dec; Search Console impressions on the page; referrals from codeatoms.ai cyber pages; any reply in rg_response_intelligence that names the diagram",
+  "revert": "git revert the commit that adds /inside-the-control-network/",
+  "n": 8,
+  "status": "proposed",
+  "execute_day": "2026-12-15",
+  "judge_day": "2026-12-28",
+  "outcome": "",
+  "executed_in_episode": null
  }
 ]

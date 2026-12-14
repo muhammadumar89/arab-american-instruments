@@ -311,6 +311,18 @@
    "commit": "1dbfd02",
    "revert": "in assets/site.css @media print delete the three lines under the ep24 comment",
    "episode": 24
+  },
+  {
+   "day": "2026-12-14",
+   "page": "/united-states/ and /saudi-arabia/",
+   "width": "375",
+   "what": "country page device cards one column under 520px (.grid4.devs); above 520px unchanged",
+   "why": "defect grid4-phone-cramped: four device cards sat two across at 375 and the card text wrapped at about twelve characters",
+   "before": "raw/shots/2026-12-13/united-states-375.png (copied to raw/shots/2026-12-14/before-united-states-375.png)",
+   "after": "raw/shots/2026-12-14/after-united-states-375.png, after-saudi-arabia-375.png, united-states-before-after-375.png",
+   "commit": "6dde581",
+   "revert": "delete the ep25 line @media(max-width:520px){.grid4.devs{grid-template-columns:1fr}} in assets/site.css, or git revert 6dde581",
+   "episode": 25
   }
  ]
 }

@@ -64,6 +64,24 @@
    "dallas_hiring_memory",
    "finance_outcomes",
    "fin_episodes"
+  ],
+  "sister site digests (added 14 Dec 2026, Monday schema check)": [
+   "pks_moves",
+   "pks_episode_feedback",
+   "pks_keywords",
+   "pks_links",
+   "pks_ai_citations",
+   "rd_episode_feedback",
+   "rd_keywords",
+   "rd_links",
+   "rd_papers",
+   "rd_ai_citations",
+   "counterbalance_story_ledger",
+   "counterbalance_x_moves",
+   "rg_email_followups",
+   "psv_videos",
+   "psv_video_ideas",
+   "fde_shorts_episodes"
   ]
  },
  "digest": "rd_context_stream"

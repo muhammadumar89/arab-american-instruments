@@ -1479,6 +1479,95 @@
    "gap_records": [],
    "reward": 7,
    "summary": "Episode 24. Move 6 /pilot/ live (1dbfd02). Sovereign edge AI 13 held, brand 1. Search Console 1 click, 258 impressions, 34.5. PDF layout fixed. Move 7 proposed: /security-review/. Full row in Engram aai_episodes. Reward 7."
+  },
+  {
+   "episode": 25,
+   "day": "2026-12-14",
+   "run_id": "aai-site-daily-2026-12-14",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": 17,
+     "brand": 1
+    },
+    "gsc": {
+     "clicks": 2,
+     "impressions": 274,
+     "position": 35.1,
+     "window": "28d to 12 Dec"
+    },
+    "links": "2 external from novumsignals.com, unchanged; GitHub 0",
+    "design": "country page device cards one column under 520px, 6dde581",
+    "ai_citations": null,
+    "inbound": "GA4 7d: 29 users, 43 views, 0 key events; form requests unmeasured (AWS SSO expired)",
+    "pcs": {
+     "fresh": 11,
+     "sources_read": 13
+    },
+    "move_executed": "move 7: /security-review/ 93155fb",
+    "move_proposed": "move 8: /inside-the-control-network/ for 15 Dec"
+   },
+   "defects": [
+    "grid4-phone-cramped fixed 6dde581",
+    "vim-solutions-orphan open",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Move 7 executed as proposed; sister URL shown as words because the gate reads a visible URL path as hyphenated copy",
+     "why": "Z6; gate hit twice",
+     "revert": "git revert 93155fb"
+    },
+    {
+     "what": "profile_pdf.sh renders two PDFs with separate hashes",
+     "why": "second document",
+     "revert": "git checkout e81e4ff -- routine/profile_pdf.sh"
+    },
+    {
+     "what": "sovereign edge AI left alone at 17 (was 13): page unchanged between the ep23 and ep24 commits",
+     "why": "volatility rule",
+     "revert": "none"
+    },
+    {
+     "what": "Search fix: answer line on /products/network/ (pick)",
+     "why": "no locked term work due",
+     "revert": "delete ANSWERS[/products/network/]"
+    },
+    {
+     "what": "Design fix scoped to .grid4.devs on country pages",
+     "why": "home tiles keep two across",
+     "revert": "delete the ep25 line in site.css"
+    },
+    {
+     "what": "Move 8 is the drawn control network page; visit page and video story index kept as later candidates",
+     "why": "four fresh sources point at the boundary and no page draws it",
+     "revert": "aai_moves.py mark 8 dropped"
+    },
+    {
+     "what": "IndexNow for the review page, PDF and linking pages (200); no Google request",
+     "why": "requests kept for entity and defect pages",
+     "revert": "none"
+    },
+    {
+     "what": "16 sister digest collections added to context_sources.json",
+     "why": "Monday schema check",
+     "revert": "remove the group"
+    }
+   ],
+   "feedback_applied": [
+    "3d00fc94-2f97-4525-8be9-93854ca1a6f3"
+   ],
+   "lessons_added": [
+    "[ep25 2026-12-14] gate reads a visible URL path as copy; one scratch build feeds several PDF renders"
+   ],
+   "gap_records": [],
+   "reward": 6,
+   "summary": "Episode 25: move 7 /security-review/ live (93155fb); sovereign edge AI 17 (volatility), brand 1; GSC 2 clicks, 274 impressions, 35.1; fix answer line on /products/network/; design grid4 one column under 520px (6dde581); links unchanged; move 8 proposed. Reward 6."
   }
  ],
  "feedback": [
@@ -1957,6 +2046,24 @@
     "rd_context_stream mostly a 7 Dec snapshot. Next run: read the five live sources directly.",
     "Carried for 19 Dec: ChatGPT Sources panel. Next run (19 Dec): read its links.",
     "Carried for 19 Dec: Perplexity limit. Next run (19 Dec): ask c8 and c9 first."
+   ]
+  },
+  {
+   "episode": 25,
+   "day": "2026-12-14",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Move 7 live before any other work; gate passed on the third build; clean at 1440, 500 and A4",
+    "ep24 feedback order followed: AWS checked in setup, grid4 fixed first, context read by a side agent with the Monday schema check",
+    "Two clicks in the 28 day window for the first time, both on the home page at 2.1"
+   ],
+   "not_good": [
+    "Form requests unmeasured for the third run: hyper-fde SSO token expired. Next run: aws sts get-caller-identity in setup; one Blocked line while it fails.",
+    "Preview pane not tried; console not read. Next run: open the pane once for the home page, read the console, then fall back.",
+    "vim-solutions-orphan still open. Next run: a four card solutions grid gets a two by two or four across class, before and after shots.",
+    "Saturday 19 Dec: ChatGPT Sources panel before scoring; Perplexity c8 and c9 first. Next run (19 Dec): do both.",
+    "Unchosen candidates (visit page; video story index) only in the episode. Next run: read ep25 decisions before proposing move 9."
    ]
   }
  ],

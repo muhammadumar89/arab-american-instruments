@@ -319,9 +319,9 @@
   "page": "",
   "defect": "country pages at 375 (/united-states/, /saudi-arabia/): the four device cards sit two across and the body text wraps at about twelve characters (raw/shots/2026-12-13/united-states-375.png); next run set .grid4 to one column under 520px on country pages and check home and /hardware/ at 375",
   "fix": "",
-  "state": "open",
-  "day": "2026-12-13",
-  "note": "country pages at 375 (/united-states/, /saudi-arabia/): the four device cards sit two across and the body text wraps at about twelve characters (raw/shots/2026-12-13/united-states-375.png); next run set .grid4 to one column under 520px on country pages and check home and /hardware/ at 375"
+  "state": "fixed",
+  "day": "2026-12-14",
+  "note": "country page device cards one column under 520px, 6dde581; raw/shots/2026-12-14/united-states-before-after-375.png"
  },
  {
   "id": "vim-solutions-orphan",
