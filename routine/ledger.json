@@ -1972,7 +1972,7 @@
   "/hardware/site-camera/": "2026-12-11",
   "/hardware/solar-relay/": "2026-12-12",
   "/hardware/vehicle-interface-module/": "2026-12-13",
-  "/industries/": "2026-11-24",
+  "/industries/": "2026-12-14",
   "/lab/": "2026-11-25",
   "/lab/what-a-truck-will-tell-you/": "2026-11-25",
   "/lab/what-is-air-gapped-ai/": "2026-11-26",
@@ -1999,7 +1999,8 @@
   "/saudi-arabia/": "2026-12-10",
   "/united-states/": "2026-12-10",
   "/hardware/choose/": "2026-12-12",
-  "/profile/": "2026-12-13"
+  "/profile/": "2026-12-13",
+  "/pilot/": "2026-12-14"
  },
  "backlog": {
   "gsc-bing": {

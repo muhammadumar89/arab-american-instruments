@@ -486,3 +486,6 @@ main [id]{scroll-margin-top:84px}
 .paper .plink,.paper .plink a{color:var(--ink2)}.paper .plink a{border-bottom:1px solid rgba(0,0,0,.3)}
 .steps .plink a,.detail aside p a{border-bottom:1px solid var(--rule2)}
 @media(max-width:760px){.ptime li{grid-template-columns:1fr;gap:8px;padding:22px 0}.ptime .pw{padding:0}.ptime .ps{padding-top:6px}}
+/* ep25: the security review reuses the profile paper; ten questions read as rows, not chapters */
+.review .psec h2{font-size:clamp(20px,1.7vw,25px);margin-bottom:10px}.review .psec{padding:26px 0}.review .plink{margin-top:10px}
+@media print{.review .psec{padding:14px 0}.review .psec h2{font-size:16px}}

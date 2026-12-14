@@ -1454,7 +1454,7 @@ def solution_page(s):
     body = (
         head
         + term_qa(f"/solutions/{s['slug']}/")
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}</aside></div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Industries")}<h2>Where it runs.</h2></div><div class="grid3">{inds}</div></div></section>'
         + term_cmp(f"/solutions/{s['slug']}/")
@@ -1662,7 +1662,7 @@ def profile_page():
     platform = f'<p>Vision models run on the unit and language models on your servers. One AI platform, built by our parent CodeNinja, designs the system, holds the object model, runs the models and keeps the memory, all inside your perimeter.</p><div class="pcols four">{plat}</div><div class="pcols">{models}</div>'
     own = '<div class="pcols four">' + "".join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in OWN) + '</div>'
     steps = '<ol class="psteps">' + "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in STEPS) + '</ol>' + f'<p>The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>.</p>'
-    req = (f'<p>Every deployment is scoped to the site it will run on, so nothing here has a list price. Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot.</p>'
+    req = (f'<p>Every deployment is scoped to the site it will run on, so nothing here has a list price. Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot. The questions a security team asks before a device may enter a site are answered in <a href="{u("/security-review/")}">the device security review</a>.</p>'
            f'<p class="pcontact"><a href="{u("/build/")}">{SITE_URL}/build/</a><br><a href="mailto:{CONTACT}">{CONTACT}</a></p>')
     body = (
         f'<section class="phead"><div class="wrap">{label("Company profile")}<h1>Arab American Instruments company profile.</h1>'
@@ -1713,11 +1713,79 @@ def pilot_page():
     rows = "".join(f'<li><div class="pw mono">{e(w)}</div><div class="pd"><h3>{e(t)}</h3><p>{e(a)}</p></div><div class="ps"><span class="mono">What you see</span><p>{e(b)}</p></div></li>' for w, t, a, b in PILOT)
     plan = (f'<section class="pilot paper"><div class="wrap">{label("Week by week")}<h2>Five stages. One decision at the end.</h2>'
             f'<ol class="ptime">{rows}</ol>'
-            f'<div class="actions"><a class="btn" href="{u("/build/") + PILOT_Q}">Request this pilot</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a></div></div></section>')
+            f'<div class="actions"><a class="btn" href="{u("/build/") + PILOT_Q}">Request this pilot</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div></div></section>')
     hold = "".join(f'<div><span class="mono n">0{i + 1}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(OWN))
     own = f'<section class="own"><div class="wrap">{label("What you hold at week 12")}<div class="own4">{hold}</div></div></section>'
     body = head + plan + own + term_faq(path) + cta("Start with ninety days.", "print-timelapse")
     page(path, "The ninety day device pilot, week by week", "The ninety day edge AI device pilot, week by week: requirement, reference design, a pilot batch of 10 to 100 units, field trial and handover.", body, "/supply-chain/", ld=ld_faq(path))
+
+
+# Move 7 (ep24 proposed, ep25 built, 14 Dec 2026): /security-review/, the first AAI page written for the reviewer who can
+# veto a purchase. Ten questions a security team asks before a device may enter a site, each answered only from copy
+# already on the site, in the paper layout of /profile/, rendered to REVIEW_PDF at push time. Revert: git revert the ep25 commit.
+REVIEW_PDF = "/assets/arab-american-instruments-security-review.pdf"
+REVIEW_SISTER = "https://codeatoms.ai/critical-infrastructure-cybersecurity/"
+REVIEW = [
+    ("What leaves the site?",
+     "Only what you send. Over public cellular or satellite the devices send events and short clips, and the video stays on the unit. On a private network they report to Command on your own servers, and nothing crosses to a public carrier.",
+     ("Air gapped operations", "/solutions/airgap/")),
+    ("Where do the models run?",
+     "Vision models run on the unit at full frame rate. Language models run with Command on your own servers. Both stay inside your perimeter, with no outbound connection.",
+     ("The platform", "/platform/")),
+    ("Whose models are they, and can we read the weights?",
+     "They are open weight vision and language models that you host. Every model we ship runs from weights you hold, on hardware you own, so your team can inspect them the way it inspects code.",
+     ("Sovereign edge AI", "/solutions/sovereignty/")),
+    ("Who can change a model or push an update?",
+     "Only you. Updates are carried in, checked and signed by your own team, and a unit accepts a new model only with your approval. There is no vendor update path you did not approve.",
+     ("How updates reach an air gapped device", "/solutions/airgap/")),
+    ("Who holds the signing keys?",
+     "You do. The firmware source and the signing keys are handed over with the device and held by your own team. Every message between devices and Command is encrypted end to end.",
+     ("What the operator owns", "/supply-chain/")),
+    ("What happens with every link down?",
+     "Each device carries its own model and keeps deciding. It stores what it sees on the unit and forwards it when a link you own returns. Nothing is lost and nothing is sent elsewhere.",
+     ("Coverage off the network", "/solutions/coverage/")),
+    ("Can it run with no network at all?",
+     "Yes. With no link at all, each device keeps its records on the unit, and a Patrol Gateway or a Solar Relay carries events over a radio you own. The uplink exists only where you decide.",
+     ("Which device fits a site with no link", "/hardware/choose/")),
+    ("Where does each part come from?",
+     "The bill of materials handed over with every device names the maker of every part and where it was made, so your security team can audit the device the way it audits code.",
+     ("Supply chain", "/supply-chain/")),
+    ("What do we hold if the supplier is no longer there?",
+     "Everything needed to build and run the device without us: the design files, the bill of materials, the firmware source and the keys. No subscription, no cloud dependency, no remote kill switch. The next thousand units can be built by any manufacturer you trust.",
+     ("The ninety day pilot and the handover", "/pilot/")),
+    ("Can every model be US origin?",
+     "Yes. For buyers whose rules require it, every model on every device is a US origin open weight model, hosted on your own servers in the United States.",
+     ("Edge AI devices in the United States", "/united-states/")),
+]
+TERM_FAQ["/security-review/"] = ("Edge AI device security review", [(q, a, l) for q, a, l in REVIEW])
+
+
+def review_link(text="Read the device security review"):
+    return f'<a href="{u("/security-review/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def review_page():
+    path = "/security-review/"
+    rows = "".join(
+        f'<section class="psec"><div class="pnum mono">{i + 1:02d}</div><div class="pbody"><h2>{e(q)}</h2><p>{e(a)}</p>'
+        f'<p class="plink"><a href="{u(l[1])}">{e(l[0])}</a></p></div></section>' for i, (q, a, l) in enumerate(REVIEW))
+    body = (
+        f'<section class="phead"><div class="wrap">{label("Security review")}<h1>Edge AI device security review: ten questions answered.</h1>'
+        f'<p class="lede">Written for the security team that reviews a device before it may enter a site: what leaves, where the models run, who signs an update, who holds the keys, what happens with every link down, where each part comes from and what you hold at the end. Each answer is the standing position of Arab American Instruments, stated on this site.<br><br>Built inside your perimeter. Owned outright.</p>'
+        f'<div class="actions"><a class="btn" href="{u(REVIEW_PDF)}" download>Download the PDF</a><a class="btn ghost noprint" href="#" onclick="window.print();return false">Print or save as PDF</a></div></div></section>'
+        f'<article class="profile review paper"><div class="wrap">'
+        f'<div class="pmast"><span>{MARK}</span><div><strong>Arab American Instruments</strong><br>{e(TAGLINE)}</div><div class="pdate mono">Device security review. {profile_date()}</div></div>'
+        + rows
+        + f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Next</h2>'
+        f'<p>Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot. The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>. '
+        f'The software side of this review, for critical infrastructure operators, is the critical infrastructure cybersecurity page on <a href="{REVIEW_SISTER}">codeatoms.ai</a>.</p>'
+        f'<p class="pcontact"><a href="{u("/build/")}">{SITE_URL}/build/</a><br><a href="mailto:{CONTACT}">{CONTACT}</a></p></div></section>'
+        f'<p class="pfoot mono">Arab American Instruments is a fully owned subsidiary of CodeNinja. {SITE_URL}/</p>'
+        f'</div></article>'
+        f'<section class="detail"><div class="wrap"><div class="actions"><a class="btn" href="{u("/build/")}">Request a deployment</a><a class="btn ghost" href="{u("/pilot/")}">See the ninety day pilot</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a></div></div></section>'
+        + cta("Bring this review to your security team.", "print-timelapse")
+    )
+    page(path, "Edge AI device security review: ten questions answered", "The security review of an edge AI device, answered in advance: what leaves the site, where the models run, who signs updates, who holds the keys, what runs with every link down. Also a PDF.", body, "/solutions/", ld=ld_faq(path))
 
 
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
@@ -1846,7 +1914,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -1911,7 +1979,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()
