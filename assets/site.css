@@ -489,3 +489,5 @@ main [id]{scroll-margin-top:84px}
 /* ep25: the security review reuses the profile paper; ten questions read as rows, not chapters */
 .review .psec h2{font-size:clamp(20px,1.7vw,25px);margin-bottom:10px}.review .psec{padding:26px 0}.review .plink{margin-top:10px}
 @media print{.review .psec{padding:14px 0}.review .psec h2{font-size:16px}}
+/* ep25: country page device cards one column on narrow phones (defect grid4-phone-cramped); revert: delete this line */
+@media(max-width:520px){.grid4.devs{grid-template-columns:1fr}}

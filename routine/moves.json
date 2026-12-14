@@ -148,10 +148,10 @@
   "metric": "GA4 views on /security-review/ and file_download events on its PDF by 27 Dec; Search Console impressions on the page; referrals from codeatoms.ai cyber pages; any reply in rg_response_intelligence that names a security review",
   "revert": "git revert the commit that adds /security-review/ and the second PDF render",
   "n": 7,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-14",
   "judge_day": "2026-12-27",
-  "outcome": "",
-  "executed_in_episode": null
+  "outcome": "14 Dec ep25: /security-review/ live (Edge AI device security review: ten questions answered): paper layout of /profile/, ten numbered questions each answered from copy already on the site with a link to the page it comes from, FAQPage data for all ten, Download the PDF and Print buttons, Next section with the pilot, the request form and one sister link to the codeatoms.ai critical infrastructure cybersecurity page; routine/profile_pdf.sh now renders a second PDF assets/arab-american-instruments-security-review.pdf (3 pages A4, own hash in assets/.review.sha); linked from the security, air gap and sovereignty solution asides, /pilot/ (beside Company profile) and /profile/ section 08; sitemap, llms.txt, index.md. Commit 93155fb. Revert: git revert 93155fb",
+  "executed_in_episode": 25
  }
 ]

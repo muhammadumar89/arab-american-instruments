@@ -242,6 +242,23 @@
    "github_mentions": 0,
    "github_repos": [],
    "note": "unchanged: one earned referring domain (novumsignals.com, aggregator), 2 links to the home page; Bing Backlinks read on Saturdays only"
+  },
+  {
+   "day": "2026-12-14",
+   "gsc": {
+    "external_links": 2,
+    "sites": [
+     {
+      "domain": "novumsignals.com",
+      "links": 2,
+      "pages": 1
+     }
+    ]
+   },
+   "bing": null,
+   "github_mentions": 0,
+   "github_repos": [],
+   "note": "unchanged from 12 Dec; internal links 790"
   }
  ]
 }

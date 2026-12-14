@@ -847,6 +847,7 @@ ANSWERS = {
     "/solutions/airgap/": "Air gapped AI runs open weight vision and language models on devices and servers that never touch a public network.",
     "/products/cameras/": "An edge AI camera runs its vision model on the unit and sends only events and short clips, so the video stays on your site.",
     "/solutions/sovereignty/": "Sovereign edge AI keeps the models, the devices and the keys inside your perimeter: open weights, self hosted, owned outright.",
+    "/products/network/": "Air gapped links are mesh radios, solar relays and vehicle gateways that carry events between your devices and your servers with no public network in the loop.",
 }
 # One question in the term's own words with a short table, on each locked term's owning page (routine/locked.json).
 TERM_QA = {
@@ -1512,7 +1513,7 @@ def country_page(slug, c):
     st, sh = c["sister"]
     body = (
         head
-        + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>{e(c["devices_h"])}</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4">{devs}</div></div></section>'
+        + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>{e(c["devices_h"])}</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4 devs">{devs}</div></div></section>'
         + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label(c["stays_label"])}<ul class="points">{stays}</ul></div><aside>{label(c["from_label"])}<p>{e(c["from_text"])}</p><div class="actions">{links}</div><p>{pilot_link()}</p><p><a href="{sh}">{e(st)} <i>&rarr;</i></a></p>{"".join(f'<p><a href="{c["sister2"][1]}">{e(c["sister2"][0])} <i>&rarr;</i></a></p>' for _ in [0] if c.get("sister2"))}</aside></div></div></section>'
         + own_strip()
         + term_faq(path)

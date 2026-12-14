@@ -2,14 +2,14 @@
  "rows": [
   {
    "first_seen": "2026-11-22",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "query",
    "term": "(all)",
    "page": "/",
-   "clicks": 1,
-   "impressions": 143,
-   "position": 38.4,
+   "clicks": 2,
+   "impressions": 274,
+   "position": 35.1,
    "window_days": 28
   },
   {
@@ -91,26 +91,26 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/",
    "page": "/",
-   "clicks": 1,
-   "impressions": 30,
-   "position": 2.2,
+   "clicks": 2,
+   "impressions": 32,
+   "position": 2.1,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/solutions/",
    "page": "/solutions/",
    "clicks": 0,
-   "impressions": 14,
-   "position": 11.5,
+   "impressions": 15,
+   "position": 11.3,
    "window_days": 28,
    "last_fix": {
     "commit": "pending ep23 push",
@@ -133,14 +133,14 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/about/",
    "page": "/about/",
    "clicks": 0,
-   "impressions": 33,
-   "position": 27.4,
+   "impressions": 36,
+   "position": 25.3,
    "window_days": 28
   },
   {
@@ -217,11 +217,11 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "query",
    "term": "arabic equipment for remote workers",
-   "page": "",
+   "page": "/products/workforce/",
    "clicks": 0,
    "impressions": 31,
    "position": 7.7,
@@ -259,7 +259,7 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/products/workforce/",
@@ -277,7 +277,7 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/hardware/guide-hub/",
@@ -355,7 +355,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "query",
    "term": "air gapped ai",
@@ -363,7 +363,7 @@
    "impressions": 8,
    "position": 86.8,
    "window_days": 28,
-   "page": "",
+   "page": "/solutions/airgap/",
    "last_fix": {
     "day": "2026-12-04",
     "commit": "8c89f95",
@@ -397,7 +397,7 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/hardware/vehicle-interface-module/",
@@ -421,7 +421,7 @@
   },
   {
    "first_seen": "2026-11-29",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "query",
    "term": "vehicle interface module",
@@ -505,14 +505,14 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/hardware/patrol-gateway/",
    "page": "/hardware/patrol-gateway/",
    "clicks": 0,
-   "impressions": 25,
-   "position": 4.9,
+   "impressions": 26,
+   "position": 6.3,
    "window_days": 28,
    "last_fix": {
     "commit": "fdda31f",
@@ -559,14 +559,14 @@
   },
   {
    "first_seen": "2026-12-01",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/solutions/sovereignty/",
    "page": "/solutions/sovereignty/",
    "clicks": 0,
-   "impressions": 18,
-   "position": 28.9,
+   "impressions": 19,
+   "position": 28.2,
    "window_days": 28
   },
   {
@@ -595,11 +595,11 @@
   },
   {
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "query",
    "term": "edge ai camera",
-   "page": "",
+   "page": "/products/cameras/",
    "clicks": 0,
    "impressions": 5,
    "position": 44.4,
@@ -799,7 +799,7 @@
   },
   {
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "status": "open",
    "kind": "page",
    "term": "/lab/what-is-sovereign-ai-hardware/",
@@ -3545,6 +3545,126 @@
   },
   {
    "day": "2026-12-13",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai",
+    "arabamerican.ai",
+    "cyso.org",
+    "arabamericafoundation.org",
+    "en.wikipedia.org",
+    "scalar.usc.edu",
+    "arabamerican.ai",
+    "arabamerica.com",
+    "melodymakers.ae",
+    "facebook.com"
+   ],
+   "page": "/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-14",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "cisco.com",
+    "dell.com",
+    "mirantis.com",
+    "hpe.com",
+    "redhat.com",
+    "palantir.com",
+    "nvidia.com",
+    "oracle.com",
+    "reddit.com",
+    "premai.io"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-14",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "ibm.com",
+    "redhat.com",
+    "arm.com",
+    "cisco.com",
+    "nvidia.com",
+    "docs.edgeimpulse.com",
+    "ti.com",
+    "splunk.com",
+    "reddit.com",
+    "aimultiple.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-14",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "ibm.com",
+    "domino.ai",
+    "iternal.ai",
+    "f5.com",
+    "reddit.com",
+    "dspace.mit.edu",
+    "cyberagi.ai",
+    "youtube.com",
+    "hpe.com",
+    "ibl.ai"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-14",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "everfocus.com",
+    "securityinfowatch.com",
+    "chipsee.com",
+    "i-pro.com",
+    "hailo.ai",
+    "surveillancesecure.com",
+    "ieeexplore.ieee.org",
+    "reddit.com",
+    "amdmachines.com"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-14",
+   "term": "sovereign edge AI",
+   "google_position": 17,
+   "top10": [
+    "nutanix.com",
+    "scalecomputing.com",
+    "redhat.com",
+    "azure.microsoft.com",
+    "cisco.com",
+    "cgi.com",
+    "sovaihub.com",
+    "cset.georgetown.edu",
+    "dell.com",
+    "stormagic.com"
+   ],
+   "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-14",
    "term": "Arab American Instruments",
    "google_position": 1,
    "top10": [
