@@ -131,7 +131,7 @@
    "position": 5.0,
    "window_days": 28,
    "last_fix": {
-    "commit": "pending",
+    "commit": "fcc64f4",
     "what": "meta description rewritten from a bare name line to what happens after a request (questions, deployment outline, pilot plan), 154 characters",
     "clicks_at_fix": 0,
     "day": "2026-12-15"
