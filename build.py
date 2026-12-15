@@ -1371,7 +1371,7 @@ def lab_section(path):
 
 
 def category_page(c):
-    head = film_head(c["film"], f"Products · {c['name']}", e(c["name"]), c["title"], e(c["body"]), f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}{pill(u("/hardware/"), "All hardware")}</div>', path=f"/products/{c['slug']}/")
+    head = film_head(c["film"], f"Products · {c['name']}", e(c["name"]), c["title"], e(c["body"]), f'<div class="actions">{pill(u("/build/"), "Request a deployment", True)}{pill(u("/hardware/"), "All hardware")}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if c["slug"] == "network" else ""}</div>', path=f"/products/{c['slug']}/")
     if c["devices"]:
         devs = "".join(product_card(PBY[d]) for d in c["devices"])
         devsec = f'<section class="cards"><div class="wrap"><div class="head">{label("Devices")}<h2>{e(c["name"])} hardware.</h2></div><div class="grid3">{devs}</div></div></section>'
@@ -1379,7 +1379,7 @@ def category_page(c):
         feats = "".join(f'<div class="card flat"><div class="cb"><h3>{e(a)}</h3><p>{e(b)}</p></div></div>' for a, b in c["features"])
         devsec = f'<section class="cards"><div class="wrap"><div class="head">{label("What Command does")}<h2>Everything the devices send, on one screen you host.</h2></div><div class="grid3">{feats}</div><p class="fine">Command is built around the devices\' own protocol and runs wherever you put it: a data centre, a site server, or a laptop in camp.</p></div></section>'
     sols = "".join(sol_card(SBY[s]) for s in c["outcomes"])
-    solsec = f'<section class="cards"><div class="wrap"><div class="head">{label("Solutions")}<h2>What it is for.</h2></div><div class="grid3">{sols}</div></div></section>'
+    solsec = f'<section class="cards"><div class="wrap"><div class="head">{label("Solutions")}<h2>What it is for.</h2></div><div class="grid3{' four' if sols.count('class="card sol"') == 4 else ''}">{sols}</div></div></section>'
     others = "".join(cat_card(o) for o in CATEGORIES if o["slug"] != c["slug"])
     more = f'<section class="cards"><div class="wrap"><div class="head">{label("The rest of the stack")}<h2>Works with</h2></div><div class="grid4">{others}</div></div></section>'
     labsec = lab_section(f"/products/{c['slug']}/")
@@ -1418,7 +1418,7 @@ def product_page(p):
         head
         + gal
         + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What it does")}<div class="feats">{secs}</div></div><aside>{label("At a glance")}<table class="spec">{specs}</table><p class="fine">Every unit is adapted to the customer, so the delivered configuration may differ.</p></aside></div></div></section>'
-        + (f'<section class="cards"><div class="wrap"><div class="head">{label("Solutions")}<h2>What it is for.</h2></div><div class="grid3">{sols}</div></div></section>' if sols else "")
+        + (f'<section class="cards"><div class="wrap"><div class="head">{label("Solutions")}<h2>What it is for.</h2></div><div class="grid3{' four' if sols.count('class="card sol"') == 4 else ''}">{sols}</div></div></section>' if sols else "")
         + own_strip()
         + (f'<section class="cards"><div class="wrap"><div class="head">{label("Works with")}<h2>Part of one stack.</h2></div><div class="grid3">{pairs}</div></div></section>' if pairs else "")
         + cta(f"Deploy {p['name']} inside your perimeter.")
@@ -1455,7 +1455,7 @@ def solution_page(s):
     body = (
         head
         + term_qa(f"/solutions/{s['slug']}/")
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}</aside></div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Industries")}<h2>Where it runs.</h2></div><div class="grid3">{inds}</div></div></section>'
         + term_cmp(f"/solutions/{s['slug']}/")
@@ -1492,7 +1492,7 @@ def industry_page(n, f, ip):
         head
         + f'<section class="cards"><div class="wrap"><div class="head">{label("How it runs")}<h2>From the yard to the line.</h2></div><div class="grid3">{steps}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What the operator keeps")}<ul class="points">{keeps}</ul></div><aside>{label("Built inside your perimeter")}<p>Every unit runs its models on site and keeps working with every link down. Nothing depends on a service outside the operator&rsquo;s network.</p>{pill(u("/solutions/airgap/"), "Air gapped AI")}{pill(u("/supply-chain/"), "How ownership works")}</aside></div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What the operator keeps")}<ul class="points">{keeps}</ul></div><aside>{label("Built inside your perimeter")}<p>Every unit runs its models on site and keeps working with every link down. Nothing depends on a service outside the operator&rsquo;s network.</p>{pill(u("/solutions/airgap/"), "Air gapped AI")}{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if ip["slug"] == "utilities-and-grid" else ""}</aside></div></div></section>'
         + own_strip()
         + term_faq(path)
         + lab_section(path)
@@ -1729,7 +1729,7 @@ REVIEW_SISTER = "https://codeatoms.ai/critical-infrastructure-cybersecurity/"
 REVIEW = [
     ("What leaves the site?",
      "Only what you send. Over public cellular or satellite the devices send events and short clips, and the video stays on the unit. On a private network they report to Command on your own servers, and nothing crosses to a public carrier.",
-     ("Air gapped operations", "/solutions/airgap/")),
+     ("Where the device sits, drawn", "/inside-the-control-network/")),
     ("Where do the models run?",
      "Vision models run on the unit at full frame rate. Language models run with Command on your own servers. Both stay inside your perimeter, with no outbound connection.",
      ("The platform", "/platform/")),
@@ -1778,7 +1778,7 @@ def review_page():
         f'<div class="pmast"><span>{MARK}</span><div><strong>Arab American Instruments</strong><br>{e(TAGLINE)}</div><div class="pdate mono">Device security review. {profile_date()}</div></div>'
         + rows
         + f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Next</h2>'
-        f'<p>Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot. The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>. '
+        f'<p>Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot. The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>. Where the device sits between the field equipment, the link you own and Command is drawn on <a href="{u("/inside-the-control-network/")}">one page</a>. '
         f'The software side of this review, for critical infrastructure operators, is the critical infrastructure cybersecurity page on <a href="{REVIEW_SISTER}">codeatoms.ai</a>.</p>'
         f'<p class="pcontact"><a href="{u("/build/")}">{SITE_URL}/build/</a><br><a href="mailto:{CONTACT}">{CONTACT}</a></p></div></section>'
         f'<p class="pfoot mono">Arab American Instruments is a fully owned subsidiary of CodeNinja. {SITE_URL}/</p>'
@@ -1787,6 +1787,138 @@ def review_page():
         + cta("Bring this review to your security team.", "print-timelapse")
     )
     page(path, "Edge AI device security review: ten questions answered", "The security review of an edge AI device, answered in advance: what leaves the site, where the models run, who signs updates, who holds the keys, what runs with every link down. Also a PDF.", body, "/solutions/", ld=ld_faq(path))
+
+
+# Move 8 (ep25 proposed, ep26 built, 15 Dec 2026): /inside-the-control-network/, the first drawn page. One inline SVG,
+# drawn by cn_svg() from CN_BOXES and CN_ARROWS, shows where the devices sit between the field equipment, the link you
+# own and Command on your servers, with what crosses each boundary written on the line. Every label is copy already on
+# the site (LINK_NOTE, REVIEW, OWN). Revert: git revert the ep26 commit.
+CN_BOXES = [
+    ("Field equipment", ["Gates, yards, lines", "and vehicles"], False),
+    ("The device", ["Site Camera, Solar Relay,", "Patrol Gateway.", "Models run on the unit."], False),
+    ("The link you own", ["Mesh, radio or", "private network"], False),
+    ("Command", ["On your own servers.", "Language models", "run here."], False),
+    ("A public network", ["Reached only if you", "place one uplink"], True),
+]
+CN_ARROWS = [
+    "Video and sensor data, read on the unit",
+    "Events and short clips",
+    "Reports to Command on your servers",
+    "One uplink, only where you decide",
+]
+CN_BACK = "Updates carried in, checked and signed by you"
+CN_ROWS = [
+    ("What the device reads", "Video and sensor data from the gates, yards, lines and vehicles in front of it. Vision models read it on the unit at full frame rate, so the video stays on the unit.", ("The platform", "/platform/")),
+    ("What crosses the link", "Events and short clips, over a mesh, a radio or a private network you own, to Command on your own servers. Updates travel the other way, carried in, checked and signed by your own team.", ("Air gapped operations", "/solutions/airgap/")),
+    ("What never leaves", "The video, the models and the keys. There is no path to a public network unless you place one uplink, and no vendor update path you did not approve.", ("The device security review", "/security-review/")),
+]
+TERM_FAQ["/inside-the-control-network/"] = ("Questions about where the device sits", [
+    ("Which side of the control network does the device sit on?",
+     "Inside it. The device sits beside the field equipment it watches, reports over a link you own to Command on your own servers, and every part of that path is inside your perimeter.",
+     ("The device security review", "/security-review/")),
+    ("What if the site has no network at all?",
+     "Each device keeps its records on the unit, and a Patrol Gateway or a Solar Relay carries events over a radio you own. Nothing is lost and nothing is sent elsewhere.",
+     ("Which device fits a site with no link", "/hardware/choose/")),
+    ("Who sees the video?",
+     "Only you. The video is read on the unit and stays there. Events and short clips go only where you send them, to Command on your own servers.",
+     ("Air gapped operations", "/solutions/airgap/")),
+])
+
+
+def _cn_text(x, y, lines, cls, anchor="middle", lh=17):
+    return "".join(f'<text x="{x}" y="{y + i * lh}" class="{cls}" text-anchor="{anchor}">{e(t)}</text>' for i, t in enumerate(lines))
+
+
+def _wrap(s, n):
+    out, cur = [], ""
+    for w in s.split():
+        if cur and len(cur) + 1 + len(w) > n:
+            out.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    return out + [cur]
+
+
+def cn_svg(tall=False):
+    head = ('<marker id="cnh{t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+            '<path d="M0 0L10 5L0 10z" class="cnhead"/></marker>').format(t="t" if tall else "w")
+    mk = f'url(#cnh{"t" if tall else "w"})'
+    s = []
+    if not tall:
+        W, bw, bh, y0 = 1200, 142, 150, 96
+        gap = (W - 5 * bw) / 4
+        xs = [i * (bw + gap) for i in range(5)]
+        s.append(f'<rect x="-14" y="40" width="{xs[3] + bw + 28}" height="330" class="cnper"/>')
+        s.append(f'<text x="0" y="66" class="cnlab">YOUR PERIMETER</text>')
+        for i, (t, lines, outside) in enumerate(CN_BOXES):
+            x = xs[i]
+            s.append(f'<rect x="{x}" y="{y0}" width="{bw}" height="{bh}" class="cnbox{" out" if outside else ""}"/>')
+            s.append(_cn_text(x + bw / 2, y0 + 40, [t], "cnt"))
+            s.append(_cn_text(x + bw / 2, y0 + 70, _wrap(" ".join(lines), 19), "cns"))
+        for i, a in enumerate(CN_ARROWS):
+            x1, x2, y = xs[i] + bw + 6, xs[i + 1] - 6, y0 + bh / 2 + 22
+            s.append(f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" class="cnline{" dash" if i == 3 else ""}" marker-end="{mk}"/>')
+            ls = _wrap(a, 13)
+            s.append(_cn_text((x1 + x2) / 2, y - 12 - (len(ls) - 1) * 15, ls, "cna sm", lh=15))
+        yb = y0 + bh + 50
+        xa, xb = xs[3] + bw / 2, xs[1] + bw / 2
+        s.append(f'<path d="M{xa} {y0 + bh + 6} V{yb} H{xb} V{y0 + bh + 6}" class="cnline back" marker-end="{mk}"/>')
+        s.append(_cn_text((xa + xb) / 2, yb + 24, [CN_BACK], "cna"))
+        vb = f"-20 20 {W + 40} 380"
+    else:
+        W, bw, bh, x0 = 340, 250, 112, 10
+        gap = 104
+        ys = [20 + i * (bh + gap) for i in range(5)]
+        s.append(f'<rect x="0" y="6" width="{W}" height="{ys[3] + bh + 22}" class="cnper"/>')
+        s.append(f'<text x="{W - 10}" y="{ys[3] + bh + 16}" class="cnlab" text-anchor="end">YOUR PERIMETER</text>')
+        for i, (t, lines, outside) in enumerate(CN_BOXES):
+            y = ys[i] + (14 if i == 4 else 0)
+            s.append(f'<rect x="{x0}" y="{y}" width="{bw}" height="{bh}" class="cnbox{" out" if outside else ""}"/>')
+            s.append(_cn_text(x0 + 16, y + 30, [t], "cnt", "start"))
+            s.append(_cn_text(x0 + 16, y + 56, lines, "cns", "start"))
+        for i, a in enumerate(CN_ARROWS):
+            y1, y2 = ys[i] + bh + 6, ys[i + 1] - 6 + (14 if i == 3 else 0)
+            s.append(f'<line x1="44" y1="{y1}" x2="44" y2="{y2}" class="cnline{" dash" if i == 3 else ""}" marker-end="{mk}"/>')
+            ls = _wrap(a, 24)
+            s.append(_cn_text(60, (y1 + y2) / 2 - (len(ls) - 1) * 8 + 5, ls, "cna", "start", lh=16))
+        xr = x0 + bw + 40
+        s.append(f'<path d="M{x0 + bw + 6} {ys[3] + bh / 2} H{xr} V{ys[1] + bh / 2} H{x0 + bw + 8}" class="cnline back" marker-end="{mk}"/>')
+        cy = (ys[1] + ys[3] + bh) / 2
+        s.append(f'<text x="{xr + 16}" y="{cy}" class="cna" text-anchor="middle" transform="rotate(-90 {xr + 16} {cy})">{e(CN_BACK)}</text>')
+        vb = f"0 0 {W + 30} {ys[4] + bh + 30}"
+    cls = "cn tall" if tall else "cn wide"
+    return (f'<svg class="{cls}" viewBox="{vb}" role="img" aria-labelledby="cnt{cls[-4:]}" preserveAspectRatio="xMidYMin meet">'
+            f'<title id="cnt{cls[-4:]}">Where an edge AI device sits inside the control network</title><defs>{head}</defs>' + "".join(s) + "</svg>")
+
+
+def cn_link(text="See where the device sits, drawn"):
+    return f'<a href="{u("/inside-the-control-network/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def control_network_page():
+    path = "/inside-the-control-network/"
+    words = "".join(f"<li><b>{e(t)}</b>: {e(' '.join(l))}</li>" for t, l, _ in CN_BOXES)
+    cross = "".join(f"<li>{e(a)}.</li>" for a in CN_ARROWS + [CN_BACK])
+    rows = "".join(
+        f'<section class="psec"><div class="pnum mono">{i + 1:02d}</div><div class="pbody"><h2>{e(t)}</h2><p>{e(a)}</p>'
+        f'<p class="plink"><a href="{u(l[1])}">{e(l[0])}</a></p></div></section>' for i, (t, a, l) in enumerate(CN_ROWS))
+    body = (
+        f'<section class="phead"><div class="wrap">{label("Inside the control network")}<h1>Where an edge AI device sits inside the control network.</h1>'
+        f'<p class="lede">One drawing for the security team: the field equipment, the device beside it, the link you own and Command on your own servers, with what crosses each boundary written on the line.<br><br>Built inside your perimeter. Owned outright.</p>'
+        f'<div class="actions"><a class="btn" href="{u("/security-review/")}">Read the security review</a><a class="btn ghost" href="{u("/build/")}">Request a deployment</a></div></div></section>'
+        f'<section class="paper cnfig"><div class="wrap"><figure>{cn_svg()}{cn_svg(True)}'
+        f'<figcaption class="mono">Read from the field equipment outward. The dashed line is the perimeter you own.</figcaption></figure>'
+        f'<div class="cnwords"><div>{label("The drawing in words")}<ol>{words}</ol></div><div>{label("What crosses each line")}<ul>{cross}</ul></div></div></div></section>'
+        f'<article class="profile paper"><div class="wrap">' + rows
+        + f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Next</h2>'
+        f'<p>The ten questions a security team asks before a device may enter a site are answered in <a href="{u("/security-review/")}">the device security review</a>. '
+        f'The software side, for critical infrastructure operators, is the critical infrastructure cybersecurity page on <a href="{REVIEW_SISTER}">codeatoms.ai</a>.</p></div></section>'
+        f'</div></article>'
+        + term_faq(path)
+        + cta("Draw your own site with us.", "print-timelapse")
+    )
+    page(path, "Where an edge AI device sits inside the control network", "One drawing of where an edge AI device sits inside the control network: field equipment, the device, the link you own and Command on your servers, and what crosses each line.", body, "/solutions/", ld=ld_faq(path))
 
 
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
@@ -1915,7 +2047,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -1980,7 +2112,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

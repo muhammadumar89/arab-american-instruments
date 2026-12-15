@@ -491,3 +491,28 @@ main [id]{scroll-margin-top:84px}
 @media print{.review .psec{padding:14px 0}.review .psec h2{font-size:16px}}
 /* ep25: country page device cards one column on narrow phones (defect grid4-phone-cramped); revert: delete this line */
 @media(max-width:520px){.grid4.devs{grid-template-columns:1fr}}
+/* ep26 move 8: the drawn control network page (/inside-the-control-network/) */
+.cnfig{padding:clamp(36px,5vw,72px) 0}
+.cnfig figure{margin:0}
+.cn{display:block;width:100%;height:auto;font-family:var(--sans)}
+.cn.tall{display:none;max-width:420px;margin:0 auto}
+.cnbox{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.cnbox.out{fill:none;stroke-dasharray:6 5;stroke:var(--pmute)}
+.cnper{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 5}
+.cnt{fill:var(--ink);font-size:17px;font-weight:600}
+.cns{fill:var(--ink2);font-size:13.5px}
+.cna{fill:var(--ink);font-size:13px;font-family:var(--body)}
+.cna.sm{font-size:12.5px}
+.cnlab{fill:var(--pmute);font-size:11px;font-family:var(--mono);letter-spacing:.08em}
+.cnline{stroke:var(--ink);stroke-width:1.5;fill:none}
+.cnline.dash{stroke-dasharray:6 5;stroke:var(--pmute)}
+.cnline.back{stroke:#6f7a10}
+.cnhead{fill:var(--ink)}
+.cnfig figcaption{margin-top:18px;color:var(--pmute)}
+.cnwords{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;border-top:1px solid var(--prule);padding-top:28px}
+.cnwords ol,.cnwords ul{margin:10px 0 0;padding-left:20px;color:var(--ink2);font-size:15px;line-height:1.6}
+.cnfig + .profile{padding-top:0}
+@media(max-width:760px){.cn.wide{display:none}.cn.tall{display:block}.cnwords{grid-template-columns:1fr}.cns,.cna{font-size:14px}}
+@media print{.cn.wide{display:block}.cn.tall{display:none}}
+/* ep26: a product page with four solution cards sits two by two instead of leaving a lone fourth card (vim-solutions-orphan) */
+@media(min-width:1001px){.grid3.four{grid-template-columns:repeat(2,1fr)}}
