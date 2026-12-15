@@ -171,9 +171,31 @@
   "metric": "GA4 views on /inside-the-control-network/ and clicks from it to /security-review/ and /build/ by 28 Dec; Search Console impressions on the page; referrals from codeatoms.ai cyber pages; any reply in rg_response_intelligence that names the diagram",
   "revert": "git revert the commit that adds /inside-the-control-network/",
   "n": 8,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-15",
   "judge_day": "2026-12-28",
+  "outcome": "/inside-the-control-network/ live: inline SVG drawn by cn_svg() (desktop across, phone stacked), three rows, the drawing in words, FAQPage data, linked from /security-review/ (Q1 and Next), /solutions/airgap/, /products/network/, /industries/utilities-and-grid/; IndexNow 200; commit 41c945f; revert git revert 41c945f",
+  "executed_in_episode": 26
+ },
+ {
+  "day": "2026-12-15",
+  "episode": 26,
+  "move": "Give arabamerican.ai its first page written for the firm that deploys for someone else: /deploy-with-us/, the deployment partner page for systems integrators and boutique OT, automation and security consulting firms. What the partner brings (the client, the site, the people who install and run it), what Arab American Instruments brings (the devices by public name, the models on the unit, Command, the ninety day pilot), who holds what at handover (the client owns the devices, the design files, the firmware and the keys; the partner keeps the relationship), and one ask: Request a partner deployment, opening /build/ with Partner deployment prefilled",
+  "hypothesis": "On 14 Dec Umar re-pointed US go to market from selling to operators to co-launching with boutique consulting founders, and the research routine is building a /partners/ page on codeatoms.ai for the same firms the same day. A consulting partner who reads the software page and asks what hardware the client gets lands on arabamerican.ai and finds pages written for the buyer, the operator and the reviewer, none for the firm that will install the device and stand in front of the client. Partners already showed they book a call once the operating model is on paper.",
+  "grounded_in": [
+   "pcs_bedrock boutique-icp-pivot 14 Dec: US go to market re-pointed to founders of boutique consulting firms, co-launching with consulting partners rather than selling to operators",
+   "rd_moves 15 Dec (episode 77, approved): codeatoms.ai /partners/ page for boutique OT, data and automation consulting firms, what the partner brings and what CodeNinja Atoms brings; nothing on the hardware side",
+   "rg_response_intelligence 11 Dec: a US channel partner booked a call within fifteen minutes of receiving a written operating model"
+  ],
+  "why_new": "Every AAI page is written for the buyer, the operator, the security reviewer or the company file; none is written for an intermediary who deploys for a client, and none sets out who holds what between three parties. It is a new reader, the first page that pairs with a codeatoms.ai page for the same visitor on the same day, and the first prefilled request of a new kind (Partner deployment).",
+  "first_step": "Run of 16 Dec: in build.py add PARTNER = three columns (What the partner brings: the client, the site survey, installation and first line support; What Arab American Instruments brings: the devices by public name, models on the unit, Command on the client's servers, the ninety day pilot from /pilot/; What the client holds at handover: the devices, design files, bill of materials, firmware source and keys from OWN) and partner_page() writing /deploy-with-us/ (title Edge AI deployment partners for integrators and consulting firms) in the black cinematic system with film_head on an existing gated clip (control-room or engineer-scope), then a three step row (you bring the requirement, we run the pilot with you, the client owns the result), three FAQPage questions (who the client contracts with, who supports the devices after handover, can the partner bring its own models: yes, open weights hosted by the client), and Request a partner deployment opening /build/?kind=partner which prefills Timeline or the message with Partner deployment and fires a partner_request_open event. Link it from /about/, /pilot/, the footer company column and /build/. One line naming the sister partner page on codeatoms.ai as words only if it is live, else the codeatoms.ai home. Sitemap, llms.txt, index.md, IndexNow. No partner, client, prospect or person names from any Engram row; no margins, commissions, prices or discounts; no defence word; no hyphens.",
+  "owner": "routine",
+  "metric": "GA4 views on /deploy-with-us/ and partner_request_open events by 29 Dec; Search Console impressions on the page; referrals from codeatoms.ai; any partner reply in rg_response_intelligence that names the page",
+  "revert": "git revert the commit that adds /deploy-with-us/",
+  "n": 9,
+  "status": "proposed",
+  "execute_day": "2026-12-16",
+  "judge_day": "2026-12-29",
   "outcome": "",
   "executed_in_episode": null
  }

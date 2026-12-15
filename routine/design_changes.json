@@ -323,6 +323,18 @@
    "commit": "6dde581",
    "revert": "delete the ep25 line @media(max-width:520px){.grid4.devs{grid-template-columns:1fr}} in assets/site.css, or git revert 6dde581",
    "episode": 25
+  },
+  {
+   "page": "/hardware/vehicle-interface-module/",
+   "width": "1440",
+   "what": "four solution cards sit two by two instead of three plus a lone fourth",
+   "why": "open defect vim-solutions-orphan, named in ep25 feedback",
+   "before": "raw/shots/2026-12-13/hardware-vehicle-interface-module-1440.png",
+   "after": "raw/shots/2026-12-15/vim-1440-after.png",
+   "commit": "41c945f",
+   "revert": "git revert 41c945f (or delete the ep26 .grid3.four line in site.css)",
+   "episode": 26,
+   "day": "2026-12-15"
   }
  ]
 }

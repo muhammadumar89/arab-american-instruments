@@ -259,6 +259,19 @@
    "github_mentions": 0,
    "github_repos": [],
    "note": "unchanged from 12 Dec; internal links 790"
+  },
+  {
+   "day": "2026-12-15",
+   "gsc_external_links": 2,
+   "top_linking_sites": [
+    {
+     "site": "novumsignals.com",
+     "links": 2
+    }
+   ],
+   "internal_links": 790,
+   "github_mentions": 0,
+   "bing": null
   }
  ]
 }

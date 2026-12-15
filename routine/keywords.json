@@ -129,7 +129,13 @@
    "clicks": 0,
    "impressions": 2,
    "position": 5.0,
-   "window_days": 28
+   "window_days": 28,
+   "last_fix": {
+    "commit": "pending",
+    "what": "meta description rewritten from a bare name line to what happens after a request (questions, deployment outline, pilot plan), 154 characters",
+    "clicks_at_fix": 0,
+    "day": "2026-12-15"
+   }
   },
   {
    "first_seen": "2026-11-24",
@@ -3684,6 +3690,116 @@
     "arabamerica.com",
     "melodymakers.ae",
     "facebook.com"
+   ],
+   "page": "/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-15",
+   "term": "sovereign edge AI",
+   "google_position": null,
+   "top10": [
+    "nutanix.com",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "redhat.com",
+    "cset.georgetown.edu",
+    "cloud.google.com",
+    "cisco.com",
+    "soff.se",
+    "spectrocloud.com",
+    "youtube.com"
+   ],
+   "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-15",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "amd.com",
+    "redhat.com",
+    "ml6.eu",
+    "mirantis.com",
+    "hpe.com",
+    "cisco.com",
+    "nvidia.com",
+    "palantir.com",
+    "reddit.com",
+    "aenix.io"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-15",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "redhat.com",
+    "arm.com",
+    "nvidia.com",
+    "reddit.com",
+    "ibm.com",
+    "cisco.com",
+    "docs.edgeimpulse.com",
+    "aimultiple.com",
+    "ti.com",
+    "aws.amazon.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-15",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "min.io",
+    "iternal.ai",
+    "ibl.ai",
+    "go.ai",
+    "katonic.ai",
+    "reddit.com",
+    "hpe.com",
+    "dspace.mit.edu",
+    "netfoundry.io"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-15",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "i-pro.com",
+    "everfocus.com",
+    "hailo.ai",
+    "surveillancesecure.com",
+    "securityinfowatch.com",
+    "arcisai.io",
+    "reddit.com",
+    "chipsee.com",
+    "dev.ti.com"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-15",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai"
    ],
    "page": "/",
    "gsc_impressions": null,

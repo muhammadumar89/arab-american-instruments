@@ -375,6 +375,35 @@ COUNTRY_PAGES = {
 
 NOTES = [
     {
+        "slug": "edge-ai-security-what-leaves-the-device",
+        "title": "Edge AI security: what leaves the device, and who decides",
+        "sub": "Edge AI security is settled by four answers: where the models run, what crosses the link, who signs an update and who holds the keys.",
+        "date": "15 Dec 2026",
+        "film": "fence-dusk",
+        "body": [
+            ("p", "Edge AI security starts with one question: what leaves the device, and who decides."),
+            ("p", "A camera or sensor that runs its own model can keep the video where it was captured. That changes what a security team has to review."),
+            ("h", "Why edge AI changes the security review"),
+            ("p", "A device that streams everything to a cloud service puts the video, the model and the update path outside the site. Each of those is a door someone else holds."),
+            ("p", "A device that reads the video on the unit sends only events and short clips. The doors left to review are fewer, and they are yours."),
+            ("h", "Four answers settle edge AI security"),
+            ("table", [
+                ["The question", "A secure answer"],
+                ["Where do the models run?", "On the unit, from open weights you host"],
+                ["What crosses the link?", "Events and short clips, over a link you own"],
+                ["Who can push an update?", "Only your team, checked and signed by you"],
+                ["Who holds the keys?", "You do, with the firmware source"],
+            ]),
+            ("h", "Where the device sits on the control network"),
+            ("p", "The device sits beside the equipment it watches: the gate, the yard, the line or the vehicle. It reports over a mesh, a radio or a private network to Command on your own servers."),
+            ("p", "There is no path to a public network unless you place one uplink. The drawing of that path is on one page."),
+            ("h", "What to ask before a device enters a site"),
+            ("p", "Ask what leaves the site with every link up, and what happens with every link down. Ask where each part comes from. Ask what you hold if the supplier is no longer there."),
+            ("p", "When the answers are the device, your link and your team, the device is one your security team can sign off."),
+            ("links", [("Where the device sits, drawn", "/inside-the-control-network/"), ("The device security review", "/security-review/"), ("Air gapped AI", "/solutions/airgap/"), ("Sovereign AI hardware", "/hardware/")]),
+        ],
+    },
+    {
         "slug": "how-to-monitor-remote-sites-with-no-network",
         "title": "How to monitor remote sites with no network",
         "sub": "A remote site with no coverage can still be watched in real time. The decision moves onto the device, and the link carries only what matters.",
@@ -2018,7 +2047,7 @@ def build_page():
 </form></div></div></section>
 <script>(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
-    page("/build/", "Request a deployment", "Request a deployment of Arab American Instruments edge devices.", head + form, "")
+    page("/build/", "Request a deployment", "Request an edge AI deployment: say what must be sensed, sent or controlled, and an engineer replies with questions, a deployment outline and a pilot plan.", head + form, "")
 
 
 

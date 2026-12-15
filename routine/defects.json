@@ -328,8 +328,8 @@
   "page": "",
   "defect": "/hardware/vehicle-interface-module/ at 1440: What it is for shows four solution cards in a three column grid, the fourth alone on a second row (raw/shots/2026-12-13/hardware-vehicle-interface-module-1440.png); next run let four cards sit two by two or four across",
   "fix": "",
-  "state": "open",
-  "day": "2026-12-13",
-  "note": "/hardware/vehicle-interface-module/ at 1440: What it is for shows four solution cards in a three column grid, the fourth alone on a second row (raw/shots/2026-12-13/hardware-vehicle-interface-module-1440.png); next run let four cards sit two by two or four across"
+  "state": "fixed",
+  "day": "2026-12-15",
+  "note": "four solution cards two by two at 1440 (.grid3.four), 41c945f; raw/shots/2026-12-15/vim-1440-after.png"
  }
 ]
