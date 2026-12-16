@@ -516,3 +516,10 @@ main [id]{scroll-margin-top:84px}
 @media print{.cn.wide{display:block}.cn.tall{display:none}}
 /* ep26: a product page with four solution cards sits two by two instead of leaving a lone fourth card (vim-solutions-orphan) */
 @media(min-width:1001px){.grid3.four{grid-template-columns:repeat(2,1fr)}}
+/* ep27 move 9: /deploy-with-us/ three columns of who brings what */
+.own4.own3{grid-template-columns:repeat(3,1fr)}
+.own3 .points{margin:0;padding:0}.own3 .points li{color:var(--text2);font-size:15px;line-height:1.55;margin:0 0 8px}
+@media(max-width:860px){.own4.own3{grid-template-columns:1fr;gap:32px 0}}
+/* ep27 design: the link under a steps row sat flush on the cards (/supply-chain/, /deploy-with-us/); links inside a detail lede read as plain text */
+.steps .plink{margin-top:22px}
+.detail .lede a{text-decoration:underline;text-underline-offset:3px;color:var(--text)}

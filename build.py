@@ -779,7 +779,7 @@ def header(active=""):
 def footer():
     prods = "".join(f'<a href="{u("/products/" + c["slug"] + "/")}">{e(c["name"])}</a>' for c in CATEGORIES) + f'<a href="{u("/hardware/")}">All hardware</a><a href="{u("/platform/")}">AI platform</a>'
     sols = "".join(f'<a href="{u("/solutions/" + s["slug"] + "/")}">{e(s["name"])}</a>' for s in SOLUTIONS) + f'<a href="{u("/industries/")}">Industries</a>'
-    comp = "".join(f'<a href="{u(h)}">{n}</a>' for n, h in [("Supply chain", "/supply-chain/"), ("Design Lab", "/lab/"), ("Company profile", "/profile/"), ("Request a deployment", "/build/")])
+    comp = "".join(f'<a href="{u(h)}">{n}</a>' for n, h in [("Supply chain", "/supply-chain/"), ("Design Lab", "/lab/"), ("Company profile", "/profile/"), ("Deploy with us", "/deploy-with-us/"), ("Request a deployment", "/build/")])
     return f'''<footer class="foot"><div class="wrap">
 <div class="ftop"><p class="tag">{e(TAGLINE)}</p><a class="btn ghost" href="{u("/build/")}">Request a deployment</a></div>
 <div class="fgrid">
@@ -1654,7 +1654,7 @@ def about():
         brows += f'<div class="leader">{fig}{pan}</div>'
     board = f'<section class="team"><div class="wrap"><div class="head">{label("Board")}<h2>Backed by sAi Venture Capital.</h2><p class="lede">sAi Venture Capital led CodeNinja\'s investment round in December 2023 and holds a seat on the board.</p></div>{brows}</div></section>'
     faq_html = "".join(f'<div class="qa"><h2>{e(q)}</h2><p class="lede">{e(a)}</p></div>' for q, a in ABOUT_FAQ)
-    faq = f'<section class="faq"><div class="wrap">{label("In brief")}{faq_html}<p class="plink"><a href="{u("/profile/")}">Read the company profile</a> or <a href="{u(PROFILE_PDF)}" download>download it as a PDF</a>.</p></div></section>'
+    faq = f'<section class="faq"><div class="wrap">{label("In brief")}{faq_html}<p class="plink"><a href="{u("/profile/")}">Read the company profile</a> or <a href="{u(PROFILE_PDF)}" download>download it as a PDF</a>.</p><p class="plink">{partner_link()}</p></div></section>'
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ABOUT_FAQ]}
     body = (
@@ -1743,7 +1743,7 @@ def pilot_page():
     rows = "".join(f'<li><div class="pw mono">{e(w)}</div><div class="pd"><h3>{e(t)}</h3><p>{e(a)}</p></div><div class="ps"><span class="mono">What you see</span><p>{e(b)}</p></div></li>' for w, t, a, b in PILOT)
     plan = (f'<section class="pilot paper"><div class="wrap">{label("Week by week")}<h2>Five stages. One decision at the end.</h2>'
             f'<ol class="ptime">{rows}</ol>'
-            f'<div class="actions"><a class="btn" href="{u("/build/") + PILOT_Q}">Request this pilot</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div></div></section>')
+            f'<div class="actions"><a class="btn" href="{u("/build/") + PILOT_Q}">Request this pilot</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div><p class="plink">{partner_link("Deploying for a client? Run the pilot with us")}</p></div></section>')
     hold = "".join(f'<div><span class="mono n">0{i + 1}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(OWN))
     own = f'<section class="own"><div class="wrap">{label("What you hold at week 12")}<div class="own4">{hold}</div></div></section>'
     body = head + plan + own + term_faq(path) + cta("Start with ninety days.", "print-timelapse")
@@ -1950,6 +1950,63 @@ def control_network_page():
     page(path, "Where an edge AI device sits inside the control network", "One drawing of where an edge AI device sits inside the control network: field equipment, the device, the link you own and Command on your servers, and what crosses each line.", body, "/solutions/", ld=ld_faq(path))
 
 
+# Move 9 (ep26 proposed, ep27 built, 16 Dec 2026): /deploy-with-us/, the first AAI page written for the firm that deploys
+# for a client: integrators and consulting firms. Who brings what, who holds what at handover, and a prefilled request.
+# Revert: git revert the ep27 commit.
+PARTNER_Q = "?kind=partner"
+PARTNER_SISTER = "https://codeatoms.ai/partners/"
+PARTNER = [
+    ("What the partner brings", [
+        "The client, and the relationship with them.",
+        "The site survey: where devices go, what links exist, what may never leave.",
+        "Installation on the client's vehicles, crews and sites.",
+        "First line support, in the client's language and time zone.",
+    ]),
+    ("What Arab American Instruments brings", [
+        "The devices by name: Fleet Vision Unit, Vehicle Interface Module, Field Band, Guide Hub, Patrol Gateway, Solar Relay, Charging Dock and Site Camera.",
+        "Vision and language models running on the unit, open weights, self hosted.",
+        "Command on the client's own servers.",
+        "The ninety day pilot, run with the partner from requirement to handover.",
+    ]),
+    ("What the client holds at handover", [
+        "The devices, and the design files.",
+        "The bill of materials, with the maker and origin of every part.",
+        "The firmware source and the signing keys.",
+        "The choice of where to build the next thousand units.",
+    ]),
+]
+PARTNER_STEPS = [
+    ("You bring the requirement", "The partner writes down with the client what must be sensed, sent or controlled, where, and what may never leave the site."),
+    ("We run the pilot with you", "A batch of 10 to 100 units is built, installed by the partner and measured in the field against targets set together."),
+    ("The client owns the result", "At week 12 the client holds the design, the parts list and the keys, and the partner keeps the relationship."),
+]
+TERM_FAQ["/deploy-with-us/"] = ("Questions from deployment partners", [
+    ("Who does the client contract with?", "The client chooses. A partner can hold the contract and bring us in for the devices and the pilot, or the client can contract with each of us directly. Either way the deployment is scoped to the site it will run on.", ("Request a partner deployment", "/build/" + PARTNER_Q)),
+    ("Who supports the devices after handover?", "The partner gives first line support on site. Our engineers stand behind the devices, the models on the unit and Command, and the client holds the firmware source and the keys if it ever wants to support them itself.", ("What the client owns", "/supply-chain/")),
+    ("Can the partner bring its own models?", "Yes. The devices run open weights hosted by the client, so a partner can bring the models it already trusts and run them on the unit inside the client's perimeter.", ("The device security review", "/security-review/")),
+])
+
+
+def partner_link(text="Deploy with us: for integrators and consulting firms"):
+    return f'<a href="{u("/deploy-with-us/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def partner_page():
+    path = "/deploy-with-us/"
+    actions = f'<div class="actions">{pill(u("/build/") + PARTNER_Q, "Request a partner deployment", True)}{pill(u("/pilot/"), "See the ninety day pilot")}</div>'
+    head = film_head("engineer-scope", "Deployments · For integrators and consulting firms", "Edge AI deployment partners for integrators and consulting firms.", "You keep the client. We bring the devices.", "For the firm that will install the device and stand in front of the client: what each side brings, and who holds what when the work is done.<br><br>Built inside your perimeter. Owned outright.", actions)
+    cols = "".join(f'<div><span class="mono n">0{i + 1}</span><h3>{e(t)}</h3><ul class="points">{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>' for i, (t, xs) in enumerate(PARTNER))
+    three = f'<section class="own"><div class="wrap">{label("Who brings what")}<div class="own4 own3">{cols}</div></div></section>'
+    st = "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in PARTNER_STEPS)
+    steps = (f'<section class="steps"><div class="wrap">{label("Three steps")}<ol>{st}</ol>'
+             f'<p class="plink">{pilot_link("See the ninety day pilot the partner runs with us, week by week")}</p></div></section>')
+    sister = (f'<section class="detail"><div class="wrap"><p class="lede">The software side, for the same firms, is the consulting partners page on <a href="{PARTNER_SISTER}">codeatoms.ai</a>. '
+              f'Before a device enters a client site, its security team can read <a href="{u("/security-review/")}">the device security review</a> and <a href="{u("/inside-the-control-network/")}">one drawing of where the device sits</a>.</p>'
+              f'<div class="actions"><a class="btn" href="{u("/build/") + PARTNER_Q}">Request a partner deployment</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a></div></div></section>')
+    body = head + three + steps + sister + term_faq(path) + cta("Bring us the requirement. Keep the client.", "print-timelapse")
+    page(path, "Edge AI deployment partners for integrators and consulting firms", "For integrators and consulting firms that deploy edge AI devices for a client: what the partner brings, what we bring, and what the client holds at handover.", body, "/about/", ld=ld_faq(path))
+
+
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
 # devices that fit and open the request form with the answers already in it. Revert: git revert the ep22 commit.
 CHOOSE = [
@@ -2029,6 +2086,7 @@ def build_page():
 <div class="col text">{label("Request a deployment")}<h2>Describe the requirement. We scope the deployment.</h2>
 <p class="lede">No prices on this site, because every deployment is scoped to the site it will run on. Send the outline and an engineer replies with questions, a deployment outline and a plan for a pilot.</p>
 <p class="plink">{pilot_link()}</p>
+<p class="plink">{partner_link("Deploying for a client? Deploy with us")}</p>
 {panel_video("print-timelapse")}</div>
 <div class="col"><form id="buildform">
 <div class="two"><label>Name<input name="Name" required autocomplete="name"></label><label>Organisation<input name="Organisation" required autocomplete="organization"></label></div>
@@ -2045,7 +2103,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email. Meanwhile, <a href="{u(PROFILE_PDF)}" download>our company profile</a> is yours to send on.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request an edge AI deployment: say what must be sensed, sent or controlled, and an engineer replies with questions, a deployment outline and a pilot plan.", head + form, "")
 
@@ -2076,7 +2134,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -2141,7 +2199,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()
