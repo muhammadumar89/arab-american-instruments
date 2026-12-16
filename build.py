@@ -1391,7 +1391,7 @@ def products():
         if c["slug"] == "command":
             devs = "".join(f'<div class="card flat"><div class="cb"><h3>{e(a)}</h3><p>{e(b)}</p></div></div>' for a, b in c["features"])
         secs += f'<div id="{c["slug"]}">' + split(f"0{i + 1} · {c['name']}", e(c["title"]), e(c["body"]), panel_video(c["film"]), pill(u("/products/" + c["slug"] + "/"), "Learn more"), side="right" if i % 2 == 0 else "left", cls="line") + f'<section class="cards tight"><div class="wrap"><div class="grid3">{devs}</div></div></section></div>'
-    page("/products/", "Products", "Arab American Instruments products: vision at the edge, vehicle telematics, people in the field, air gapped links, and the self hosted Command platform.", head + jump + term_qa("/products/") + secs + own_strip() + term_faq("/products/") + cta(), "/products/", ld=ld_faq("/products/"))
+    page("/products/", "Products", "Edge AI devices for air gapped sites: cameras, vehicle gateways, wearables and relays that run their models on the unit, reporting to Command on your servers.", head + jump + term_qa("/products/") + secs + own_strip() + term_faq("/products/") + cta(), "/products/", ld=ld_faq("/products/"))
 
 
 def lab_section(path):

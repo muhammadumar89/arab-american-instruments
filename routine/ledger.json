@@ -1576,6 +1576,110 @@
    "kind": "routine",
    "reward": 6,
    "summary": "Move 8 /inside-the-control-network/ live (41c945f); VIM four cards two by two; lab note Edge AI security; /build/ description; brand 1, sovereign edge AI out of top 30 (volatility); GSC 2/274/35.1 unchanged; move 9 /deploy-with-us/ proposed (fcc64f4)."
+  },
+  {
+   "episode": 27,
+   "day": "2026-12-16",
+   "run_id": "aai-site-daily-2026-12-16",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "brand": 1,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "note": "pages 1 to 3 read by fetch in the signed in Google tab, no /sorry; sovereign edge AI still absent, but URL Inspection shows /solutions/sovereignty/ last crawled 7 Dec, before the ep25 aside link, so the drop cannot come from our change: volatility, page untouched"
+    },
+    "gsc": {
+     "clicks": 3,
+     "impressions": 322,
+     "position": 36.6,
+     "window": "28d to about 13 Dec",
+     "note": "was 2, 274, 35.1; / 3 clicks 36 impr at 2.1; workforce 44 at 9.4; VIM 41 at 47.6; about 39 at 23.6; patrol gateway 31 at 6.1; top query arabic equipment for remote workers 31 at 7.7; 54 queries; pick /products/ 4.5"
+    },
+    "links": "Search Console external links 2 from novumsignals.com, unchanged; earned referring domains 1; internal 790; GitHub mentions 0",
+    "design": "link under a steps row given 22px from the cards and detail lede links underlined (/deploy-with-us/, /supply-chain/), a927ce5; before raw/shots/2026-12-16/partner-1440-1.png, after partner-1440-after-mid.png; rotation /, /inside-the-control-network/ clean at 1440 and 375",
+    "ai_citations": null,
+    "inbound": "GA4 28 days to 15 Dec: 90 views, 57 users, 0 key events; / 78, airgap 4, chooser 3, about 2; /security-review/ and /inside-the-control-network/ 0 views; form requests unmeasured (AWS SSO token for hyper-fde expired)",
+    "pcs": {
+     "sources_read": [
+      "rd_context_stream (60 rows, 23 sources snapshotted 15 Dec)",
+      "video_campaigns",
+      "praxis_builds",
+      "rsi_episodes",
+      "adi_live_asks",
+      "counterbalance_video_tracker",
+      "domain_demand",
+      "rg_connection_followups",
+      "rg_response_intelligence",
+      "pcs_moves",
+      "aai_moves"
+     ],
+     "fresh": 22,
+     "signals": [
+      "praxis_builds 14 Dec: a wayside bearing watch design for a US regional freight railroad on its own hardware",
+      "rsi_episodes 14 Dec: a 4:20 video on catching an overheating bearing two detectors early",
+      "adi_live_asks 15 Dec: Texas rail wayside detector asks from video viewers",
+      "rg_connection_followups 15 Dec: a US industrial integrator and an energy services leader connected, next touch 29 Dec, a co build page would give it something to point to",
+      "video_campaigns: sends ran to 14 Dec, 100 US operators got a design link, replies unrecorded"
+     ]
+    },
+    "move_executed": "move 9: /deploy-with-us/, deployment partner page for integrators and consulting firms, partner prefill and event on /build/, a927ce5",
+    "move_proposed": "move 10: /wayside/, edge AI at the trackside for US freight railroads, one field scene with the CodeNinja bearing video, for 17 Dec"
+   },
+   "defects": [
+    "steps-plink-flush fixed a927ce5",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Move 9 executed as proposed; the prefill writes into Requirement (the Lambda already carries it) rather than a new field",
+     "why": "a new field needs a Lambda redeploy and the AWS session is expired",
+     "revert": "git revert a927ce5"
+    },
+    {
+     "what": "Sister line links codeatoms.ai/partners/ by its words",
+     "why": "the page answered 200 with the consulting partners title",
+     "revert": "edit PARTNER_SISTER in build.py"
+    },
+    {
+     "what": "Design fix is the flush link under steps rows and plain looking lede links, seen on the new page and present on /supply-chain/",
+     "why": "the preview pane was declined; headless scratch captures with vh as px",
+     "revert": "delete the two ep27 design lines at the end of assets/site.css"
+    },
+    {
+     "what": "sovereign edge AI left alone",
+     "why": "Google's copy of the page is from 7 Dec, before any later change, so the absence is volatility",
+     "revert": "none"
+    },
+    {
+     "what": "Search fix is the /products/ meta description (pick, 4.5), leading with edge AI devices",
+     "why": "the old description began with the company name, not the term",
+     "revert": "restore the old description in products()"
+    },
+    {
+     "what": "Move 10 is the rail wayside scene page",
+     "why": "five sister sources converged on US freight rail wayside this week and AAI in Dallas has no rail word",
+     "revert": "aai_moves.py mark 10 dropped"
+    },
+    {
+     "what": "No Google indexing request; IndexNow for the partner page and its linking pages (200)",
+     "why": "requests are kept for entity and defect pages",
+     "revert": "none"
+    }
+   ],
+   "feedback_applied": [
+    "5bf6b3dd-ee86-40c4-b704-1cb099243a00"
+   ],
+   "lessons_added": [
+    "[ep27 2026-12-16] Read Last crawl before calling a drop volatility or a regression"
+   ],
+   "gap_records": [],
+   "reward": 6,
+   "summary": "Episode 27. Move 9 executed first: /deploy-with-us/ live, the first AAI page for the firm that deploys for a client: who brings what in three columns, three steps, three FAQPage questions, Request a partner deployment prefilling /build/ with a partner_request_open event; linked from /about/, /pilot/, /build/ and the footer; sister link to codeatoms.ai/partners/ (a927ce5, IndexNow 200). Google US: brand 1, five locked terms absent from the top 30, no wall; sovereign edge AI absence is volatility since Google last crawled its page 7 Dec. Search Console 28 days: 3 clicks (was 2), 322 impressions (was 274), 36.6. Fix: /products/ description leads with edge AI devices. Design: steps link spacing and lede links. GA4 28 days 90 views, 57 users, 0 key events. Links unchanged at 1 earned domain. Form requests unmeasured: AWS SSO expired. Move 10 proposed: /wayside/ for US freight rail. Reward 6."
   }
  ],
  "feedback": [
@@ -2091,6 +2195,23 @@
     "Saturday carry. Next run (19 Dec): ChatGPT Sources panel; Perplexity c8 and c9 first.",
     "Context read thin. Next run: rd_context_stream and video_campaigns before move 10."
    ]
+  },
+  {
+   "episode": 27,
+   "day": "2026-12-16",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Move 9 live and verified on the domain within ten minutes, gate PASS first build",
+    "Last crawl settled the sovereign edge AI question in one inspection",
+    "Context read covered 22 fresh sources and found a five source convergence on US rail wayside"
+   ],
+   "not_good": [
+    "Form requests unmeasured for the fifth run: hyper-fde SSO token expired. Next run: check aws sts in setup and keep the Blocked line until it clears.",
+    "/security-review/ and /inside-the-control-network/ show 0 GA4 views. Next run: read GA4 for them and /deploy-with-us/, and if still 0 by 20 Dec link them from the home platform block.",
+    "Saturday 19 Dec carry: ChatGPT Sources panel before scoring; Perplexity c8 and c9 first. Next run (19 Dec): do both.",
+    "The preview pane cannot be started unattended. Next run: keep headless scratch captures and name it in the report."
+   ]
   }
  ],
  "seen": {
@@ -2133,7 +2254,9 @@
   "/united-states/": "2026-12-10",
   "/hardware/choose/": "2026-12-12",
   "/profile/": "2026-12-13",
-  "/pilot/": "2026-12-14"
+  "/pilot/": "2026-12-14",
+  "/deploy-with-us/": "2026-12-16",
+  "/inside-the-control-network/": "2026-12-16"
  },
  "backlog": {
   "gsc-bing": {

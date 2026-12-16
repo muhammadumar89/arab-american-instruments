@@ -331,5 +331,14 @@
   "state": "fixed",
   "day": "2026-12-15",
   "note": "four solution cards two by two at 1440 (.grid3.four), 41c945f; raw/shots/2026-12-15/vim-1440-after.png"
+ },
+ {
+  "id": "steps-plink-flush",
+  "page": "",
+  "defect": "the link under a steps row sat flush on the cards on /supply-chain/ and /deploy-with-us/ (.steps p margin 0); .steps .plink{margin-top:22px}, and links in a detail lede underlined, a927ce5; raw/shots/2026-12-16/partner-1440-1.png before, partner-1440-after-mid.png after",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-16",
+  "note": "the link under a steps row sat flush on the cards on /supply-chain/ and /deploy-with-us/ (.steps p margin 0); .steps .plink{margin-top:22px}, and links in a detail lede underlined, a927ce5; raw/shots/2026-12-16/partner-1440-1.png before, partner-1440-after-mid.png after"
  }
 ]

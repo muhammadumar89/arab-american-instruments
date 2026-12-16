@@ -193,9 +193,33 @@
   "metric": "GA4 views on /deploy-with-us/ and partner_request_open events by 29 Dec; Search Console impressions on the page; referrals from codeatoms.ai; any partner reply in rg_response_intelligence that names the page",
   "revert": "git revert the commit that adds /deploy-with-us/",
   "n": 9,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-16",
   "judge_day": "2026-12-29",
+  "outcome": "/deploy-with-us/ live: who brings what in three columns, three steps, three FAQPage questions, Request a partner deployment prefills /build/ (Requirement 'Partner deployment for a client: ', partner_request_open event); linked from /about/, /pilot/, /build/ and the footer; sister link to codeatoms.ai/partners/ (live); IndexNow 200; a927ce5; revert git revert a927ce5",
+  "executed_in_episode": 27
+ },
+ {
+  "day": "2026-12-16",
+  "episode": 27,
+  "move": "Give arabamerican.ai its first page told as one field scene, and its first US freight rail surface: /wayside/, edge AI at the trackside for US freight railroads. One scene from a passing train to an alert at the yard (a Site Camera and a Solar Relay beside the track read the passing train, the model on the unit flags a hot bearing, the event goes over a radio the railroad owns to Command on its own servers, dispatch is never changed by the device), embedding the CodeNinja video on catching an overheating bearing two detectors early, and linking the wayside design on codeatoms.ai, written from Dallas for Texas and US railroads.",
+  "hypothesis": "Four of CodeNinja's agents converged on US freight rail wayside this week (a Praxis design, a video, Texas rail wayside asks from video viewers, and the rail Short as the channel's best voiced cyber Short) and arabamerican.ai, headquartered in Dallas, has no rail word on any page. A railroad engineer arriving from the video or the design and asking what sits beside the track lands nowhere; a trackside scene with the video gives that visitor the hardware side and a request with Rail prefilled.",
+  "grounded_in": [
+   "praxis_builds 14 Dec: Praxis Core episode 1 built a wayside bearing watch design for a US regional freight railroad on its own hardware",
+   "rsi_episodes 14 Dec: the praxis-video routine made a 4:20 YouTube video on catching an overheating bearing two detectors early from that design",
+   "adi_live_asks 15 Dec: viewers asked about Texas rail wayside detector incidents and the binding rule",
+   "counterbalance_video_tracker 15 Dec: the 13 Dec rail Short is the best voiced cyber Short so far",
+   "domain_demand 14 Dec: the wayside design runs on US origin open weights on the railroad's own hardware and is safe if switched off"
+  ],
+  "why_new": "No AAI page is told as a single scene in order of events, no page embeds a video made by another CodeNinja agent, and no page names rail; it is the first sector surface pointed at one sister design and one sister video at once.",
+  "first_step": "Run of 17 Dec: read rsi_episodes and praxis_builds newest rows for the bearing video's YouTube id and the codeatoms.ai wayside design URL (if the video is not public, link the channel; if the design URL is not live, link the codeatoms.ai home). In build.py add WAYSIDE = five scene rows (the train passes; the camera and the unit read each axle; the model on the unit flags a bearing running hot; the event goes over the railroad's own radio through a Solar Relay or Patrol Gateway to Command on its servers; the yard crew sets out the car, and dispatch is never changed by the device) and wayside_page() writing /wayside/ (title Edge AI at the wayside for US freight railroads) in the black cinematic system on an existing gated clip with a track or desert road (gate any new clip per Part Three f), the scene as a numbered timeline reusing .ptime, the video as a click to load YouTube nocookie embed with a poster (no autoplay, no third party request before the click), devices by public name only (Site Camera, Solar Relay, Patrol Gateway, Command), three FAQPage questions (what if the radio is down, whose models run on the unit: US origin open weights on request, what happens if the device is switched off: trains run as before), Request a deployment opening /build/?industry=rail prefilling Requirement with Rail wayside, linked from /industries/, /united-states/, /inside-the-control-network/ and /solutions/airgap/. Sitemap, llms.txt, index.md, IndexNow. No railroad, person or customer names, no detector maker names, no figures for bearing temperatures beyond what the design publishes, no defence word, no hyphens.",
+  "owner": "routine",
+  "metric": "GA4 views on /wayside/ and video play clicks by 30 Dec; Search Console impressions on rail wayside queries; referrals from codeatoms.ai and YouTube",
+  "revert": "git revert the commit that adds /wayside/",
+  "n": 10,
+  "status": "proposed",
+  "execute_day": "2026-12-17",
+  "judge_day": "2026-12-30",
   "outcome": "",
   "executed_in_episode": null
  }

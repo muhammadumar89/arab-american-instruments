@@ -335,6 +335,18 @@
    "revert": "git revert 41c945f (or delete the ep26 .grid3.four line in site.css)",
    "episode": 26,
    "day": "2026-12-15"
+  },
+  {
+   "page": "/deploy-with-us/ and /supply-chain/",
+   "width": "1440",
+   "what": "link under a steps row given 22px of space from the cards; links inside a detail lede underlined so they read as links",
+   "why": "the pilot link sat flush on the step cards and the sister and review links read as plain text",
+   "before": "raw/shots/2026-12-16/partner-1440-1.png",
+   "after": "raw/shots/2026-12-16/partner-1440-after-mid.png",
+   "commit": "a927ce5",
+   "revert": "delete the two ep27 design lines at the end of assets/site.css",
+   "episode": 27,
+   "day": "2026-12-16"
   }
  ]
 }
