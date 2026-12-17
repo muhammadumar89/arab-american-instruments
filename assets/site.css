@@ -523,3 +523,14 @@ main [id]{scroll-margin-top:84px}
 /* ep27 design: the link under a steps row sat flush on the cards (/supply-chain/, /deploy-with-us/); links inside a detail lede read as plain text */
 .steps .plink{margin-top:22px}
 .detail .lede a{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
+
+/* ep28 move 10: /wayside/ film block, loaded from YouTube only on a click */
+.wvid{padding:clamp(56px,7vw,104px) 0;border-top:1px solid var(--rule)}
+.wvid h2{margin-bottom:28px}
+.ytload{position:relative;display:block;width:100%;max-width:960px;aspect-ratio:16/9;padding:0;border:1px solid var(--rule);background:#000;cursor:pointer;overflow:hidden}
+.ytload img{width:100%;height:100%;object-fit:cover;opacity:.78;transition:opacity .2s}
+.ytload:hover img{opacity:.92}
+.ytload .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid #fff}
+.ytload .play:after{content:"";position:absolute;left:30px;top:24px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.ytload.on{cursor:default}.ytload iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wvid .plink a{border-bottom:1px solid var(--rule2)}

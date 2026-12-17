@@ -2227,8 +2227,8 @@
   "/hardware/solar-relay/": "2026-12-12",
   "/hardware/vehicle-interface-module/": "2026-12-13",
   "/industries/": "2026-12-14",
-  "/lab/": "2026-11-25",
-  "/lab/what-a-truck-will-tell-you/": "2026-11-25",
+  "/lab/": "2026-12-17",
+  "/lab/what-a-truck-will-tell-you/": "2026-12-17",
   "/lab/what-is-air-gapped-ai/": "2026-11-26",
   "/platform/": "2026-11-26",
   "/lab/how-to-choose-an-edge-ai-camera/": "2026-11-27",
@@ -2256,7 +2256,9 @@
   "/profile/": "2026-12-13",
   "/pilot/": "2026-12-14",
   "/deploy-with-us/": "2026-12-16",
-  "/inside-the-control-network/": "2026-12-16"
+  "/inside-the-control-network/": "2026-12-16",
+  "/lab/edge-ai-security-what-leaves-the-device/": "2026-12-17",
+  "/security-review/": "2026-12-17"
  },
  "backlog": {
   "gsc-bing": {

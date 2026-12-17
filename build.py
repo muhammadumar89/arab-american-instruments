@@ -362,7 +362,7 @@ COUNTRY_PAGES = {
             "The keys that sign every update, held by your own team",
             "The design, the parts list and the firmware, handed over at the end of the build",
         ],
-        "links": [("Sovereign edge AI", "/solutions/sovereignty/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/")],
+        "links": [("Sovereign edge AI", "/solutions/sovereignty/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Edge AI at the wayside for freight railroads", "/wayside/")],
         "sister": ("See the register of American open weight models", "https://americanstack.ai/american-open-weight-models/"),
         "devices_h": "The devices asked for most in the United States.",
         "stays_label": "What stays inside your perimeter",
@@ -1484,7 +1484,7 @@ def solution_page(s):
     body = (
         head
         + term_qa(f"/solutions/{s['slug']}/")
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if s["slug"] == "airgap" else ""}{pill(u("/wayside/"), "One site as a scene: rail wayside") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Industries")}<h2>Where it runs.</h2></div><div class="grid3">{inds}</div></div></section>'
         + term_cmp(f"/solutions/{s['slug']}/")
@@ -1502,7 +1502,7 @@ def industries():
         if n in IND_PAGES:
             links = f'<a href="{ind_url(n)}">{e(IND_PAGES[n]["seo"])} <i>&rarr;</i></a>' + links
         rows += f'<div id="{slugify(n)}">' + split(f"0{i + 1}", e(n), e(d), panel_video(f), links, side="right" if i % 2 == 0 else "left", cls="line") + "</div>"
-    page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + cta(), "/solutions/")
+    page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + f'<section class="detail"><div class="wrap"><p class="plink">One site told as a scene: {wayside_link()}</p></div></section>' + cta(), "/solutions/")
 
     for n, f, d, ps in INDUSTRIES:
         if n in IND_PAGES:
@@ -1574,7 +1574,10 @@ def lab():
                "datePublished": iso_date(n["date"]), "dateModified": iso_date(n["date"]), "image": f"{SITE_URL}/assets/video/{n['film']}.jpg",
                "mainEntityOfPage": url, "author": {"@type": "Organization", "@id": ORG_ID, "name": "Arab American Instruments", "url": SITE_URL + "/"},
                "publisher": {"@id": ORG_ID}}]
-        page(f"/lab/{n['slug']}/", n["title"], n["sub"], head + art + cta(), "/lab/", ld)
+        i = NOTES.index(n)
+        more = "".join(note_card(NOTES[(i + k) % len(NOTES)]) for k in (1, 2, 3))  # ep28: a note no longer ends in a dead end
+        nxt = f'<section class="cards morenotes"><div class="wrap"><div class="head">{label("Design Lab")}<h2>Keep reading.</h2><a class="btn ghost" href="{u("/lab/")}">All notes</a></div><div class="grid3">{more}</div></div></section>'
+        page(f"/lab/{n['slug']}/", n["title"], n["sub"], head + art + nxt + cta(), "/lab/", ld)
 
 
 STEPS = [
@@ -1942,6 +1945,7 @@ def control_network_page():
         f'<article class="profile paper"><div class="wrap">' + rows
         + f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Next</h2>'
         f'<p>The ten questions a security team asks before a device may enter a site are answered in <a href="{u("/security-review/")}">the device security review</a>. '
+        f'One site told as a scene, a freight train passing a wayside unit, is on <a href="{u("/wayside/")}">the rail wayside page</a>. '
         f'The software side, for critical infrastructure operators, is the critical infrastructure cybersecurity page on <a href="{REVIEW_SISTER}">codeatoms.ai</a>.</p></div></section>'
         f'</div></article>'
         + term_faq(path)
@@ -2005,6 +2009,53 @@ def partner_page():
               f'<div class="actions"><a class="btn" href="{u("/build/") + PARTNER_Q}">Request a partner deployment</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a></div></div></section>')
     body = head + three + steps + sister + term_faq(path) + cta("Bring us the requirement. Keep the client.", "print-timelapse")
     page(path, "Edge AI deployment partners for integrators and consulting firms", "For integrators and consulting firms that deploy edge AI devices for a client: what the partner brings, what we bring, and what the client holds at handover.", body, "/about/", ld=ld_faq(path))
+
+
+# Move 10 (ep27 proposed, ep28 built, 17 Dec 2026): /wayside/, the first AAI page told as one field scene and the first
+# rail surface: a freight train passing a wayside site, in order of events, with the CodeNinja Atoms film on the same
+# problem (loaded from YouTube only on a click) and the sister design on codeatoms.ai. The bearing reading comes from the
+# railroad's own detector; our devices read, flag and report. Revert: git revert the ep28 commit.
+WAYSIDE_Q = "?industry=rail"
+WAYSIDE_YT = "QkEzS2pEOdU"
+WAYSIDE_SISTER = "https://codeatoms.ai/wayside-bearing-watch-us/"
+WAYSIDE = [
+    ("As it passes", "The train passes.", "A freight train passes a wayside site, far from the nearest town. The railroad's own detector reads each bearing as it goes by, as it does today.", "Nothing about the train or the detector changes."),
+    ("On the unit", "The unit reads each axle.", "A Site Camera on the pole watches the train, and the unit beside the track takes each bearing reading from the detector. Both are read on the unit, where they are captured.", "The video and the readings stay on the unit."),
+    ("On the unit", "The model flags a bearing running hot.", "The model on the unit sets this reading beside the trend Command holds for the same car. A bearing that warms from one site to the next is flagged early, before it reaches an alarm.", "The model is open weights, hosted by you, and US origin on request."),
+    ("Over your radio", "The event crosses a link you own.", "The event and a short clip go pole to pole over Solar Relays, or through a Patrol Gateway on a maintenance vehicle, to Command on the railroad's own servers.", "No public carrier, unless you place one uplink."),
+    ("At the yard", "The crew sets out the car.", "The yard sees the car, the axle and the trend, and the crew decides. The device changes nothing in dispatch or signalling. It reports, and people act.", "Switch the device off and trains run as before."),
+]
+TERM_FAQ["/wayside/"] = ("Questions from railroads", [
+    ("What if the radio is down?", "The unit carries its own model and keeps deciding. It stores what it sees on the unit and forwards the event when a link you own returns. Nothing is lost and nothing is sent elsewhere.", ("Coverage off the network", "/solutions/coverage/")),
+    ("Whose models run on the unit?", "Open weight models that the railroad hosts. For buyers whose rules require it, every model on every device is a US origin open weight model, hosted on your own servers in the United States.", ("Edge AI devices in the United States", "/united-states/")),
+    ("What happens if the device is switched off?", "Trains run as before. The device watches and reports beside the track, and the railroad's own detectors, dispatch and signalling keep working without it.", ("Where the device sits, drawn", "/inside-the-control-network/")),
+])
+
+
+def wayside_link(text="Edge AI at the wayside for US freight railroads"):
+    return f'<a href="{u("/wayside/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def wayside_page():
+    path = "/wayside/"
+    actions = f'<div class="actions">{pill(u("/build/") + WAYSIDE_Q, "Request a deployment", True)}{pill("#film", "Watch the film")}</div>'
+    head = film_head("desert-drone", "Deployments · Rail wayside · United States", "Edge AI at the wayside for US freight railroads.", "One scene, from a passing train to the yard.", "What sits beside the track, what it reads, and what reaches the yard, told in the order it happens. Written from Dallas for Texas and US railroads.<br><br>Built inside your perimeter. Owned outright.", actions)
+    rows = "".join(f'<li><div class="pw mono">{i + 1:02d} · {e(w)}</div><div class="pd"><h3>{e(t)}</h3><p>{e(a)}</p></div><div class="ps"><span class="mono">What stays yours</span><p>{e(b)}</p></div></li>' for i, (w, t, a, b) in enumerate(WAYSIDE))
+    scene = (f'<section class="pilot paper"><div class="wrap">{label("The scene")}<h2>Five moments. One car set out in time.</h2>'
+             f'<ol class="ptime">{rows}</ol>'
+             f'<div class="actions"><a class="btn" href="{u("/build/") + WAYSIDE_Q}">Request a deployment</a><a class="btn ghost" href="{u("/pilot/")}">The ninety day pilot</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div></div></section>')
+    devs = "".join(product_card(PBY[d]) for d in ("site-camera", "solar-relay", "patrol-gateway"))
+    hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices beside the track.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
+    film = (f'<section class="wvid" id="film"><div class="wrap">{label("The software side, on film")}<h2>Catch an overheating bearing two detectors early.</h2>'
+            f'<button class="ytload" type="button" data-yt="{WAYSIDE_YT}" aria-label="Play the film"><img src="{u("/assets/video/radio-site.jpg")}" alt="An engineer on a radio at a field site" loading="lazy"><span class="play"></span></button>'
+            f'<p class="plink">A CodeNinja Atoms film, four minutes. It loads from YouTube only when you press play. '
+            f'The design behind it, wayside bearing watch for a freight railroad, is on <a href="{WAYSIDE_SISTER}">codeatoms.ai</a>.</p></div></section>')
+    script = ("<script>(function(){var b=document.querySelector('.ytload');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');"
+              "f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title='Catch an overheating bearing two detectors early';"
+              "f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;var d=document.createElement('div');d.className='ytload on';d.appendChild(f);b.parentNode.replaceChild(d,b);"
+              "if(window.gtag)gtag('event','wayside_video_play');});})();</script>")
+    body = head + scene + film + hw + own_strip() + term_faq(path) + cta("Start with one wayside site.", "print-timelapse")
+    page(path, "Edge AI at the wayside for US freight railroads", "Edge AI at the wayside for US freight railroads: one trackside scene from a passing train to the yard, on devices and models the railroad owns.", body + script, "/solutions/", ld=ld_faq(path))
 
 
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
@@ -2103,7 +2154,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email. Meanwhile, <a href="{u(PROFILE_PDF)}" download>our company profile</a> is yours to send on.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{if(/industry=rail/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Rail wayside: ';if(window.gtag)gtag('event','wayside_request_open');}}}})();(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request an edge AI deployment: say what must be sensed, sent or controlled, and an engineer replies with questions, a deployment outline and a pilot plan.", head + form, "")
 
@@ -2134,7 +2185,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -2199,7 +2250,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()
