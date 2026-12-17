@@ -347,6 +347,18 @@
    "revert": "delete the two ep27 design lines at the end of assets/site.css",
    "episode": 27,
    "day": "2026-12-16"
+  },
+  {
+   "day": "2026-12-17",
+   "page": "/lab/ notes (all seven)",
+   "width": "1440",
+   "what": "every lab note ends with a Keep reading row of three other notes and an All notes button, between the article and the closing banner",
+   "why": "new defect lab-note-dead-end: a note ended at the byline and the only way on was the header menu",
+   "before": "raw/shots/2026-12-17/before-truck-1440.png",
+   "after": "raw/shots/2026-12-17/after-truck-1440-foot.png, after-truck-375-foot.png",
+   "commit": "91a0207",
+   "revert": "in build.py lab() delete the three ep28 lines (more, nxt) and restore head + art + cta()",
+   "episode": 28
   }
  ]
 }

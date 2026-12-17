@@ -1590,6 +1590,13 @@ STEPS = [
 ]
 
 
+TERM_FAQ["/supply-chain/"] = ("Questions about owning your hardware supply chain", [
+    ("What does it mean to own your hardware supply chain?", "You hold the design files, the bill of materials, the firmware source and the signing keys, so you can build, audit and update the device with any manufacturer you trust.", ("The ninety day pilot and the handover", "/pilot/")),
+    ("Can we trace where every part comes from?", "Yes. The bill of materials handed over with every device names the maker of every part and where it was made, so your security team can audit the device the way it audits code.", ("The device security review", "/security-review/")),
+    ("Who can build the next units?", "Any qualified manufacturer you choose, in the Gulf, in Pakistan, in the United States or anywhere else you trust. Nothing ties the next thousand units to us.", ("Request a deployment", "/build/")),
+])
+
+
 def supply():
     head = film_head("terminal-timelapse", "Supply chain", "Own the stack, down to the part.", "Design, parts, firmware, keys. Handed over whole.", "Most edge devices arrive as sealed boxes from a supply chain you cannot see. Ours arrive with their design, their parts list and their keys.")
     steps = STEPS
@@ -1601,9 +1608,10 @@ def supply():
         + own_strip()
         + split("Built where you trust", "Your fab, your line, your country.", "After the pilot, the next thousand units can be built by any qualified manufacturer you choose, in the Gulf, in Pakistan, in the United States or anywhere else you trust.", panel_video("robot-lab"), side="left")
         + split("Traceable by default", "Every part with its maker and its origin.", "Each bill of materials we hand over names the maker of every part and where it was made, so your security team can audit the device the way it audits code.", panel_video("chip-macro"), side="right")
+        + term_faq("/supply-chain/")
         + cta()
     )
-    page("/supply-chain/", "Supply chain", "How Arab American Instruments hands customers their design files, parts list, firmware and keys so they own their hardware supply chain.", body, "/supply-chain/")
+    page("/supply-chain/", "Supply chain", "How Arab American Instruments hands customers their design files, parts list, firmware and keys so they own their hardware supply chain.", body, "/supply-chain/", ld=ld_faq("/supply-chain/"))
 
 
 LEADERS = [

@@ -217,9 +217,32 @@
   "metric": "GA4 views on /wayside/ and video play clicks by 30 Dec; Search Console impressions on rail wayside queries; referrals from codeatoms.ai and YouTube",
   "revert": "git revert the commit that adds /wayside/",
   "n": 10,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-17",
   "judge_day": "2026-12-30",
+  "outcome": "/wayside/ live 17 Dec: Edge AI at the wayside for US freight railroads, five moments from a passing train to the yard as a numbered timeline, the CodeNinja Atoms film loaded from YouTube nocookie only on a click (wayside_video_play event), three devices by public name, three FAQPage questions, Request a deployment opens /build/?industry=rail and prefills Rail wayside (wayside_request_open event); linked from /industries/, /united-states/, /inside-the-control-network/ and /solutions/airgap/; sister link to the wayside bearing watch design on codeatoms.ai; hero on the gated desert-drone clip after three Pexels rail clips failed the gate on operator livery; the bearing reading comes from the railroad own detector; IndexNow 200; 91a0207; revert git revert 91a0207",
+  "executed_in_episode": 28
+ },
+ {
+  "day": "2026-12-17",
+  "episode": 28,
+  "move": "Give arabamerican.ai its first page a buyer runs rather than reads: /acceptance-test/, the disconnected restart test for an edge AI device. Six checks a site team carries out on its own bench or at its own site (pull every uplink, power cycle the unit, check the recording replays from the unit, check events forward when the link you own returns, switch the device off and confirm the site runs as before, confirm an update is refused without your signature), each with what to do, what you should see, and a blank pass or fail box, printable and rendered to a PDF at push time",
+  "hypothesis": "US buyers this week are asking for proof by test, not by statement: a US technology leader asked whether customers test camera replay and equipment state after a disconnected restart, every sister design now carries the clause that the site runs as today if the device is switched off, and on 23 Dec US water utility security leaders receive a film on air gapped operation. The security review answers the questions in words; nothing on the site lets a buyer check the answers themselves. A test sheet the buyer runs turns each claim into a pass or fail line and gives the pilot field trial its acceptance step.",
+  "grounded_in": [
+   "rd_context_stream gigasales digest 16 Dec: a US technology leader asked whether customers test camera replay and pump state after a disconnected restart",
+   "domain_demand 14 to 16 Dec: all three US designs state that if switched off the site runs as today and the device is never in the control path",
+   "video_campaigns: 23 Dec send to US water utility security leaders on air gapped operation; about 85 US operators sent a design link with no reply recorded",
+   "pcs_bedrock 16 Dec: AAI attention re-pointed to US integrators and Dallas"
+  ],
+  "why_new": "Every AAI page states, draws, plans or answers; none is a procedure the buyer performs with a result they write down. It is the first test document, the first page with blanks to fill, and the third PDF, and it is the acceptance step the pilot plan and the security review both point at without having.",
+  "first_step": "Run of 18 Dec: in build.py add ACCEPT = six checks (title, what you do, what you should see) written ONLY from claims already on the site (REVIEW, LINK_NOTE, OWN, the wayside FAQ): 1 pull every uplink, the unit keeps deciding; 2 power cycle with no link, it restarts and resumes on its own; 3 replay the recording from the unit; 4 restore the link you own, stored events forward and nothing went elsewhere; 5 switch the device off, the site runs as before; 6 offer an unsigned update, the unit refuses it. Add accept_page() writing /acceptance-test/ (title The disconnected restart test for an edge AI device) in the paper layout of /security-review/ with numbered rows, each ending in a printed Pass and Fail box and a line for the date and the tester, a first paragraph saying who runs it and when (the field trial weeks of the pilot), Download the PDF and Print buttons, HowTo JSON-LD. Extend routine/profile_pdf.sh with a third render, assets/arab-american-instruments-acceptance-test.pdf, own hash. Link from /security-review/ Next, /pilot/ weeks 9 to 12, /solutions/airgap/ aside, /wayside/ and /deploy-with-us/. Sitemap, llms.txt, index.md, IndexNow. State no test result, certification, standard or timing figure; no parts, ports or chips; no customer names; no defence word; no hyphens.",
+  "owner": "routine",
+  "metric": "GA4 views on /acceptance-test/ and file_download events on its PDF by 31 Dec; Search Console impressions on the page; any reply in rg_response_intelligence that names a test",
+  "revert": "git revert the commit that adds /acceptance-test/ and the third PDF render",
+  "n": 11,
+  "status": "proposed",
+  "execute_day": "2026-12-18",
+  "judge_day": "2026-12-31",
   "outcome": "",
   "executed_in_episode": null
  }

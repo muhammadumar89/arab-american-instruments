@@ -1680,6 +1680,48 @@
    "gap_records": [],
    "reward": 6,
    "summary": "Episode 27. Move 9 executed first: /deploy-with-us/ live, the first AAI page for the firm that deploys for a client: who brings what in three columns, three steps, three FAQPage questions, Request a partner deployment prefilling /build/ with a partner_request_open event; linked from /about/, /pilot/, /build/ and the footer; sister link to codeatoms.ai/partners/ (a927ce5, IndexNow 200). Google US: brand 1, five locked terms absent from the top 30, no wall; sovereign edge AI absence is volatility since Google last crawled its page 7 Dec. Search Console 28 days: 3 clicks (was 2), 322 impressions (was 274), 36.6. Fix: /products/ description leads with edge AI devices. Design: steps link spacing and lede links. GA4 28 days 90 views, 57 users, 0 key events. Links unchanged at 1 earned domain. Form requests unmeasured: AWS SSO expired. Move 10 proposed: /wayside/ for US freight rail. Reward 6."
+  },
+  {
+   "episode": 28,
+   "day": "2026-12-17",
+   "run_id": "aai-site-daily-2026-12-17",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "brand": 1,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null
+    },
+    "gsc": {
+     "clicks": 3,
+     "impressions": 347,
+     "position": 35.9,
+     "window": "28d, updated 17 Dec"
+    },
+    "links": "external links 2 from novumsignals.com, unchanged; earned referring domains 1; GitHub mentions 0",
+    "design": "lab notes end with a Keep reading row, 91a0207",
+    "ai_citations": null,
+    "inbound": "GA4 28 days 94 views, 60 users, 0 key events; form requests unmeasured (AWS SSO expired)",
+    "move_executed": "move 10: /wayside/, 91a0207",
+    "move_proposed": "move 11: /acceptance-test/ for 18 Dec"
+   },
+   "defects": [
+    "lab-note-dead-end fixed 91a0207"
+   ],
+   "decisions": [],
+   "feedback_applied": [
+    "15547976-7348-483a-9b3d-97724c3fbf86"
+   ],
+   "lessons_added": [
+    "[ep28 2026-12-17] freight train clips fail the gate on livery; third party video is a click to load embed"
+   ],
+   "gap_records": [],
+   "reward": 6,
+   "summary": "Episode 28: move 10 /wayside/ live; Search Console 3 clicks, 347 impressions, 35.9; supply chain questions; lab notes Keep reading; move 11 proposed. Full row in Engram aai_episodes 75ab941e."
   }
  ],
  "feedback": [
@@ -2211,6 +2253,25 @@
     "/security-review/ and /inside-the-control-network/ show 0 GA4 views. Next run: read GA4 for them and /deploy-with-us/, and if still 0 by 20 Dec link them from the home platform block.",
     "Saturday 19 Dec carry: ChatGPT Sources panel before scoring; Perplexity c8 and c9 first. Next run (19 Dec): do both.",
     "The preview pane cannot be started unattended. Next run: keep headless scratch captures and name it in the report."
+   ]
+  },
+  {
+   "episode": 28,
+   "day": "2026-12-17",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Move 10 live and verified in one push",
+    "Gate caught operator livery on three rail clips",
+    "Side agent read eleven fresh sources"
+   ],
+   "not_good": [
+    "Form requests unmeasured for the sixth run. Next run: check aws sts and keep the Blocked line.",
+    "Three new pages still 0 GA4 views. Next run: read GA4 and link from the home platform block on 20 Dec if still 0.",
+    "/wayside/ has no rail footage. Next run: find and gate an empty track clip.",
+    "Last crawl not read and no locked term work. Next run: read Last crawl on all five owning pages and do one term fix.",
+    "Saturday 19 Dec carry: ChatGPT Sources panel, Perplexity c8 and c9 first. Next run (19 Dec): do both.",
+    "Preview pane not approvable unattended. Next run: headless scratch captures."
    ]
   }
  ],
