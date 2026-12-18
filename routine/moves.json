@@ -240,11 +240,11 @@
   "metric": "GA4 views on /acceptance-test/ and file_download events on its PDF by 31 Dec; Search Console impressions on the page; any reply in rg_response_intelligence that names a test",
   "revert": "git revert the commit that adds /acceptance-test/ and the third PDF render",
   "n": 11,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-18",
   "judge_day": "2026-12-31",
-  "outcome": "",
-  "executed_in_episode": null
+  "outcome": "/acceptance-test/ live: six checks with Pass and Fail boxes, date and tester lines, HowTo and FAQPage data, third PDF render; linked from security review, pilot weeks 9 to 12, airgap, wayside, deploy-with-us; 9f04f7a; revert git revert 9f04f7a",
+  "executed_in_episode": 29
  },
  {
   "day": "2026-12-18",

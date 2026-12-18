@@ -57,10 +57,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "commit": "50dea55",
-    "what": "Where an edge AI camera is used table (five settings, what the camera watches, device) added below the solutions block, linked to /solutions/safety/; the page 1 leader carries application cases by industry and our page had none; title, H1 and first screen untouched",
+    "commit": "9f04f7a",
+    "what": "FAQ question How do we test an edge AI camera before we accept it, linked to /acceptance-test/; title, H1 and first screen untouched; page 1 leaders are spec sheets with no acceptance step",
     "clicks_at_fix": 0,
-    "day": "2026-12-03"
+    "day": "2026-12-18"
    },
    "status": "open"
   },
@@ -621,7 +621,13 @@
    "clicks": 0,
    "impressions": 6,
    "position": 46.2,
-   "window_days": 28
+   "window_days": 28,
+   "last_fix": {
+    "commit": "9f04f7a",
+    "what": "FAQ question How do we test an edge AI camera before we accept it, linked to /acceptance-test/; title, H1 and first screen untouched; page 1 leaders are spec sheets with no acceptance step",
+    "clicks_at_fix": 0,
+    "day": "2026-12-18"
+   }
   },
   {
    "first_seen": "2026-12-04",
@@ -4016,6 +4022,99 @@
     "kennedy-center.org"
    ],
    "page": "/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-18",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [],
+   "page": "/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-18",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "amd.com",
+    "palantir.com",
+    "cisco.com",
+    "hpe.com",
+    "redhat.com",
+    "mirantis.com"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-18",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "nvidia.com",
+    "ibm.com",
+    "cisco.com",
+    "docs.edgeimpulse.com",
+    "redhat.com",
+    "arm.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-18",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "iternal.ai",
+    "h2o.ai",
+    "min.io",
+    "cohere.com",
+    "reddit.com",
+    "youtube.com"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-18",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "i-pro.com",
+    "everfocus.com",
+    "camthink.ai",
+    "cediaexpo.com",
+    "chipsee.com",
+    "hailo.ai",
+    "securityinfowatch.com"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-18",
+   "term": "sovereign edge AI",
+   "google_position": null,
+   "top10": [
+    "nutanix.com",
+    "forecr.io",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "cisco.com",
+    "cset.georgetown.edu",
+    "redhat.com",
+    "mckinsey.com"
+   ],
+   "page": "/solutions/sovereignty/",
    "gsc_impressions": null,
    "gsc_position": null
   }

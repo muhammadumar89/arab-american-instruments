@@ -1722,6 +1722,91 @@
    "gap_records": [],
    "reward": 6,
    "summary": "Episode 28: move 10 /wayside/ live; Search Console 3 clicks, 347 impressions, 35.9; supply chain questions; lab notes Keep reading; move 11 proposed. Full row in Engram aai_episodes 75ab941e."
+  },
+  {
+   "episode": 29,
+   "day": "2026-12-18",
+   "run_id": "aai-site-daily-2026-12-18",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "brand": 1,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "note": "pages 1 to 3 by fetch in the signed in Google tab, no /sorry; five locked terms absent from the top 30, unchanged; Last crawl: /hardware/ and /products/ 7 Dec 09:55, /solutions/airgap/ 7 Dec 09:54; cameras and sovereignty returned the same 09:54:07 as airgap (stale panel, unconfirmed); every owning page last seen by Google before the ep25 to ep29 changes, so absences are not caused by them"
+    },
+    "gsc": {
+     "clicks": 3,
+     "impressions": 389,
+     "position": 34.3,
+     "window": "28d to 16 Dec",
+     "note": "was 3, 347, 35.9; / 3 clicks 40 impr at 2.0; workforce 65 at 7.9; VIM 52 at 44.0; about 45 at 20.7; patrol gateway 37 at 6.0; cameras 29 at 59.8; top query arabic equipment for remote workers 45 at 6.6; 61 queries"
+    },
+    "links": "not read this run (Search Console Links skipped for time); last read 17 Dec: 1 earned domain, novumsignals.com, 2 external links",
+    "design": "/wayside/ hero changed to rail-crossing, a gated US grade crossing with a wayside cabinet (Pexels 33288768, Waddle Aero), loop crossfaded, seam 1.4 against 4.2, 9f04f7a; raw/shots/2026-12-18/wayside-before-after-1440.png, after-wayside-375.png; rotation /, /acceptance-test/, /wayside/ clean at 1440 and 375; headless scratch captures",
+    "ai_citations": null,
+    "inbound": "AWS session for hyper-fde valid again: aai-deployment-request 5 invocations since 20 Nov, one send in 28 days and it is the 28 Nov test, so 0 real requests (measured); GA4 not read this run",
+    "pcs": {
+     "sources_read": [
+      "rd_context_stream (60 rows, 21 sources snapshotted 17 Dec)",
+      "aai_moves"
+     ],
+     "fresh": 21,
+     "signals": [
+      "praxis_builds 16 Dec: first US underground coal design on US origin open weights",
+      "rsi_episodes 17 Dec: a 4:56 underground coal roof fall video with no buyer intent page under it",
+      "domain_outcomes 17 Dec: NIOSH mining machine camera guidance in hardware-design v12",
+      "pcs_bedrock and pcs_moves: US critical minerals OT security and a US mine operator are the live US frontier",
+      "video_campaigns 17 Dec: about 85 US operators sent a design link, replies still unrecorded"
+     ]
+    },
+    "move_executed": "move 11: /acceptance-test/, the disconnected restart test, six checks with Pass and Fail boxes, HowTo and FAQPage data, third PDF, 9f04f7a",
+    "move_proposed": "move 12: /underground/, edge AI for US underground mines laid out from portal to face with a cross section drawing, for 19 Dec"
+   },
+   "defects": [
+    "wayside-no-rail fixed 9f04f7a",
+    "home description 208 characters (home frozen)"
+   ],
+   "decisions": [
+    {
+     "what": "Move 11 executed as proposed; check 2 says the unit comes back on the model it carries and resumes deciding, from the site's claims that each unit carries its own model and keeps records on the unit",
+     "why": "no restart wording existed on the site; this is the narrowest reading of existing claims",
+     "revert": "git revert 9f04f7a"
+    },
+    {
+     "what": "Locked term fix on edge AI camera: a FAQ question on testing an edge AI camera before acceptance, linked to /acceptance-test/, instead of the pick (/solutions/efficiency/, 1 impression)",
+     "why": "ep28 feedback: the five locked terms had no page work; page 1 leaders are spec sheets with no acceptance step",
+     "revert": "delete the How do we test an edge AI camera line in TERM_FAQ['/products/cameras/']"
+    },
+    {
+     "what": "Design fix is the rail hero on /wayside/ from a gated Pexels grade crossing clip",
+     "why": "ep28 feedback; empty track search avoided rolling stock livery",
+     "revert": "change film_head rail-crossing back to desert-drone in wayside_page()"
+    },
+    {
+     "what": "No Google indexing request; IndexNow for seven pages (200)",
+     "why": "requests are kept for entity and defect pages",
+     "revert": "none"
+    },
+    {
+     "what": "Move 12 is /underground/ for US mines",
+     "why": "four sister sources converged on US underground mining this week and AAI has no mining word",
+     "revert": "aai_moves.py mark 12 dropped"
+    }
+   ],
+   "feedback_applied": [
+    "28148a8a-a359-42b7-9af3-55a5c871da68"
+   ],
+   "lessons_added": [
+    "[ep29 2026-12-18] A crossfaded loop needs both inputs given settb=AVTB and setpts=PTS-STARTPTS before xfade"
+   ],
+   "gap_records": [],
+   "reward": 6,
+   "summary": "Episode 29. Move 11 executed first: /acceptance-test/ live, the disconnected restart test for an edge AI device, six checks a site team runs (pull every uplink, power cycle with no link, replay from the unit, restore only your link, switch the device off, offer an unsigned update), each with what you do, what you should see, Pass and Fail boxes and date and tester lines; HowTo and FAQPage data; third PDF render; linked from security review, pilot weeks 9 to 12, airgap, wayside and deploy-with-us (9f04f7a, IndexNow 200, verified live). Design: /wayside/ hero is now a gated US rail crossing clip. Search fix: edge AI camera page gets a test question linked to the new page. Google US: brand 1, five locked terms absent from the top 30; owning pages last crawled 7 Dec. Search Console 28 days: 3 clicks, 389 impressions (was 347), 34.3 (was 35.9). Form requests measured again: 0 real in 28 days. Move 12 proposed: /underground/ for US mines. Reward 6."
   }
  ],
  "feedback": [
@@ -2272,6 +2357,23 @@
     "Last crawl not read and no locked term work. Next run: read Last crawl on all five owning pages and do one term fix.",
     "Saturday 19 Dec carry: ChatGPT Sources panel, Perplexity c8 and c9 first. Next run (19 Dec): do both.",
     "Preview pane not approvable unattended. Next run: headless scratch captures."
+   ]
+  },
+  {
+   "episode": 29,
+   "day": "2026-12-18",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Move 11 live and verified on the domain",
+    "Gated US grade crossing clip replaced the desert road hero on /wayside/",
+    "AWS session back, requests measured"
+   ],
+   "not_good": [
+    "GA4 not read. Next run: read GA4 for the four zero view pages and /acceptance-test/, link zero view ones from home on 20 Dec.",
+    "Search Console Links not read. Next run: read them.",
+    "Stale crawl panel for cameras and sovereignty. Next run: confirm the visible inspected path first.",
+    "Saturday 19 Dec citation check due with the ep28 carry. Next run: ChatGPT Sources panel, Perplexity c8 and c9 first, move 12 first."
    ]
   }
  ],

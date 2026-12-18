@@ -359,6 +359,18 @@
    "commit": "91a0207",
    "revert": "in build.py lab() delete the three ep28 lines (more, nxt) and restore head + art + cta()",
    "episode": 28
+  },
+  {
+   "page": "/wayside/",
+   "width": "1440",
+   "what": "hero clip changed from desert-drone (a desert road) to rail-crossing, a gated US grade crossing with a wayside cabinet, Pexels 33288768, loop seam 1.4 against 4.2",
+   "why": "ep28 feedback: the rail page had no rail footage",
+   "before": "raw/shots/2026-12-18/before-wayside-1440.png",
+   "after": "raw/shots/2026-12-18/after-wayside-1440.png, after-wayside-375.png",
+   "commit": "9f04f7a",
+   "revert": "change film_head rail-crossing back to desert-drone in wayside_page()",
+   "episode": 29,
+   "day": "2026-12-18"
   }
  ]
 }
