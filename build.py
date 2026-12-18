@@ -989,6 +989,7 @@ TERM_FAQ = {
         ("What can an edge AI camera detect?", "Driver state and road events from the cab, and people and vehicles in zones at a gate, a yard or a line. The models run on the unit at full frame rate.", None),
         ("Does an edge AI camera need the internet?", "Detection runs on the camera with every link down. Clips are stored on the unit and forwarded when a link returns.", None),
         ("Who keeps the video from an edge AI camera?", "You do. Video stays on your site, and only the events and short clips you choose leave the camera.", ("How to choose an edge AI camera", "/lab/how-to-choose-an-edge-ai-camera/")),
+        ("How do we test an edge AI camera before we accept it?", "Pull every link, power cycle the camera, replay the recording from the unit, restore only the link you own, then offer it an update you did not sign. Your own team runs the six checks and marks each pass or fail.", ("The disconnected restart test", "/acceptance-test/")),
     ]),
     "/solutions/sovereignty/": ("Questions about sovereign edge AI", [
         ("What does sovereign mean in edge AI?", "Sovereign means the owner controls every layer: the models, the devices, the keys and the data. Nothing depends on a service outside the perimeter.", None),
@@ -1484,7 +1485,7 @@ def solution_page(s):
     body = (
         head
         + term_qa(f"/solutions/{s['slug']}/")
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if s["slug"] == "airgap" else ""}{pill(u("/wayside/"), "One site as a scene: rail wayside") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if s["slug"] == "airgap" else ""}{pill(u("/wayside/"), "One site as a scene: rail wayside") if s["slug"] == "airgap" else ""}{pill(u("/acceptance-test/"), "The disconnected restart test") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Industries")}<h2>Where it runs.</h2></div><div class="grid3">{inds}</div></div></section>'
         + term_cmp(f"/solutions/{s['slug']}/")
@@ -1754,7 +1755,7 @@ def pilot_page():
     rows = "".join(f'<li><div class="pw mono">{e(w)}</div><div class="pd"><h3>{e(t)}</h3><p>{e(a)}</p></div><div class="ps"><span class="mono">What you see</span><p>{e(b)}</p></div></li>' for w, t, a, b in PILOT)
     plan = (f'<section class="pilot paper"><div class="wrap">{label("Week by week")}<h2>Five stages. One decision at the end.</h2>'
             f'<ol class="ptime">{rows}</ol>'
-            f'<div class="actions"><a class="btn" href="{u("/build/") + PILOT_Q}">Request this pilot</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div><p class="plink">{partner_link("Deploying for a client? Run the pilot with us")}</p></div></section>')
+            f'<div class="actions"><a class="btn" href="{u("/build/") + PILOT_Q}">Request this pilot</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div><p class="plink">{accept_link("Weeks 9 to 12: the acceptance test your team runs")}</p><p class="plink">{partner_link("Deploying for a client? Run the pilot with us")}</p></div></section>')
     hold = "".join(f'<div><span class="mono n">0{i + 1}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(OWN))
     own = f'<section class="own"><div class="wrap">{label("What you hold at week 12")}<div class="own4">{hold}</div></div></section>'
     body = head + plan + own + term_faq(path) + cta("Start with ninety days.", "print-timelapse")
@@ -1818,7 +1819,7 @@ def review_page():
         f'<div class="pmast"><span>{MARK}</span><div><strong>Arab American Instruments</strong><br>{e(TAGLINE)}</div><div class="pdate mono">Device security review. {profile_date()}</div></div>'
         + rows
         + f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Next</h2>'
-        f'<p>Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot. The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>. Where the device sits between the field equipment, the link you own and Command is drawn on <a href="{u("/inside-the-control-network/")}">one page</a>. '
+        f'<p>Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot. The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>. Your team can check these answers itself with <a href="{u("/acceptance-test/")}">the disconnected restart test</a>. Where the device sits between the field equipment, the link you own and Command is drawn on <a href="{u("/inside-the-control-network/")}">one page</a>. '
         f'The software side of this review, for critical infrastructure operators, is the critical infrastructure cybersecurity page on <a href="{REVIEW_SISTER}">codeatoms.ai</a>.</p>'
         f'<p class="pcontact"><a href="{u("/build/")}">{SITE_URL}/build/</a><br><a href="mailto:{CONTACT}">{CONTACT}</a></p></div></section>'
         f'<p class="pfoot mono">Arab American Instruments is a fully owned subsidiary of CodeNinja. {SITE_URL}/</p>'
@@ -1827,6 +1828,83 @@ def review_page():
         + cta("Bring this review to your security team.", "print-timelapse")
     )
     page(path, "Edge AI device security review: ten questions answered", "The security review of an edge AI device, answered in advance: what leaves the site, where the models run, who signs updates, who holds the keys, what runs with every link down. Also a PDF.", body, "/solutions/", ld=ld_faq(path))
+
+
+# Move 11 (ep28 proposed, ep29 built, 18 Dec 2026): /acceptance-test/, the first AAI page a buyer runs rather than reads.
+# Six checks a site team carries out on its own bench or site, each written only from claims already on the site
+# (REVIEW, LINK_NOTE, OWN, the wayside scene and FAQ), with a printed Pass and Fail box and a line for the date and the
+# tester; rendered to ACCEPT_PDF at push time by routine/profile_pdf.sh. Revert: git revert the ep29 commit.
+ACCEPT_PDF = "/assets/arab-american-instruments-acceptance-test.pdf"
+ACCEPT = [
+    ("Pull every uplink.",
+     "Disconnect every link the unit has: cellular, satellite, radio and wired. Leave it running at the site or on the bench for as long as your team decides.",
+     "The unit keeps deciding on its own model. It stores what it sees on the unit. Nothing is lost.",
+     ("What happens with every link down", "/security-review/")),
+    ("Power cycle the unit with no link.",
+     "With every link still pulled, switch the unit off at the supply and on again.",
+     "The unit comes back on the model it carries and resumes deciding, with what it stored before still on the unit. It needs no outside service to start.",
+     ("Coverage off the network", "/solutions/coverage/")),
+    ("Replay the recording from the unit.",
+     "Still with no link, open what the unit recorded during checks one and two, from the unit itself.",
+     "The video and the events are on the unit, in order, and replay there. Nothing had to leave the site to be kept.",
+     ("Where the device sits, drawn", "/inside-the-control-network/")),
+    ("Restore the link you own.",
+     "Reconnect only your own link, such as your radio or your private network, and watch what arrives at Command on your servers.",
+     "The stored events forward to Command over your link. Watch your own network edge while it happens: nothing was sent anywhere else.",
+     ("What leaves the site", "/security-review/")),
+    ("Switch the device off.",
+     "Turn the unit off for good and let the site carry on its normal work.",
+     "The site runs as before. The device watches and reports beside your equipment and is never in the control path, so your own systems keep working without it.",
+     ("The device beside the track, as a scene", "/wayside/")),
+    ("Offer it an update you did not sign.",
+     "Carry in a model or firmware image that your own team has not signed with the keys you hold, and try to load it.",
+     "The unit refuses it. A unit accepts a new model only with your approval, signed with keys you keep. There is no vendor update path.",
+     ("Who holds the signing keys", "/supply-chain/")),
+]
+TERM_FAQ["/acceptance-test/"] = ("Questions about the test", [
+    ("Who runs the test, and when?", "Your own site team, on its own bench or at its own site. In a ninety day pilot it is the acceptance step of the field trial, in weeks 9 to 12, run on the pilot units before the decision at the end.", ("The ninety day pilot", "/pilot/")),
+    ("Do we need anyone from Arab American Instruments present?", "No. Every check is something your team does with the unit and its own links, and every result is something your team sees for itself. An engineer can join if you ask.", ("Request a deployment", "/build/")),
+    ("What if a check fails?", "Write it down on the sheet and send it to us with the unit's details. A unit that fails a check is not accepted, and the pilot plan is not closed until it passes.", ("The device security review", "/security-review/")),
+])
+
+
+def accept_link(text="Run the disconnected restart test yourself"):
+    return f'<a href="{u("/acceptance-test/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def ld_howto(path, name, desc, steps):
+    return {"@context": "https://schema.org", "@type": "HowTo", "name": name, "description": desc, "url": SITE_URL + path,
+            "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": f"{d} You should see: {r}"} for i, (t, d, r, _) in enumerate(steps)]}
+
+
+def accept_page():
+    path = "/acceptance-test/"
+    box = '<div class="pf"><span class="pfb">Pass</span><span class="pfb">Fail</span><span class="pfl">Date</span><span class="pfl">Tested by</span></div>'
+    rows = "".join(
+        f'<section class="psec"><div class="pnum mono">{i + 1:02d}</div><div class="pbody"><h2>{e(t)}</h2>'
+        f'<h3>What you do</h3><p>{e(d)}</p><h3>What you should see</h3><p>{e(r)}</p>{box}'
+        f'<p class="plink noprint"><a href="{u(l[1])}">{e(l[0])}</a></p></div></section>' for i, (t, d, r, l) in enumerate(ACCEPT))
+    body = (
+        f'<section class="phead"><div class="wrap">{label("Acceptance test")}<h1>The disconnected restart test for an edge AI device.</h1>'
+        f'<p class="lede">Six checks your own team runs on its bench or at its site, before a device is accepted. Each one turns a statement on this site into a line you mark pass or fail yourself. In a ninety day pilot this is the acceptance step of the field trial, weeks 9 to 12.<br><br>Built inside your perimeter. Owned outright.</p>'
+        f'<div class="actions"><a class="btn" href="{u(ACCEPT_PDF)}" download>Download the PDF</a><a class="btn ghost noprint" href="#" onclick="window.print();return false">Print the test sheet</a></div></div></section>'
+        f'<article class="profile review accept paper"><div class="wrap">'
+        f'<div class="pmast"><span>{MARK}</span><div><strong>Arab American Instruments</strong><br>{e(TAGLINE)}</div><div class="pdate mono">Acceptance test sheet. {profile_date()}</div></div>'
+        f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Before you start</h2>'
+        f'<p>Note the device name and the unit on this sheet. Run the checks in order: checks two and three need every link still pulled from check one. Mark each check pass or fail, with the date and the name of the person who ran it.</p>'
+        f'<div class="pf"><span class="pfl">Device</span><span class="pfl">Unit</span><span class="pfl">Site</span></div></div></section>'
+        + rows
+        + f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Next</h2>'
+        f'<p>The questions behind these checks are answered in words in <a href="{u("/security-review/")}">the device security review</a>, and the weeks around them are set out at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>. To run the test on a pilot batch, send the outline of the site.</p>'
+        f'<p class="pcontact"><a href="{u("/build/")}">{SITE_URL}/build/</a><br><a href="mailto:{CONTACT}">{CONTACT}</a></p></div></section>'
+        f'<p class="pfoot mono">Arab American Instruments is a fully owned subsidiary of CodeNinja. {SITE_URL}/</p>'
+        f'</div></article>'
+        f'<section class="detail"><div class="wrap"><div class="actions"><a class="btn" href="{u("/build/") + PILOT_Q}">Request a pilot</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a><a class="btn ghost" href="{u("/pilot/")}">The ninety day pilot</a></div></div></section>'
+        + term_faq(path) + cta("Run it on your own bench.", "print-timelapse")
+    )
+    desc = "The disconnected restart test for an edge AI device: six checks your team runs, from pulling every uplink to refusing an unsigned update, each marked pass or fail."
+    page(path, "The disconnected restart test for an edge AI device", desc, body, "/solutions/",
+         ld=(ld_faq(path) or []) + [ld_howto(path, "The disconnected restart test for an edge AI device", desc, ACCEPT)])
 
 
 # Move 8 (ep25 proposed, ep26 built, 15 Dec 2026): /inside-the-control-network/, the first drawn page. One inline SVG,
@@ -2013,7 +2091,7 @@ def partner_page():
     steps = (f'<section class="steps"><div class="wrap">{label("Three steps")}<ol>{st}</ol>'
              f'<p class="plink">{pilot_link("See the ninety day pilot the partner runs with us, week by week")}</p></div></section>')
     sister = (f'<section class="detail"><div class="wrap"><p class="lede">The software side, for the same firms, is the consulting partners page on <a href="{PARTNER_SISTER}">codeatoms.ai</a>. '
-              f'Before a device enters a client site, its security team can read <a href="{u("/security-review/")}">the device security review</a> and <a href="{u("/inside-the-control-network/")}">one drawing of where the device sits</a>.</p>'
+              f'Before a device enters a client site, its security team can read <a href="{u("/security-review/")}">the device security review</a> and <a href="{u("/inside-the-control-network/")}">one drawing of where the device sits</a>, and run <a href="{u("/acceptance-test/")}">the disconnected restart test</a> on the pilot units.</p>'
               f'<div class="actions"><a class="btn" href="{u("/build/") + PARTNER_Q}">Request a partner deployment</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a></div></div></section>')
     body = head + three + steps + sister + term_faq(path) + cta("Bring us the requirement. Keep the client.", "print-timelapse")
     page(path, "Edge AI deployment partners for integrators and consulting firms", "For integrators and consulting firms that deploy edge AI devices for a client: what the partner brings, what we bring, and what the client holds at handover.", body, "/about/", ld=ld_faq(path))
@@ -2047,11 +2125,11 @@ def wayside_link(text="Edge AI at the wayside for US freight railroads"):
 def wayside_page():
     path = "/wayside/"
     actions = f'<div class="actions">{pill(u("/build/") + WAYSIDE_Q, "Request a deployment", True)}{pill("#film", "Watch the film")}</div>'
-    head = film_head("desert-drone", "Deployments · Rail wayside · United States", "Edge AI at the wayside for US freight railroads.", "One scene, from a passing train to the yard.", "What sits beside the track, what it reads, and what reaches the yard, told in the order it happens. Written from Dallas for Texas and US railroads.<br><br>Built inside your perimeter. Owned outright.", actions)
+    head = film_head("rail-crossing", "Deployments · Rail wayside · United States", "Edge AI at the wayside for US freight railroads.", "One scene, from a passing train to the yard.", "What sits beside the track, what it reads, and what reaches the yard, told in the order it happens. Written from Dallas for Texas and US railroads.<br><br>Built inside your perimeter. Owned outright.", actions)
     rows = "".join(f'<li><div class="pw mono">{i + 1:02d} · {e(w)}</div><div class="pd"><h3>{e(t)}</h3><p>{e(a)}</p></div><div class="ps"><span class="mono">What stays yours</span><p>{e(b)}</p></div></li>' for i, (w, t, a, b) in enumerate(WAYSIDE))
     scene = (f'<section class="pilot paper"><div class="wrap">{label("The scene")}<h2>Five moments. One car set out in time.</h2>'
              f'<ol class="ptime">{rows}</ol>'
-             f'<div class="actions"><a class="btn" href="{u("/build/") + WAYSIDE_Q}">Request a deployment</a><a class="btn ghost" href="{u("/pilot/")}">The ninety day pilot</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div></div></section>')
+             f'<div class="actions"><a class="btn" href="{u("/build/") + WAYSIDE_Q}">Request a deployment</a><a class="btn ghost" href="{u("/pilot/")}">The ninety day pilot</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div><p class="plink">{accept_link("Test the wayside unit yourself: the disconnected restart test")}</p></div></section>')
     devs = "".join(product_card(PBY[d]) for d in ("site-camera", "solar-relay", "patrol-gateway"))
     hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices beside the track.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
     film = (f'<section class="wvid" id="film"><div class="wrap">{label("The software side, on film")}<h2>Catch an overheating bearing two detectors early.</h2>'
@@ -2193,7 +2271,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -2258,7 +2336,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

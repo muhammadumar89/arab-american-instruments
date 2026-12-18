@@ -245,5 +245,28 @@
   "judge_day": "2026-12-31",
   "outcome": "",
   "executed_in_episode": null
+ },
+ {
+  "day": "2026-12-18",
+  "episode": 29,
+  "move": "Give arabamerican.ai its first mining surface and its first page laid out along a physical route: /underground/, edge AI for US underground mines, walked from the portal to the working face in four stations (portal and charging, the haulage way, the section and its machines, the working face), each station naming the device that sits there, what it reads on the unit, and how an event travels back toward the portal hop by hop over a radio the mine owns, with one inline cross section drawing of the route",
+  "hypothesis": "Mining is the only US sector this week with two fresh CodeNinja videos and a new design, NIOSH mining machine camera guidance just landed in the domain corpus, and Umar's own US moves point at critical minerals and a US mine operator. A mine operator or integrator arriving from those videos or emails finds no mining word on arabamerican.ai. Underground is the hardest air gap there is, so it is the strongest proof of the devices' no link claim, and a page laid out along the route from portal to face answers the first question a mine engineer asks: where does each unit sit and how does an event get out.",
+  "grounded_in": [
+   "praxis_builds 16 Dec: the first US underground coal design (roof and rib control) on US origin open weights",
+   "rsi_episodes 17 Dec: a 4:56 CodeNinja Atoms video on underground coal roof falls, with no buyer intent page under it",
+   "domain_outcomes 17 Dec: hardware-design v12 adds mining machine camera guidance from NIOSH",
+   "pcs_bedrock and pcs_moves 16 to 17 Dec: US critical minerals OT security is the live US frontier; owner moves aim at a US mine operator"
+  ],
+  "why_new": "No AAI page names mining, and no page is laid out by place along a physical route: the wayside page runs by time, the control network page is a logical diagram. This is the first sector page below ground, the first cross section drawing, and the first page where the uplink is by definition absent.",
+  "first_step": "Run of 19 Dec: in build.py add UNDERGROUND = four stations (name, where it is, device, what it reads on the unit, how the event moves toward the portal, what stays yours), using only claims already on the site (LINK_NOTE none, REVIEW, OWN) and only public device names: Charging Dock and Patrol Gateway at the portal, Patrol Gateway on a haulage vehicle carrying events out, Site Camera at the section, Field Band on each crew member at the face. Add underground_page() writing /underground/ (title Edge AI for US underground mines) with a film_head from an already gated dark industrial clip (or a gated Pexels mine tunnel clip with no maker, mine name or helmet marks), the four stations as a numbered route, one inline SVG cross section (portal at left, stations along a sloping drift) with a tall phone drawing under 760px as cn_svg does, three FAQPage questions (no signal below ground, whose models, what if the unit is switched off), Request a deployment prefilling /build/ with industry Mining, links to /acceptance-test/, /security-review/ and /pilot/. Link it from /industries/, /united-states/ and /solutions/airgap/. Sitemap, llms.txt, index.md, IndexNow. No gas, roof or ground control claims, no incident, operator, mine or agency named, no defence word, no figures, no hyphens.",
+  "owner": "routine",
+  "metric": "GA4 views on /underground/ and Request a deployment starts with Mining by 1 Jan; Search Console impressions on mining queries",
+  "revert": "git revert the commit that adds /underground/",
+  "n": 12,
+  "status": "proposed",
+  "execute_day": "2026-12-19",
+  "judge_day": "2027-01-01",
+  "outcome": "",
+  "executed_in_episode": null
  }
 ]

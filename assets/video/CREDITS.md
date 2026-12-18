@@ -10,6 +10,7 @@ Every clip is from Pexels under the Pexels License (https://www.pexels.com/licen
 - `dashcam-desert.mp4`: pexels-28388451, "A car driving down a highway in the desert", by Dubang chang, https://www.pexels.com/video/28388451/
 - `desert-aerial.mp4`: pexels-10053336, "View from Air on Barren Desert", by Atif Dar, https://www.pexels.com/video/10053336/
 - `desert-drone.mp4`: pexels-7670919, "Drone Footage of a Deserted Place", by Abdullah Alnasser, https://www.pexels.com/video/7670919/
+- `rail-crossing.mp4`: pexels-33288768, "Rural Railroad Crossing on a Clear Day", by Waddle Aero, https://www.pexels.com/video/33288768/ (18 Dec 2026, /wayside/ hero; gated on a frame every two seconds and the ground band at 4K, no readable sign, plate or mark; seconds 1 to 9 with the first second crossfaded in for the loop)
 - `dish-sunset.mp4`: pexels-33885210, "Aerial View of Large Satellite Dish at Sunset", by changen chan, https://www.pexels.com/video/33885210/
 - `harbor-night.mp4`: pexels-3075999, "Drone Footage Of A Sea Harbor Operation At Night", by Tom Fisk, https://www.pexels.com/video/3075999/
 - `irrigation.mp4`: pexels-17298949, "Aerial View of Irrigation on a Farm Field", by Vi Ulloa, https://www.pexels.com/video/17298949/

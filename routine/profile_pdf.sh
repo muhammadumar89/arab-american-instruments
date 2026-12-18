@@ -2,6 +2,7 @@
 # Renders the paper pages to PDFs at push time (move 5, ep23, 12 Dec 2026; second document move 7, ep25, 14 Dec 2026):
 #   /profile/          -> assets/arab-american-instruments-profile.pdf          (hash in assets/.profile.sha)
 #   /security-review/  -> assets/arab-american-instruments-security-review.pdf  (hash in assets/.review.sha)
+#   /acceptance-test/  -> assets/arab-american-instruments-acceptance-test.pdf  (hash in assets/.accept.sha; move 11, ep29, 18 Dec 2026)
 # Called by nightly_push.sh before the gate. Builds one scratch copy with AAI_BASE set to a file address (a copy built
 # with AAI_BASE unset loads no CSS from file://, ep18), prints each page with headless Chrome, and only replaces a PDF
 # when its page HTML or site.css changed since the last render. Prints one line per document.
@@ -17,4 +18,5 @@ render() { # $1 page dir, $2 pdf, $3 sha file, $4 label
 }
 render profile assets/arab-american-instruments-profile.pdf assets/.profile.sha profile
 render security-review assets/arab-american-instruments-security-review.pdf assets/.review.sha review
+render acceptance-test assets/arab-american-instruments-acceptance-test.pdf assets/.accept.sha acceptance
 rm -rf "$S"
