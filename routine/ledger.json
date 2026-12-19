@@ -1807,6 +1807,15 @@
    "gap_records": [],
    "reward": 6,
    "summary": "Episode 29. Move 11 executed first: /acceptance-test/ live, the disconnected restart test for an edge AI device, six checks a site team runs (pull every uplink, power cycle with no link, replay from the unit, restore only your link, switch the device off, offer an unsigned update), each with what you do, what you should see, Pass and Fail boxes and date and tester lines; HowTo and FAQPage data; third PDF render; linked from security review, pilot weeks 9 to 12, airgap, wayside and deploy-with-us (9f04f7a, IndexNow 200, verified live). Design: /wayside/ hero is now a gated US rail crossing clip. Search fix: edge AI camera page gets a test question linked to the new page. Google US: brand 1, five locked terms absent from the top 30; owning pages last crawled 7 Dec. Search Console 28 days: 3 clicks, 389 impressions (was 347), 34.3 (was 35.9). Form requests measured again: 0 real in 28 days. Move 12 proposed: /underground/ for US mines. Reward 6."
+  },
+  {
+   "episode": 30,
+   "day": "2026-12-19",
+   "kind": "routine",
+   "reward": 6,
+   "summary": "Episode 30: move 12 /underground/ live (6ca5920); home Before you deploy row and mosaic hole fix (fc0b91f); GSC 3 clicks, 426 impressions, 33.4; AI citations 17 of 57; move 13 /one-event/ proposed. Full row in Engram aai_episodes a43988e6.",
+   "decisions": [],
+   "gap_records": []
   }
  ],
  "feedback": [
@@ -2375,6 +2384,23 @@
     "Stale crawl panel for cameras and sovereignty. Next run: confirm the visible inspected path first.",
     "Saturday 19 Dec citation check due with the ep28 carry. Next run: ChatGPT Sources panel, Perplexity c8 and c9 first, move 12 first."
    ]
+  },
+  {
+   "episode": 30,
+   "day": "2026-12-19",
+   "verdict": "pending",
+   "went_well": [
+    "Move 12 live and verified",
+    "AI Mode cites us on c8 and c9; Perplexity first on both",
+    "All 60 citation asks run"
+   ],
+   "not_good": [
+    "URL Inspection not run. Next run: inspect cameras and sovereignty owning pages.",
+    "Form requests not read. Next run: read the request count.",
+    "Perplexity blocked c5 c6 c7. Next Saturday: ask them first.",
+    "ChatGPT b1 adds a team table and investor line not on the site. Next run: read b1 in full and add a plain ownership sentence on About if wrong."
+   ],
+   "status": "open"
   }
  ],
  "seen": {

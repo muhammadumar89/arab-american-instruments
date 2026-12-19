@@ -10,7 +10,13 @@
    "clicks": 2,
    "impressions": 274,
    "position": 35.1,
-   "window_days": 28
+   "window_days": 28,
+   "last_fix": {
+    "commit": "fc0b91f",
+    "what": "home Before you deploy row: internal links in their own words to security review, control network, acceptance test, wayside, underground, deploy with us (0 GA4 views on each)",
+    "clicks_at_fix": 3,
+    "day": "2026-12-19"
+   }
   },
   {
    "kind": "target",
@@ -87,7 +93,13 @@
    "clicks": 0,
    "impressions": 6,
    "position": 1.8,
-   "window_days": 28
+   "window_days": 28,
+   "last_fix": {
+    "commit": "fc0b91f",
+    "what": "home Before you deploy row: internal links in their own words to security review, control network, acceptance test, wayside, underground, deploy with us (0 GA4 views on each)",
+    "clicks_at_fix": 3,
+    "day": "2026-12-19"
+   }
   },
   {
    "first_seen": "2026-11-25",
@@ -99,7 +111,13 @@
    "clicks": 3,
    "impressions": 41,
    "position": 2.0,
-   "window_days": 28
+   "window_days": 28,
+   "last_fix": {
+    "commit": "fc0b91f",
+    "what": "home Before you deploy row: internal links in their own words to security review, control network, acceptance test, wayside, underground, deploy with us (0 GA4 views on each)",
+    "clicks_at_fix": 3,
+    "day": "2026-12-19"
+   }
   },
   {
    "first_seen": "2026-11-24",

@@ -371,6 +371,18 @@
    "revert": "change film_head rail-crossing back to desert-drone in wayside_page()",
    "episode": 29,
    "day": "2026-12-18"
+  },
+  {
+   "page": "/",
+   "width": "1440",
+   "what": "Charging Dock tile added to the home hardware mosaic; Command spans the row under 1000px",
+   "why": "an empty black cell sat beside Command at 1440 and the Charging Dock had no tile",
+   "before": "raw/shots/2026-12-19/home-1440-full.png",
+   "after": "raw/shots/2026-12-19/home-1440-after.png",
+   "commit": "fc0b91f",
+   "revert": "git revert fc0b91f (or drop charging-dock from mosaic() order and the two ep30 .tile.cmd lines in site.css)",
+   "episode": 30,
+   "day": "2026-12-19"
   }
  ]
 }
