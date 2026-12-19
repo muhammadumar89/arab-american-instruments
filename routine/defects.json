@@ -358,5 +358,14 @@
   "state": "fixed",
   "day": "2026-12-18",
   "note": "hero is a gated US rail crossing clip, 9f04f7a; raw/shots/2026-12-18/wayside-before-after-1440.png"
+ },
+ {
+  "id": "mosaic-hole",
+  "page": "",
+  "defect": "home hardware mosaic at 1440 left an empty black cell beside Command and the Charging Dock had no tile; Charging Dock tile added and Command spans the row under 1000px; raw/shots/2026-12-19/mosaic-before-after-1440.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-19",
+  "note": "home hardware mosaic at 1440 left an empty black cell beside Command and the Charging Dock had no tile; Charging Dock tile added and Command spans the row under 1000px; raw/shots/2026-12-19/mosaic-before-after-1440.png"
  }
 ]

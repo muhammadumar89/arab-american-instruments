@@ -263,9 +263,32 @@
   "metric": "GA4 views on /underground/ and Request a deployment starts with Mining by 1 Jan; Search Console impressions on mining queries",
   "revert": "git revert the commit that adds /underground/",
   "n": 12,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-19",
   "judge_day": "2027-01-01",
+  "outcome": "/underground/ live: four stations portal to face, drawn cross section wide and tall, FAQPage, Request a deployment prefilling Underground mining, linked from /industries/, /united-states/, /solutions/airgap/; 6ca5920; revert git revert 6ca5920",
+  "executed_in_episode": 30
+ },
+ {
+  "day": "2026-12-19",
+  "episode": 30,
+  "move": "Publish the first specimen on arabamerican.ai: /one-event/, one edge AI event laid out field by field, a container truck arriving at a US terminal gate as a Site Camera sees it, showing what the event record carries (time, place, device, what the model saw, which model version, a short clip reference), who holds each field, and what is never in it (the video, the keys)",
+  "hypothesis": "US port terminals are the sharpest live US thesis this week (memory over model), five LA and Long Beach terminals got a CodeNinja email on 18 Dec and an intermodal terminal founder lands in January. A terminal or security engineer clicking through wants to see exactly what leaves the gate camera. No AAI page shows the payload itself; a field by field specimen answers that in one screen and makes the events and short clips claim checkable.",
+  "grounded_in": [
+   "pcs_bedrock 18 Dec: ports are the sharpest US operator thesis, memory over model; Umar sent Swap the model, keep the memory of every shift to LA and Long Beach terminal operators",
+   "video_campaigns 18 Dec: the same design sent to five LA and Long Beach terminal operators",
+   "rg_connection_followups 19 Dec: an intermodal terminal modernisation founder connected, touch planned 4 to 5 Jan",
+   "adi_routine_runs 19 Dec: maritime ports defence lanes 9 of 9, US port rules and cases deepened"
+  ],
+  "why_new": "Every AAI page so far describes; none shows a specimen of what a device actually emits. First data form page, first port terminal surface, and the first place the memory over model idea is shown on the record (the model version is a field; swapping the model keeps the history).",
+  "first_step": "Run of 20 Dec: in build.py add EVENT = rows (field, example value, what it is for, who holds it) for one gate event: when (a timestamp), where (Gate 3, inbound lane, written generic), device (Site Camera), what the model saw (a truck and a container at the gate, plain words), model (the open weight vision model and its version, hosted by you), clip (a short clip reference kept where you send it), sent to (Command on your own servers); and NEVER = the video, the keys, anything to a public network unless you place one uplink. Add one_event_page() at /one-event/ (title What an edge AI camera sends: one event, field by field), film_head harbor-night, the specimen as a two column monospace record beside a plain words table, a paragraph that swapping the model keeps every earlier record because the model version is a field, three FAQPage questions (can we read the raw record, what if we change the model, where is the video), Request a deployment prefilling Ports, links to /security-review/, /inside-the-control-network/, /acceptance-test/. Link from /products/cameras/ (below the first screen), the Ports and supply chain industry page and the home Before you deploy row. Sitemap, llms.txt, index.md, IndexNow. No terminal, operator, port, person or figure named; no hyphens; values are illustrative and say so.",
+  "owner": "routine",
+  "metric": "GA4 views on /one-event/ and Request a deployment starts with Ports by 2 Jan; Search Console impressions on what an edge AI camera sends type queries",
+  "revert": "git revert the commit that adds /one-event/",
+  "n": 13,
+  "status": "proposed",
+  "execute_day": "2026-12-20",
+  "judge_day": "2027-01-02",
   "outcome": "",
   "executed_in_episode": null
  }

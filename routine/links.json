@@ -304,6 +304,32 @@
    "github_repos": [],
    "internal_links": 790,
    "note": "unchanged; Bing Backlinks read on Saturdays"
+  },
+  {
+   "day": "2026-12-19",
+   "gsc": {
+    "external_links": 5,
+    "sites": [
+     {
+      "domain": "novumsignals.com",
+      "links": 2
+     },
+     {
+      "domain": "saudistack.ai",
+      "links": 2
+     },
+     {
+      "domain": "linkedin.com",
+      "links": 1
+     }
+    ]
+   },
+   "bing": null,
+   "github_mentions": 0,
+   "github_repos": [],
+   "internal_links": 879,
+   "earned_referring_domains": 1,
+   "note": "external 2 to 5: saudistack.ai is our sister Stack site and linkedin.com our own profile, so earned stays 1 (novumsignals.com, a startup directory); Bing Backlinks not read this Saturday"
   }
  ]
 }

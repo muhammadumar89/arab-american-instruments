@@ -1297,7 +1297,7 @@ def pillars():
 
 
 def mosaic():
-    order = [("fleet-vision-unit", "wide"), ("field-band", "tall"), ("vehicle-interface-module", ""), ("solar-relay", ""), ("site-camera", ""), ("patrol-gateway", ""), ("guide-hub", "")]
+    order = [("fleet-vision-unit", "wide"), ("field-band", "tall"), ("vehicle-interface-module", ""), ("solar-relay", ""), ("site-camera", ""), ("patrol-gateway", ""), ("guide-hub", ""), ("charging-dock", "")]
     tiles = ""
     for slug, cls in order:
         p = PBY[slug]
@@ -1308,7 +1308,7 @@ def mosaic():
         if slug in ("fleet-vision-unit", "field-band"):
             media = f'<img src="{u("/assets/video/" + p["film"] + ".jpg")}" alt="" loading="lazy">{video_tag(p["film"])}'
         tiles += f'<a class="tile {cls}" href="{dev_url(p)}">{media}<div class="tt"><span class="cat">{e(CBY[CAT_OF[slug]]["name"])}</span><span class="name">{e(p["name"])}</span><span class="tag">{e(TAGLINES[slug])}</span></div></a>'
-    cmd = f'<a class="tile wide" href="{u("/products/command/")}"><img src="{u("/assets/video/net-cables.jpg")}" alt="" loading="lazy">{video_tag("net-cables")}<div class="tt"><span class="cat">Platform</span><span class="name">Command</span><span class="tag">The whole operation, inside your perimeter.</span></div></a>'
+    cmd = f'<a class="tile wide cmd" href="{u("/products/command/")}"><img src="{u("/assets/video/net-cables.jpg")}" alt="" loading="lazy">{video_tag("net-cables")}<div class="tt"><span class="cat">Platform</span><span class="name">Command</span><span class="tag">The whole operation, inside your perimeter.</span></div></a>'
     return f'<section class="sec" style="border-top:0;padding-bottom:0"><div class="wrap"><div class="head">{label("Hardware")}<h2>Every device built inside your perimeter. Every one of them yours.</h2><div class="actions"><a class="btn ghost" href="{u("/hardware/choose/")}">Which device fits?</a><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div></div></div></section><section class="mosaic">{tiles}{cmd}</section>'
 
 
@@ -1325,6 +1325,15 @@ TERM_LINKS = [("Sovereign AI hardware", "/hardware/"), ("Edge AI devices", "/pro
 def term_links():
     """Internal links in the locked terms' own words (routine/locked.json), below the first screen of home and platform."""
     return '<section class="jump"><div class="wrap"><span class="mono">Explore</span><div class="jumps">' + "".join(f'<a href="{u(h)}">{e(t)} <i>&rarr;</i></a>' for t, h in TERM_LINKS) + "</div></div></section>"
+
+
+# ep30 (19 Dec 2026): GA4 28 days showed 0 views on the deep pages built by moves 7 to 12; the home page carries 85 of
+# 100 views, so a second jump row under Explore links them in their own words. Revert: delete DEEP_LINKS and deep_links().
+DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("Deploy with us", "/deploy-with-us/")]
+
+
+def deep_links():
+    return '<section class="jump deep"><div class="wrap"><span class="mono">Before you deploy</span><div class="jumps">' + "".join(f'<a href="{u(h)}">{e(t)} <i>&rarr;</i></a>' for t, h in DEEP_LINKS) + "</div></div></section>"
 
 
 def cta(title="Tell us what you need to sense, send or control.", film_slug="print-timelapse"):
@@ -1364,7 +1373,7 @@ def home():
     notes = "".join(note_card(n) for n in NOTES)
     lab = f'<section class="cards"><div class="wrap"><div class="head">{label("Design Lab")}<h2>We publish what we learn.</h2><a class="btn ghost" href="{u("/lab/")}">All notes</a></div><div class="grid3">{notes}</div></div></section>'
     hq = f'<section class="hq"><div class="wrap">{label("Headquarters")}<div class="grid2 even">{panel_video("riyadh-day", "Riyadh, Saudi Arabia. Design, customer engineering and field trials for the Gulf.")}{panel_video("dallas-sunset", "Dallas, Texas. Design, partners and supply for the United States.")}</div></div></section>'
-    body = hero + pillars() + mosaic() + platform_block() + term_links() + why + own_strip() + solsec + ind + lab + hq + cta()
+    body = hero + pillars() + mosaic() + platform_block() + term_links() + deep_links() + why + own_strip() + solsec + ind + lab + hq + cta()
     page("/", "Arab American Instruments", "Arab American Instruments designs low power edge devices that run vision and language models on the device, for sovereign and air gapped operations. Riyadh and Dallas. You own the design and the supply chain.", body, "", [ld_org(), {"@context": "https://schema.org", "@type": "WebSite", "name": "Arab American Instruments", "url": SITE_URL + "/", "publisher": {"@id": ORG_ID}}])
 
 

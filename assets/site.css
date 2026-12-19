@@ -541,3 +541,7 @@ main [id]{scroll-margin-top:84px}
 .accept .pfb::before{content:"";width:20px;height:20px;border:1.5px solid currentColor;border-radius:3px}
 .accept .pfl{flex:1 1 150px;min-width:130px;font-size:13px;color:var(--pmute);border-bottom:1px solid currentColor;padding-bottom:22px}
 @media print{.accept .psec{break-inside:avoid}.accept .psec h3{font-size:10.5px;margin-top:8px}.accept .pf{margin-top:10px}.accept .pfl{padding-bottom:16px}.noprint{display:none}}
+.jump+.jump.deep{margin-top:0;border-top:0;padding-top:4px}
+/* ep30: Charging Dock fills the empty cell beside Command; under 1000px Command spans the row so nine tiles leave no hole */
+@media(max-width:1000px){.mosaic .tile.cmd{grid-column:span 2}}
+@media(max-width:560px){.mosaic .tile.cmd{grid-column:span 1}}
