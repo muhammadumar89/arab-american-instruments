@@ -362,7 +362,7 @@ COUNTRY_PAGES = {
             "The keys that sign every update, held by your own team",
             "The design, the parts list and the firmware, handed over at the end of the build",
         ],
-        "links": [("Sovereign edge AI", "/solutions/sovereignty/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Edge AI at the wayside for freight railroads", "/wayside/")],
+        "links": [("Sovereign edge AI", "/solutions/sovereignty/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Edge AI at the wayside for freight railroads", "/wayside/"), ("Edge AI for underground mines", "/underground/")],
         "sister": ("See the register of American open weight models", "https://americanstack.ai/american-open-weight-models/"),
         "devices_h": "The devices asked for most in the United States.",
         "stays_label": "What stays inside your perimeter",
@@ -1485,7 +1485,7 @@ def solution_page(s):
     body = (
         head
         + term_qa(f"/solutions/{s['slug']}/")
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if s["slug"] == "airgap" else ""}{pill(u("/wayside/"), "One site as a scene: rail wayside") if s["slug"] == "airgap" else ""}{pill(u("/acceptance-test/"), "The disconnected restart test") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What you get")}<ul class="points">{pts}</ul></div><aside>{label("How it stays yours")}<p>The models run on the device. Events and clips go only where you send them. Command runs on your servers. The design files, the bill of materials and the keys are handed over at the end of the build.</p>{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/lab/what-is-air-gapped-ai/"), "What is air gapped AI?") if s["slug"] == "airgap" else ""}{pill(u("/security-review/"), "The device security review") if s["slug"] in ("security", "airgap", "sovereignty") else ""}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if s["slug"] == "airgap" else ""}{pill(u("/wayside/"), "One site as a scene: rail wayside") if s["slug"] == "airgap" else ""}{pill(u("/acceptance-test/"), "The disconnected restart test") if s["slug"] == "airgap" else ""}{pill(u("/underground/"), "No signal at all: underground mines") if s["slug"] == "airgap" else ""}</aside></div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Industries")}<h2>Where it runs.</h2></div><div class="grid3">{inds}</div></div></section>'
         + term_cmp(f"/solutions/{s['slug']}/")
@@ -1503,7 +1503,7 @@ def industries():
         if n in IND_PAGES:
             links = f'<a href="{ind_url(n)}">{e(IND_PAGES[n]["seo"])} <i>&rarr;</i></a>' + links
         rows += f'<div id="{slugify(n)}">' + split(f"0{i + 1}", e(n), e(d), panel_video(f), links, side="right" if i % 2 == 0 else "left", cls="line") + "</div>"
-    page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + f'<section class="detail"><div class="wrap"><p class="plink">One site told as a scene: {wayside_link()}</p></div></section>' + cta(), "/solutions/")
+    page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + f'<section class="detail"><div class="wrap"><p class="plink">One site told as a scene: {wayside_link()}</p><p class="plink">One mine walked from portal to face: {underground_link()}</p></div></section>' + cta(), "/solutions/")
 
     for n, f, d, ps in INDUSTRIES:
         if n in IND_PAGES:
@@ -2144,6 +2144,110 @@ def wayside_page():
     page(path, "Edge AI at the wayside for US freight railroads", "Edge AI at the wayside for US freight railroads: one trackside scene from a passing train to the yard, on devices and models the railroad owns.", body + script, "/solutions/", ld=ld_faq(path))
 
 
+# Move 12 (ep29 proposed, ep30 built, 19 Dec 2026): /underground/, the first mining surface and the first page laid out
+# along a physical route, portal to working face, with one cross section drawn by ug_svg(). Every claim is already on the
+# site (LINK_NOTE none, REVIEW, OWN); public device names only. Revert: git revert the ep30 commit.
+UNDERGROUND_Q = "?industry=mining"
+UNDERGROUND = [
+    ("At the portal", "Portal and charging", "Charging Dock, Patrol Gateway",
+     "Field Bands and Guide Hubs dock here at the end of a shift. The Patrol Gateway at the portal is where events from below ground meet the link you own to Command on your own servers.",
+     "Records come off the unit only into Command, inside your perimeter."),
+    ("Along the drift", "The haulage way", "Patrol Gateway",
+     "A Patrol Gateway rides a haulage vehicle. It collects events from the stations it passes and carries them out toward the portal, hop by hop, over a radio the mine owns.",
+     "No public carrier below ground, and none above unless you place one uplink."),
+    ("At the section", "The section and its machines", "Site Camera",
+     "A Site Camera watches the section where the machines work. The vision model reads the video on the unit, where it is captured, and keeps working with every link down.",
+     "The video stays on the unit. Only events and short clips move."),
+    ("At the face", "The working face", "Field Band",
+     "Each crew member at the face wears a Field Band. It keeps its records on the unit and hands them on when the crew passes a gateway on the way out.",
+     "Nothing is lost when there is no signal, and nothing is sent elsewhere."),
+]
+TERM_FAQ["/underground/"] = ("Questions from mine operators", [
+    ("What if there is no signal below ground?",
+     "Each device keeps its records on the unit and keeps deciding with the model it carries. A Patrol Gateway carries events toward the portal over a radio the mine owns. Nothing is lost and nothing is sent elsewhere.",
+     ("Air gapped operations", "/solutions/airgap/")),
+    ("Whose models run on the units?",
+     "Open weight models that the mine hosts on its own servers. For buyers whose rules require it, every model on every device is a US origin open weight model.",
+     ("Edge AI devices in the United States", "/united-states/")),
+    ("What happens if a unit is switched off?",
+     "The mine runs as before. The devices watch and report, and nothing in the machines or the mine's own systems depends on them.",
+     ("Run the disconnected restart test", "/acceptance-test/")),
+])
+
+
+def ug_svg(tall=False):
+    t = "t" if tall else "w"
+    head = (f'<marker id="ugh{t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+            '<path d="M0 0L10 5L0 10z" class="cnhead"/></marker>')
+    mk = f"url(#ugh{t})"
+    s = []
+    if not tall:
+        W = 1200
+        c = lambda x: 150 + (x - 80) * 0.2
+        s.append('<line x1="-10" y1="40" x2="1210" y2="40" class="cnline"/>')
+        s.append('<text x="1200" y="30" class="cnlab" text-anchor="end">SURFACE</text>')
+        s.append(f'<path d="M105 40 V{c(105) - 25} L1160 {c(1160) - 25}" class="cnper"/>')
+        s.append(f'<path d="M55 40 V{c(55) + 25} L1160 {c(1160) + 25}" class="cnper"/>')
+        xs = [170, 480, 790, 1090]
+        for i, x in enumerate(xs):
+            st, y = UNDERGROUND[i], c(xs[i])
+            s.append(f'<circle cx="{x}" cy="{y}" r="9" class="cnbox"/>')
+            s.append(_cn_text(x, y + 4, [str(i + 1)], "cnlab"))
+            s.append(_cn_text(x, y - 80, [st[1]], "cnt"))
+            s.append(_cn_text(x, y - 58, _wrap(st[2], 24), "cns"))
+        for i in range(3):
+            x1, x2 = xs[i + 1] - 30, xs[i] + 30
+            s.append(f'<line x1="{x1}" y1="{c(x1) + 50}" x2="{x2}" y2="{c(x2) + 50}" class="cnline back" marker-end="{mk}"/>')
+            mx = (x1 + x2) / 2
+            s.append(_cn_text(mx, c(mx) + 84, _wrap("Events, hop by hop, over a radio the mine owns", 26), "cna sm", lh=15))
+        s.append(f'<line x1="80" y1="{c(80)}" x2="80" y2="6" class="cnline dash" marker-end="{mk}"/>')
+        s.append(_cn_text(94, 22, ["To Command on your own servers"], "cna", "start"))
+        s.append(f'<text x="1200" y="{c(1160) + 100}" class="cnlab" text-anchor="end">THE DRIFT, PORTAL TO FACE</text>')
+        vb = f"-20 0 {W + 40} 480"
+    else:
+        W = 340
+        ys = [70, 250, 430, 610]
+        s.append('<line x1="0" y1="30" x2="340" y2="30" class="cnline"/>')
+        s.append('<text x="0" y="20" class="cnlab">SURFACE</text>')
+        s.append('<path d="M20 30 V700 M68 30 V700" class="cnper"/>')
+        for i, y in enumerate(ys):
+            st = UNDERGROUND[i]
+            s.append(f'<circle cx="44" cy="{y}" r="9" class="cnbox"/>')
+            s.append(_cn_text(44, y + 5, [str(i + 1)], "cnlab"))
+            s.append(_cn_text(88, y, [st[1]], "cnt", "start"))
+            s.append(_cn_text(88, y + 24, _wrap(st[2], 26), "cns", "start"))
+        for i in range(3):
+            y1, y2 = ys[i + 1] - 20, ys[i] + 60
+            s.append(f'<line x1="44" y1="{y1}" x2="44" y2="{y2}" class="cnline back" marker-end="{mk}"/>')
+            s.append(_cn_text(88, (y1 + y2) / 2 - 4, _wrap("Events move out, hop by hop, over a radio the mine owns", 28), "cna", "start", lh=16))
+        s.append(f'<text x="330" y="720" class="cnlab" text-anchor="end">PORTAL AT TOP, FACE BELOW</text>')
+        vb = f"-10 0 {W + 20} 740"
+    cls = "cn tall" if tall else "cn wide"
+    return (f'<svg class="{cls}" viewBox="{vb}" role="img" aria-labelledby="ugt{t}" preserveAspectRatio="xMidYMin meet">'
+            f'<title id="ugt{t}">A cross section of an underground mine from the portal to the working face, with the device at each station</title><defs>{head}</defs>' + "".join(s) + "</svg>")
+
+
+def underground_link(text="Edge AI for US underground mines"):
+    return f'<a href="{u("/underground/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def underground_page():
+    path = "/underground/"
+    actions = f'<div class="actions">{pill(u("/build/") + UNDERGROUND_Q, "Request a deployment", True)}{pill("#route", "Walk the route")}</div>'
+    head = film_head("radio-site", "Deployments · Underground mining · United States", "Edge AI for US underground mines.", "Walked from the portal to the working face.", "Where each unit sits, what it reads on the unit, and how an event gets out of a mine with no signal, told station by station. Written from Dallas for US mine operators.<br><br>Built inside your perimeter. Owned outright.", actions)
+    rows = "".join(f'<li><div class="pw mono">{i + 1:02d} · {e(w)}</div><div class="pd"><h3>{e(t)}</h3><p><b>{e(d)}.</b> {e(a)}</p></div><div class="ps"><span class="mono">What stays yours</span><p>{e(b)}</p></div></li>' for i, (w, t, d, a, b) in enumerate(UNDERGROUND))
+    route = (f'<section class="pilot paper" id="route"><div class="wrap">{label("The route")}<h2>Four stations. One way out.</h2>'
+             f'<ol class="ptime">{rows}</ol></div></section>')
+    fig = (f'<section class="paper cnfig"><div class="wrap">{label("The cross section")}<figure>{ug_svg()}{ug_svg(True)}'
+           f'<figcaption class="mono">Read from the portal down. Events travel back up the drift toward the portal; the video never does.</figcaption></figure>'
+           f'<div class="actions"><a class="btn" href="{u("/build/") + UNDERGROUND_Q}">Request a deployment</a><a class="btn ghost" href="{u("/pilot/")}">The ninety day pilot</a><a class="btn ghost" href="{u("/security-review/")}">Security review</a></div>'
+           f'<p class="plink">{accept_link("Test each unit yourself: the disconnected restart test")}</p></div></section>')
+    devs = "".join(product_card(PBY[d]) for d in ("charging-dock", "patrol-gateway", "site-camera", "field-band"))
+    hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices along the drift.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4 devs">{devs}</div></div></section>'
+    body = head + route + fig + hw + own_strip() + term_faq(path) + cta("Start with one section of one mine.", "print-timelapse")
+    page(path, "Edge AI for US underground mines", "Edge AI for US underground mines: four stations from the portal to the working face, on devices and models the mine owns, with no signal needed below ground.", body, "/solutions/", ld=ld_faq(path))
+
+
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
 # devices that fit and open the request form with the answers already in it. Revert: git revert the ep22 commit.
 CHOOSE = [
@@ -2240,7 +2344,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email. Meanwhile, <a href="{u(PROFILE_PDF)}" download>our company profile</a> is yours to send on.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{if(/industry=rail/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Rail wayside: ';if(window.gtag)gtag('event','wayside_request_open');}}}})();(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{if(/industry=mining/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Underground mining: ';if(window.gtag)gtag('event','mining_request_open');}}}})();(function(){{if(/industry=rail/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Rail wayside: ';if(window.gtag)gtag('event','wayside_request_open');}}}})();(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request an edge AI deployment: say what must be sensed, sent or controlled, and an engineer replies with questions, a deployment outline and a pilot plan.", head + form, "")
 
@@ -2271,7 +2375,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -2336,7 +2440,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()
