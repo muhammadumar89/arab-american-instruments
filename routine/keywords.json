@@ -103,15 +103,15 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "page",
    "term": "/",
    "page": "/",
    "clicks": 3,
-   "impressions": 41,
+   "impressions": 42,
    "position": 2.0,
-   "window_days": 28,
+   "window_days": 90,
    "last_fix": {
     "commit": "fc0b91f",
     "what": "home Before you deploy row: internal links in their own words to security review, control network, acceptance test, wayside, underground, deploy with us (0 GA4 views on each)",
@@ -157,15 +157,15 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "page",
    "term": "/about/",
    "page": "/about/",
    "clicks": 0,
-   "impressions": 46,
-   "position": 20.3,
-   "window_days": 28
+   "impressions": 47,
+   "position": 20.0,
+   "window_days": 90
   },
   {
    "first_seen": "2026-11-24",
@@ -211,15 +211,15 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "page",
    "term": "/products/cameras/",
    "page": "/products/cameras/",
    "clicks": 0,
-   "impressions": 30,
-   "position": 59.3,
-   "window_days": 28
+   "impressions": 32,
+   "position": 58.0,
+   "window_days": 90
   },
   {
    "first_seen": "2026-11-24",
@@ -247,15 +247,15 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "query",
    "term": "arabic equipment for remote workers",
    "page": "/products/workforce/",
    "clicks": 0,
-   "impressions": 59,
+   "impressions": 63,
    "position": 5.8,
-   "window_days": 28,
+   "window_days": 90,
    "last_fix": {
     "commit": "c6f7282",
     "what": "FAQ section headed Questions about equipment for remote workers, three answers in the searcher words (query arabic equipment for remote workers at position 8)",
@@ -289,15 +289,15 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "page",
    "term": "/products/workforce/",
    "page": "/products/workforce/",
    "clicks": 0,
-   "impressions": 80,
-   "position": 7.1,
-   "window_days": 28,
+   "impressions": 86,
+   "position": 6.9,
+   "window_days": 90,
    "last_fix": {
     "commit": "c6f7282",
     "what": "FAQ section headed Questions about equipment for remote workers, three answers in the searcher words (query arabic equipment for remote workers at position 8)",
@@ -385,14 +385,14 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "query",
    "term": "air gapped ai",
    "clicks": 0,
    "impressions": 8,
    "position": 86.8,
-   "window_days": 28,
+   "window_days": 90,
    "page": "",
    "last_fix": {
     "day": "2026-12-04",
@@ -427,15 +427,15 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "page",
    "term": "/hardware/vehicle-interface-module/",
    "page": "/hardware/vehicle-interface-module/",
    "clicks": 0,
-   "impressions": 58,
-   "position": 42.6,
-   "window_days": 28
+   "impressions": 62,
+   "position": 42.0,
+   "window_days": 90
   },
   {
    "first_seen": "2026-11-28",
@@ -535,20 +535,20 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "page",
    "term": "/hardware/patrol-gateway/",
    "page": "/hardware/patrol-gateway/",
    "clicks": 0,
-   "impressions": 39,
-   "position": 5.8,
-   "window_days": 28,
+   "impressions": 41,
+   "position": 5.7,
+   "window_days": 90,
    "last_fix": {
-    "commit": "fdda31f",
-    "what": "Where it is used section (three settings); Search Console hides its queries",
+    "commit": "353cf01",
+    "what": "questions block in searcher words with FAQPage data: vehicle mesh gateway, search mode, beyond cellular cover",
     "clicks_at_fix": 0,
-    "day": "2026-12-05"
+    "day": "2026-12-20"
    }
   },
   {
@@ -631,7 +631,7 @@
   },
   {
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
    "status": "open",
    "kind": "query",
    "term": "edge ai camera",
@@ -639,7 +639,7 @@
    "clicks": 0,
    "impressions": 7,
    "position": 45.7,
-   "window_days": 28,
+   "window_days": 90,
    "last_fix": {
     "commit": "9f04f7a",
     "what": "FAQ question How do we test an edge AI camera before we accept it, linked to /acceptance-test/; title, H1 and first screen untouched; page 1 leaders are spec sheets with no acceptance step",
@@ -4245,6 +4245,117 @@
     "preply.com",
     "kennedy-center.org",
     "arabinstruments.com"
+   ],
+   "page": "/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-20",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "amd.com",
+    "cisco.com",
+    "redhat.com",
+    "hpe.com",
+    "palantir.com",
+    "mirantis.com",
+    "premai.io",
+    "newsroom.arm.com",
+    "reddit.com",
+    "dryade.ai"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-20",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "nvidia.com",
+    "ibm.com",
+    "cisco.com",
+    "docs.edgeimpulse.com",
+    "redhat.com",
+    "arm.com",
+    "splunk.com",
+    "aimultiple.com",
+    "reddit.com",
+    "aws.amazon.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-20",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "min.io",
+    "iternal.ai",
+    "h2o.ai",
+    "youtube.com",
+    "cohere.com",
+    "reddit.com",
+    "ibl.ai",
+    "hpe.com",
+    "go.ai",
+    "dspace.mit.edu"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-20",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "camthink.ai",
+    "i-pro.com",
+    "everfocus.com",
+    "cediaexpo.com",
+    "st.com",
+    "hailo.ai",
+    "reddit.com",
+    "securityinfowatch.com",
+    "arcisai.io"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-20",
+   "term": "sovereign edge AI",
+   "google_position": null,
+   "top10": [
+    "nutanix.com",
+    "forecr.io",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "redhat.com",
+    "mckinsey.com",
+    "cisco.com",
+    "spectrocloud.com",
+    "cset.georgetown.edu",
+    "reddit.com"
+   ],
+   "page": "/solutions/sovereignty/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-20",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai"
    ],
    "page": "/",
    "gsc_impressions": null,

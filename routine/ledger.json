@@ -1816,6 +1816,36 @@
    "summary": "Episode 30: move 12 /underground/ live (6ca5920); home Before you deploy row and mosaic hole fix (fc0b91f); GSC 3 clicks, 426 impressions, 33.4; AI citations 17 of 57; move 13 /one-event/ proposed. Full row in Engram aai_episodes a43988e6.",
    "decisions": [],
    "gap_records": []
+  },
+  {
+   "episode": 31,
+   "day": "2026-12-20",
+   "run_id": "aai-site-daily 2026-12-20",
+   "kind": "routine",
+   "channels": {
+    "google": {
+     "Arab American Instruments": 1,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null
+    },
+    "gsc": {
+     "clicks": 3,
+     "impressions": 451,
+     "position": 32.9,
+     "window": "console default (3 months), data to 16 Dec"
+    },
+    "inbound": "0 real requests in 28 days (Lambda logs)",
+    "move_executed": "13: /one-event/, 102efe3",
+    "move_proposed": "14: /tender-questions/"
+   },
+   "defects": [
+    "grid3-two-cards fixed 6f7ac00"
+   ],
+   "reward": 6,
+   "summary": "Move 13 /one-event/ live; Patrol Gateway questions block; two card grids split at 1440; move 14 proposed."
   }
  ],
  "feedback": [
@@ -2401,6 +2431,22 @@
     "ChatGPT b1 adds a team table and investor line not on the site. Next run: read b1 in full and add a plain ownership sentence on About if wrong."
    ],
    "status": "open"
+  },
+  {
+   "episode": 31,
+   "day": "2026-12-20",
+   "verdict": "pending",
+   "went_well": [
+    "Move 13 live: /one-event/",
+    "Last crawl confirmed on cameras and sovereignty",
+    "Form requests measured: 0 real"
+   ],
+   "not_good": [
+    "Search Console window was the 3 month default. Next run: click 28 days and record the window.",
+    "Search Console Links not read. Next run: read them.",
+    "Perplexity c5 to c7 unasked. Next Saturday: ask them first."
+   ],
+   "status": "open"
   }
  ],
  "seen": {
@@ -2449,7 +2495,9 @@
   "/lab/edge-ai-security-what-leaves-the-device/": "2026-12-17",
   "/security-review/": "2026-12-17",
   "/acceptance-test/": "2026-12-18",
-  "/wayside/": "2026-12-18"
+  "/wayside/": "2026-12-18",
+  "/one-event/": "2026-12-20",
+  "/underground/": "2026-12-20"
  },
  "backlog": {
   "gsc-bing": {

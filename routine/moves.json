@@ -286,9 +286,32 @@
   "metric": "GA4 views on /one-event/ and Request a deployment starts with Ports by 2 Jan; Search Console impressions on what an edge AI camera sends type queries",
   "revert": "git revert the commit that adds /one-event/",
   "n": 13,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-20",
   "judge_day": "2027-01-02",
+  "outcome": "/one-event/ live: specimen record and table, never in the record, memory over model, 3 FAQPage questions, ports prefill; linked from home, /industries/ ports row, /products/cameras/; 102efe3; revert git revert 102efe3",
+  "executed_in_episode": 31
+ },
+ {
+  "day": "2026-12-20",
+  "episode": 31,
+  "move": "Give arabamerican.ai its first page a buyer copies into their own document: /tender-questions/, twelve questions a US water or electric utility can paste into a tender for edge AI devices, each with what a good answer looks like and where AAI answers it, a Copy all button and a plain text download",
+  "hypothesis": "US utilities are the next live lane: a utility VP of distribution engineering lands in January and air gapped water utility sends go out 23 Dec, with a new sourced US drinking water rank behind them. A utility engineer who clicks through has to write a procurement document, not read a brochure; a question set they can paste makes AAI the author of the tender they issue.",
+  "grounded_in": [
+   "rg_connection_followups 19 Dec: a US utility VP of distribution engineering connected, touch 4 to 5 Jan",
+   "video_campaigns 17 Dec plan: air gapped water utilities send on 23 Dec",
+   "domain_outcomes 18 Dec: water-wastewater v2 adds the first US drinking water distribution rank (EPA toolbox)",
+   "counterbalance_linkedin_posts 17 Dec: Kentucky utility cyber post links a codeatoms.ai water page"
+  ],
+  "why_new": "Every AAI page so far is read or run on our site; none is text the buyer takes away into their own procurement document. First copy and download artifact, first page written for the person who drafts the tender.",
+  "first_step": "Run of 21 Dec: in build.py add TENDER = 12 rows (question, what a good answer looks like, where we answer it as a site path) grouped Ownership (who holds the keys, the design files, the bill of materials), Operation without a network (what runs with every link down, disconnected restart test), Data (what leaves the device, where records live, model version on every record), Models (open weights, US origin on request, who updates them), Acceptance (pilot, security review). Add tender_page() at /tender-questions/ titled Edge AI devices: questions to put in your tender, film_head substation, the questions as a numbered paper list with answers beside, a Copy all button (navigator.clipboard, gtag tender_copy) and a .txt written by build.py at /tender-questions/questions.txt with no answers, only questions. Three FAQPage questions. Request a deployment prefilling Utilities. Link from /industries/utilities-and-grid/, /security-review/ and the home Before you deploy row. Sitemap, llms, index.md, IndexNow. Vendor neutral wording in the questions, no competitor, customer, utility or person named, no figures, no hyphens.",
+  "owner": "routine",
+  "metric": "GA4 views and tender_copy events on /tender-questions/ and Utilities request starts by 3 Jan; Search Console impressions on edge AI tender or RFP queries",
+  "revert": "git revert the commit that adds /tender-questions/",
+  "execute_day": "2026-12-21",
+  "judge_day": "2027-01-03",
+  "status": "proposed",
+  "n": 14,
   "outcome": "",
   "executed_in_episode": null
  }

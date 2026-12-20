@@ -367,5 +367,14 @@
   "state": "fixed",
   "day": "2026-12-19",
   "note": "home hardware mosaic at 1440 left an empty black cell beside Command and the Charging Dock had no tile; Charging Dock tile added and Command spans the row under 1000px; raw/shots/2026-12-19/mosaic-before-after-1440.png"
+ },
+ {
+  "id": "grid3-two-cards",
+  "page": "",
+  "defect": "device pages at 1440: two cards in a three column grid leave an empty third column (Patrol Gateway Solutions and Works with); raw/shots/2026-12-20/hardwarepatrol-gateway-1440-full-sm.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-20",
+  "note": "two card grid3 splits in two above 1000px, 6f7ac00; raw/shots/2026-12-20/patrol-gateway-before-after-1440.png"
  }
 ]

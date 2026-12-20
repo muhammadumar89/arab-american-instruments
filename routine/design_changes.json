@@ -383,6 +383,18 @@
    "revert": "git revert fc0b91f (or drop charging-dock from mosaic() order and the two ep30 .tile.cmd lines in site.css)",
    "episode": 30,
    "day": "2026-12-19"
+  },
+  {
+   "page": "/hardware/patrol-gateway/",
+   "width": "1440",
+   "what": "a .grid3 holding exactly two cards splits the row in two above 1000px, so Solutions and Works with no longer leave an empty black third",
+   "why": "two cards in three columns left a third of the row empty on device pages",
+   "before": "raw/shots/2026-12-20/hardwarepatrol-gateway-1440-full-sm.png",
+   "after": "raw/shots/2026-12-20/patrol-gateway-before-after-1440.png",
+   "commit": "6f7ac00",
+   "revert": "git revert 6f7ac00",
+   "episode": 31,
+   "day": "2026-12-20"
   }
  ]
 }
