@@ -559,3 +559,5 @@ main [id]{scroll-margin-top:84px}
 .evt td:first-child{white-space:nowrap}
 .paper .fine{color:var(--pmute)}
 @media(max-width:600px){.evrec pre{white-space:pre;overflow-x:auto;font-size:12px}}
+/* ep31: a three column grid holding exactly two cards splits the row in two, so no empty black third (grid3-two-cards) */
+@media(min-width:1001px){.grid3:has(> :last-child:nth-child(2)){grid-template-columns:repeat(2,1fr)}}
