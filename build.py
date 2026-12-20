@@ -1462,6 +1462,7 @@ def product_page(p):
         + (f'<section class="cards"><div class="wrap"><div class="head">{label("Solutions")}<h2>What it is for.</h2></div><div class="grid3{' four' if sols.count('class="card sol"') == 4 else ''}">{sols}</div></div></section>' if sols else "")
         + own_strip()
         + (f'<section class="cards"><div class="wrap"><div class="head">{label("Works with")}<h2>Part of one stack.</h2></div><div class="grid3">{pairs}</div></div></section>' if pairs else "")
+        + term_faq(f"/hardware/{p['slug']}/")
         + cta(f"Deploy {p['name']} inside your perimeter.")
     )
     url = f"{SITE_URL}/hardware/{p['slug']}/"
@@ -1469,6 +1470,7 @@ def product_page(p):
     ld = [{"@context": "https://schema.org", "@type": "Product", "@id": url + "#product", "name": p["name"], "description": p["short"],
            "category": c["name"], "image": img, "url": url,
            "brand": {"@type": "Brand", "name": "Arab American Instruments"}, "manufacturer": {"@id": ORG_ID}}]
+    ld += ld_faq(f"/hardware/{p['slug']}/") or []
     hd = f"{p['name']}: {p['short']}"
     if len(hd) > 160:
         hd = f"{p['name']}: {p['short'].split('. ')[0].rstrip('.')}."
@@ -2289,6 +2291,20 @@ TERM_FAQ["/one-event/"] = ("Questions from terminal and security engineers", [
     ("Where is the video?",
      "On the unit that captured it. The record carries a reference to a short clip, and the clip goes only where you send it. The full video never leaves the device.",
      ("Run the disconnected restart test", "/acceptance-test/")),
+])
+
+# ep31 search fix (pick, position 5.7): a questions block in searcher words on the Patrol Gateway page, from claims the
+# page already makes. Revert: delete TERM_FAQ["/hardware/patrol-gateway/"] (device pages render no block without it).
+TERM_FAQ["/hardware/patrol-gateway/"] = ("Questions about the Patrol Gateway", [
+    ("What is a vehicle mesh gateway?",
+     "A roof unit on a patrol or safety vehicle that picks up the mesh where it ends. It carries events from bands, relays and cameras over long range radio, and over cellular or satellite links where they exist, and shows each one on a live map in the cab.",
+     ("Air gapped links", "/products/network/")),
+    ("How does search mode find a missing wearer?",
+     "In search mode a missing Field Band reports every few seconds. The display in the cab shows the signal strengthening as the vehicle closes in, so the crew drives toward the wearer instead of searching blind.",
+     ("Field Band", "/hardware/field-band/")),
+    ("Does it work beyond cellular cover?",
+     "Yes. The gateway reaches much further than a backpack unit, and it keeps working on the mesh and the links you own when there is no cellular cover at all.",
+     ("Air gapped operations", "/solutions/airgap/")),
 ])
 
 
