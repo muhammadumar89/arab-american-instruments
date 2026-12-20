@@ -1329,7 +1329,7 @@ def term_links():
 
 # ep30 (19 Dec 2026): GA4 28 days showed 0 views on the deep pages built by moves 7 to 12; the home page carries 85 of
 # 100 views, so a second jump row under Explore links them in their own words. Revert: delete DEEP_LINKS and deep_links().
-DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("Deploy with us", "/deploy-with-us/")]
+DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Deploy with us", "/deploy-with-us/")]
 
 
 def deep_links():
@@ -1422,6 +1422,8 @@ def category_page(c):
     others = "".join(cat_card(o) for o in CATEGORIES if o["slug"] != c["slug"])
     more = f'<section class="cards"><div class="wrap"><div class="head">{label("The rest of the stack")}<h2>Works with</h2></div><div class="grid4">{others}</div></div></section>'
     labsec = lab_section(f"/products/{c['slug']}/")
+    if c["slug"] == "cameras":
+        devsec += f'<section class="detail"><div class="wrap"><p class="plink">See the record a camera sends: {one_event_link()}</p></div></section>'
     page(f"/products/{c['slug']}/", c["name"], c["tag"], head + term_qa(f"/products/{c['slug']}/") + devsec + labsec + solsec + term_cmp(f"/products/{c['slug']}/") + own_strip() + more + term_faq(f"/products/{c['slug']}/") + cta(), "/products/", ld=ld_faq(f"/products/{c['slug']}/"))
 
 
@@ -1511,8 +1513,10 @@ def industries():
         links = "".join(f'<a href="{dev_url(PBY[s])}">{e(PBY[s]["name"])} <i>&rarr;</i></a>' for s in ps) or f'<a href="{u("/build/")}">Request a deployment <i>&rarr;</i></a>'
         if n in IND_PAGES:
             links = f'<a href="{ind_url(n)}">{e(IND_PAGES[n]["seo"])} <i>&rarr;</i></a>' + links
+        if n == "Ports and supply chain":
+            links = one_event_link("What a camera at the gate sends") + links
         rows += f'<div id="{slugify(n)}">' + split(f"0{i + 1}", e(n), e(d), panel_video(f), links, side="right" if i % 2 == 0 else "left", cls="line") + "</div>"
-    page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + f'<section class="detail"><div class="wrap"><p class="plink">One site told as a scene: {wayside_link()}</p><p class="plink">One mine walked from portal to face: {underground_link()}</p></div></section>' + cta(), "/solutions/")
+    page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + f'<section class="detail"><div class="wrap"><p class="plink">One site told as a scene: {wayside_link()}</p><p class="plink">One mine walked from portal to face: {underground_link()}</p><p class="plink">What a camera at a terminal gate sends: {one_event_link()}</p></div></section>' + cta(), "/solutions/")
 
     for n, f, d, ps in INDUSTRIES:
         if n in IND_PAGES:
@@ -2257,6 +2261,64 @@ def underground_page():
     page(path, "Edge AI for US underground mines", "Edge AI for US underground mines: four stations from the portal to the working face, on devices and models the mine owns, with no signal needed below ground.", body, "/solutions/", ld=ld_faq(path))
 
 
+# Move 13 (ep30 proposed, ep31 built, 20 Dec 2026): /one-event/, the first specimen page. One gate event as a Site Camera
+# sends it, field by field, with who holds each field and what is never in the record. Values are illustrative; no
+# terminal, operator, port or person is named. Revert: git revert the ep31 commit.
+EVENT_Q = "?industry=ports"
+EVENT = [
+    ("when", "20 Dec 2026, 06:42:10 UTC", "The moment the model decided", "You"),
+    ("where", "Gate 3, inbound lane", "The place, in your own names", "You"),
+    ("device", "Site Camera, unit 07", "Which unit saw it", "You"),
+    ("saw", "A truck with one container stopped at the gate", "What the model saw, in plain words", "You"),
+    ("model", "Open weight vision model, version 4", "Which model decided, and which version", "You, on your own servers"),
+    ("clip", "A twelve second clip, kept on Command", "A reference to the short clip, never the clip itself", "You"),
+    ("sent to", "Command, on your own servers", "The only place the record goes", "You"),
+]
+EVENT_NEVER = [
+    "The video. It stays on the unit and leaves only as the short clips you choose.",
+    "The keys. You hold them, so only you can update a model or the firmware.",
+    "Anything sent to a public network, unless you place one uplink yourself.",
+]
+TERM_FAQ["/one-event/"] = ("Questions from terminal and security engineers", [
+    ("Can we read the raw record?",
+     "Yes. Every event lands on Command on your own servers as a plain record, field by field, the same as this page. You can read it, export it and keep it as long as your own rules say.",
+     ("Where the device sits, drawn", "/inside-the-control-network/")),
+    ("What happens to the history if we change the model?",
+     "Nothing is lost. The model and its version are a field on every event, so the records from the earlier model stay as they were and the new model writes its own from the day you swap it.",
+     ("The device security review", "/security-review/")),
+    ("Where is the video?",
+     "On the unit that captured it. The record carries a reference to a short clip, and the clip goes only where you send it. The full video never leaves the device.",
+     ("Run the disconnected restart test", "/acceptance-test/")),
+])
+
+
+def one_event_link(text="One gate event, field by field"):
+    return f'<a href="{u("/one-event/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def one_event_page():
+    path = "/one-event/"
+    actions = f'<div class="actions">{pill(u("/build/") + EVENT_Q, "Request a deployment", True)}{pill("#record", "Read the record")}</div>'
+    head = film_head("harbor-night", "Deployments · Ports and terminals · United States", "What an edge AI camera sends.", "One event, field by field.", "A container truck arrives at a terminal gate. A Site Camera sees it, decides on the unit, and sends one record. This is that record, every field, who holds it, and what is never in it.<br><br>Built inside your perimeter. Owned outright.", actions)
+    w = max(len(k) for k, *_ in EVENT)
+    rec = "\n".join(f"{k.ljust(w)}  {v}" for k, v, *_ in EVENT)
+    rows = "".join(f'<tr><td data-l="Field"><b class="mono">{e(k)}</b></td><td data-l="Example">{e(v)}</td><td data-l="What it is for">{e(f)}</td><td data-l="Who holds it">{e(h)}</td></tr>' for k, v, f, h in EVENT)
+    never = "".join(f"<li>{e(n)}</li>" for n in EVENT_NEVER)
+    spec = (f'<section class="paper evspec" id="record"><div class="wrap">{label("The record")}<h2>One gate event, as it leaves the camera.</h2>'
+            f'<div class="evcols"><figure class="evrec"><figcaption class="mono">Event record · illustrative values</figcaption><pre>{e(rec)}</pre></figure>'
+            f'<div class="tw evtw"><table class="data evt"><thead><tr><th>Field</th><th>Example</th><th>What it is for</th><th>Who holds it</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
+            f'<div class="evnever">{label("Never in the record")}<ul class="points">{never}</ul></div>'
+            f'<p class="fine">The values on this page are illustrative. The fields are the ones every event carries.</p></div></section>')
+    memory = (f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("Memory over model")}<h2>Swap the model. Keep every record.</h2>'
+              f'<p>The model and its version are a field on every event. When you move to a newer open weight model, every record the earlier one wrote stays exactly as it was, and you can still tell which model saw what.</p>'
+              f'<p>The history of every shift at the gate belongs to you, not to the model that happened to be running.</p></div>'
+              f'<aside>{label("Read next")}<p class="plink">{accept_link("The disconnected restart test")}</p><p class="plink"><a href="{u("/security-review/")}">The device security review <i>&rarr;</i></a></p><p class="plink"><a href="{u("/inside-the-control-network/")}">Where the device sits, drawn <i>&rarr;</i></a></p></aside></div></div></section>')
+    devs = "".join(product_card(PBY[d]) for d in ("site-camera", "fleet-vision-unit", "patrol-gateway"))
+    hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices at the gate.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
+    body = head + spec + memory + hw + own_strip() + term_faq(path) + cta("Start with one gate.", "print-timelapse")
+    page(path, "What an edge AI camera sends: one event, field by field", "What an edge AI camera sends: one gate event field by field, who holds each field, and what never leaves the unit, on devices and models you own.", body, "/solutions/", ld=ld_faq(path))
+
+
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
 # devices that fit and open the request form with the answers already in it. Revert: git revert the ep22 commit.
 CHOOSE = [
@@ -2353,7 +2415,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email. Meanwhile, <a href="{u(PROFILE_PDF)}" download>our company profile</a> is yours to send on.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{if(/industry=mining/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Underground mining: ';if(window.gtag)gtag('event','mining_request_open');}}}})();(function(){{if(/industry=rail/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Rail wayside: ';if(window.gtag)gtag('event','wayside_request_open');}}}})();(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{if(/industry=ports/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Ports and terminals: ';if(window.gtag)gtag('event','ports_request_open');}}}})();(function(){{if(/industry=mining/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Underground mining: ';if(window.gtag)gtag('event','mining_request_open');}}}})();(function(){{if(/industry=rail/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Rail wayside: ';if(window.gtag)gtag('event','wayside_request_open');}}}})();(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request an edge AI deployment: say what must be sensed, sent or controlled, and an engineer replies with questions, a deployment outline and a pilot plan.", head + form, "")
 
@@ -2384,7 +2446,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/", "/one-event/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -2449,7 +2511,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); one_event_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

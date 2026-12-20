@@ -545,3 +545,17 @@ main [id]{scroll-margin-top:84px}
 /* ep30: Charging Dock fills the empty cell beside Command; under 1000px Command spans the row so nine tiles leave no hole */
 @media(max-width:1000px){.mosaic .tile.cmd{grid-column:span 2}}
 @media(max-width:560px){.mosaic .tile.cmd{grid-column:span 1}}
+/* ep31 move 13: /one-event/ specimen record */
+.evspec{padding:clamp(48px,6vw,96px) 0}
+.evcols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:32px;align-items:start;margin:28px 0 36px}
+.evrec{margin:0;background:#0b0b0b;color:#e8e8e2;border:1px solid var(--ink);padding:20px 22px}
+.evrec figcaption{color:#9a9a92!important;font-size:11.5px;margin-bottom:14px}
+.evrec pre{margin:0;font:400 13.5px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.evt td b{font-size:13px;color:var(--ink)}
+.evnever .points{margin-top:10px}
+@media(max-width:900px){.evcols{grid-template-columns:1fr}}
+@media(max-width:600px){.evtw .data{min-width:0}.evtw .data thead{display:none}.evtw .data tr{display:block;border:1px solid var(--prule);margin:0 0 12px;padding:6px 0}.evtw .data td{display:block;border:0;padding:6px 14px}.evtw .data td[data-l]::before{content:attr(data-l);display:block;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pmute);margin-bottom:2px}}
+.paper .points li{color:var(--ink2);border-color:var(--prule)}
+.evt td:first-child{white-space:nowrap}
+.paper .fine{color:var(--pmute)}
+@media(max-width:600px){.evrec pre{white-space:pre;overflow-x:auto;font-size:12px}}
