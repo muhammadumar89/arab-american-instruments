@@ -971,6 +971,7 @@ TERM_FAQ = {
         ("What software does air gapped AI run on?", "Open weight vision and language models on each device, and Command on your own servers. Every part is installed, run and updated inside the perimeter.", None),
         ("Is air gapped AI the same as private cloud AI?", "A private cloud still sits on a network you connect to. Air gapped AI has no path out at all: the devices, the links and the servers are yours.", None),
         ("How do air gapped AI models get updates?", "Updates are carried in, checked and signed by you. A unit accepts a new model only with your approval.", ("Read the full note on air gapped AI", "/lab/what-is-air-gapped-ai/")),
+        ("What should a tender for air gapped AI devices ask?", "Who holds the signing keys, what keeps running with every uplink down, what leaves each device, whose models it runs and how acceptance is tested with every link pulled. Twelve questions in that order are ready to paste into a tender.", ("Questions to put in your tender", "/tender-questions/")),
     ]),
     "/hardware/": ("Questions about sovereign AI hardware", [
         ("What is sovereign AI hardware?", "Sovereign AI hardware is equipment that runs AI models on the unit itself, under the control of the organisation that owns it. The models are open weights you host, and the data stays inside your perimeter.", None),
@@ -1329,7 +1330,7 @@ def term_links():
 
 # ep30 (19 Dec 2026): GA4 28 days showed 0 views on the deep pages built by moves 7 to 12; the home page carries 85 of
 # 100 views, so a second jump row under Explore links them in their own words. Revert: delete DEEP_LINKS and deep_links().
-DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Deploy with us", "/deploy-with-us/")]
+DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Questions to put in your tender", "/tender-questions/"), ("Deploy with us", "/deploy-with-us/")]
 
 
 def deep_links():
@@ -1537,7 +1538,7 @@ def industry_page(n, f, ip):
         head
         + f'<section class="cards"><div class="wrap"><div class="head">{label("How it runs")}<h2>From the yard to the line.</h2></div><div class="grid3">{steps}</div></div></section>'
         + f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices behind it.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
-        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What the operator keeps")}<ul class="points">{keeps}</ul></div><aside>{label("Built inside your perimeter")}<p>Every unit runs its models on site and keeps working with every link down. Nothing depends on a service outside the operator&rsquo;s network.</p>{pill(u("/solutions/airgap/"), "Air gapped AI")}{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") if ip["slug"] == "utilities-and-grid" else ""}</aside></div></div></section>'
+        + f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What the operator keeps")}<ul class="points">{keeps}</ul></div><aside>{label("Built inside your perimeter")}<p>Every unit runs its models on site and keeps working with every link down. Nothing depends on a service outside the operator&rsquo;s network.</p>{pill(u("/solutions/airgap/"), "Air gapped AI")}{pill(u("/supply-chain/"), "How ownership works")}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn") + pill(u("/tender-questions/"), "Questions to put in your tender") if ip["slug"] == "utilities-and-grid" else ""}</aside></div></div></section>'
         + own_strip()
         + term_faq(path)
         + lab_section(path)
@@ -1834,7 +1835,7 @@ def review_page():
         f'<div class="pmast"><span>{MARK}</span><div><strong>Arab American Instruments</strong><br>{e(TAGLINE)}</div><div class="pdate mono">Device security review. {profile_date()}</div></div>'
         + rows
         + f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Next</h2>'
-        f'<p>Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot. The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>. Your team can check these answers itself with <a href="{u("/acceptance-test/")}">the disconnected restart test</a>. Where the device sits between the field equipment, the link you own and Command is drawn on <a href="{u("/inside-the-control-network/")}">one page</a>. '
+        f'<p>Send the outline of what must be sensed, sent or controlled and an engineer replies with questions, a deployment outline and a plan for a pilot. The first ninety days are set out week by week at <a href="{u("/pilot/")}">{SITE_URL}/pilot/</a>. Your team can check these answers itself with <a href="{u("/acceptance-test/")}">the disconnected restart test</a>. Where the device sits between the field equipment, the link you own and Command is drawn on <a href="{u("/inside-the-control-network/")}">one page</a>. The questions behind this review, ready to paste into a tender, are on <a href="{u("/tender-questions/")}">one page you can copy from</a>. '
         f'The software side of this review, for critical infrastructure operators, is the critical infrastructure cybersecurity page on <a href="{REVIEW_SISTER}">codeatoms.ai</a>.</p>'
         f'<p class="pcontact"><a href="{u("/build/")}">{SITE_URL}/build/</a><br><a href="mailto:{CONTACT}">{CONTACT}</a></p></div></section>'
         f'<p class="pfoot mono">Arab American Instruments is a fully owned subsidiary of CodeNinja. {SITE_URL}/</p>'
@@ -2335,6 +2336,113 @@ def one_event_page():
     page(path, "What an edge AI camera sends: one event, field by field", "What an edge AI camera sends: one gate event field by field, who holds each field, and what never leaves the unit, on devices and models you own.", body, "/solutions/", ld=ld_faq(path))
 
 
+# Move 14 (ep31 proposed, ep32 built, 21 Dec 2026): /tender-questions/, the first page a buyer copies into their own
+# document. Twelve vendor neutral questions a utility (or any site owner) can paste into a tender for edge AI devices,
+# each with what a good answer looks like and where AAI answers it, a Copy all button and a plain text file with the
+# questions only. No utility, person, competitor or figure named. Revert: git revert the ep32 commit.
+TENDER_Q = "?industry=utilities"
+TENDER = [
+    ("Ownership", "Who holds the signing keys for firmware and model updates, and can we hold them alone?",
+     "You hold the keys. No firmware or model update installs on a unit without your signature, and the vendor cannot push one around you.",
+     ("The device security review", "/security-review/")),
+    ("Ownership", "Do we receive the design files, the bill of materials and the firmware for every device we buy?",
+     "Yes, handed over whole at the end of the build, so you can have units repaired or built again without the vendor.",
+     ("How ownership works", "/supply-chain/")),
+    ("Ownership", "Where does each part come from, and will you show us?",
+     "A parts list that names where each part is sourced, open to your review before any unit enters a site.",
+     ("How ownership works", "/supply-chain/")),
+    ("Operation without a network", "What keeps running on the device when every uplink is down?",
+     "Detection, decisions and records all continue on the unit. The answer names each function and says nothing waits for an outside service.",
+     ("Air gapped AI", "/solutions/airgap/")),
+    ("Operation without a network", "Will you take part in a disconnected restart test at acceptance, with our team pulling every link?",
+     "Yes, as a written procedure your own team runs: pull every uplink, power cycle with no link, replay records from the unit, with a pass or fail on each check.",
+     ("The disconnected restart test", "/acceptance-test/")),
+    ("Data", "What leaves the device, where does it go, and can we see every field?",
+     "A field by field list of the record each event produces, sent only to systems you name and run.",
+     ("One event, field by field", "/one-event/")),
+    ("Data", "Where does the full video live, and who can retrieve it?",
+     "On the unit that captured it. Only the short clips you choose leave it, and only to places you send them.",
+     ("One event, field by field", "/one-event/")),
+    ("Data", "Does every record name the model and the model version that produced it?",
+     "Yes, as a field on every record, so the history stays readable when you change the model.",
+     ("One event, field by field", "/one-event/")),
+    ("Models", "Are the models open weights, and do they run entirely on our own equipment?",
+     "Open weights, self hosted inside your perimeter, with no outside service needed at run time, and US origin open weights where your rules require them.",
+     ("Sovereign edge AI", "/solutions/sovereignty/")),
+    ("Models", "Who updates the models, how is an update tested, and can we refuse one?",
+     "You approve and sign every update after testing it on your own site, and the unit refuses an update you have not signed.",
+     ("The device security review", "/security-review/")),
+    ("Acceptance", "Will you start with a pilot on one site, with acceptance criteria agreed in writing before it starts?",
+     "Yes, a pilot set out week by week that ends in an acceptance test your team runs and signs.",
+     ("The ninety day pilot", "/pilot/")),
+    ("Acceptance", "Will you answer our device security review in writing before any unit enters a site?",
+     "Yes, in writing, on every point your security team raises: what leaves, where models run, who signs updates and who holds the keys.",
+     ("The device security review", "/security-review/")),
+]
+TENDER_TXT = "/tender-questions/questions.txt"
+TERM_FAQ["/tender-questions/"] = ("Questions about this list", [
+    ("What is this list for?",
+     "For the engineer who drafts the tender. The twelve questions can be pasted into the technical section of a tender or request for proposal for edge AI devices, so every bidder answers the same points on ownership, operation with no network, data, models and acceptance.",
+     ("Request a deployment", "/build/" + TENDER_Q)),
+    ("Can we put these questions to every bidder?",
+     "Yes. They are written so any vendor can answer them, and they name no product. The answers Arab American Instruments gives are linked beside each one on this page.",
+     ("The device security review", "/security-review/")),
+    ("Why do so many questions ask about the network being down?",
+     "Because a utility site loses its links in storms, outages and maintenance, and that is when inspection and alarms matter most. A device that needs an outside service to decide stops working exactly then.",
+     ("The disconnected restart test", "/acceptance-test/")),
+])
+
+
+def tender_text():
+    lines = ["Edge AI devices: questions to put in your tender", f"Source: {SITE_URL}/tender-questions/", ""]
+    group = None
+    for i, (g, q, _, _) in enumerate(TENDER):
+        if g != group:
+            if group:
+                lines.append("")
+            lines.append(g)
+            group = g
+        lines.append(f"{i + 1}. {q}")
+    return "\n".join(lines) + "\n"
+
+
+def tender_link(text="Questions to put in your tender"):
+    return f'<a href="{u("/tender-questions/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def tender_page():
+    path = "/tender-questions/"
+    actions = f'<div class="actions">{pill("#questions", "Read the questions", True)}{pill(u("/build/") + TENDER_Q, "Request a deployment")}</div>'
+    head = film_head("substation", "Deployments · Utilities · United States", "Edge AI devices: questions to put in your tender.", "Twelve questions. Copy them into your own document.",
+                     "Written for the engineer who drafts the tender for edge AI devices at a utility or any site that must keep running with no network. Each question shows what a good answer looks like and where we answer it.<br><br>Built inside your perimeter. Owned outright.", actions)
+    rows, group = "", None
+    for i, (g, q, a, l) in enumerate(TENDER):
+        tag = f'<span class="mono tg">{e(g)}</span>' if g != group else ""
+        group = g
+        rows += (f'<section class="psec"><div class="pnum mono">{i + 1:02d}</div><div class="pbody tbody"><div class="tq">{tag}<h2>{e(q)}</h2></div>'
+                 f'<div class="ta"><h3>What a good answer looks like</h3><p>{e(a)}</p><p class="plink">Where we answer it: <a href="{u(l[1])}">{e(l[0])}</a></p></div></div></section>')
+    tools = (f'<div class="ttools"><button class="btn" type="button" id="tcopy">Copy all twelve questions</button>'
+             f'<a class="btn ghost" href="{u(TENDER_TXT)}" download id="tdl">Download as plain text</a><span class="mono tdone" id="tdone" hidden>Copied</span></div>')
+    sheet = (f'<article class="profile review paper tender" id="questions"><div class="wrap">{label("The questions")}'
+             f'<h2 class="th">Paste these into the technical section of your tender.</h2>'
+             f'<p class="lede">The questions name no vendor and no product, so every bidder answers the same twelve points. Copy brings the questions only, without our answers.</p>{tools}'
+             + rows + f'<p class="fine">Vendor neutral. Free to copy, change and use in any tender.</p></div></article>')
+    script = ("<script>(function(){var b=document.getElementById('tcopy');if(!b)return;"
+              f"var t={json.dumps(tender_text())};"
+              "b.addEventListener('click',function(){var d=document.getElementById('tdone');function ok(){if(d){d.hidden=false;setTimeout(function(){d.hidden=true},2500);}if(window.gtag)gtag('event','tender_copy');}"
+              "if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(x){}a.remove();}});"
+              "var l=document.getElementById('tdl');if(l)l.addEventListener('click',function(){if(window.gtag)gtag('event','tender_download');});})();</script>")
+    read = (f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("Why these twelve")}<h2>The tender decides who owns the system.</h2>'
+            f'<p>Most tenders for edge devices ask for a resolution and a range. Few ask who holds the keys, what keeps running when the links fail, or whether the buyer receives the design. Those answers decide who owns the system ten years from now.</p></div>'
+            f'<aside>{label("Read next")}<p class="plink">{accept_link("The disconnected restart test")}</p><p class="plink"><a href="{u("/security-review/")}">The device security review <i>&rarr;</i></a></p><p class="plink"><a href="{u("/industries/utilities-and-grid/")}">Edge AI for utility and grid inspection <i>&rarr;</i></a></p></aside></div></div></section>')
+    devs = "".join(product_card(PBY[d]) for d in ("site-camera", "solar-relay", "patrol-gateway"))
+    hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices a utility tender covers.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid3">{devs}</div></div></section>'
+    body = head + sheet + read + hw + own_strip() + term_faq(path) + cta("Start with one substation.", "print-timelapse")
+    page(path, "Edge AI devices: questions to put in your tender", "Twelve questions to put in a tender for edge AI devices: keys, design files, operation with no network, data, open weight models and acceptance.", body + script, "/solutions/", ld=ld_faq(path))
+    with open(os.path.join(OUT, TENDER_TXT.strip("/")), "w") as fh:
+        fh.write(tender_text())
+
+
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
 # devices that fit and open the request form with the answers already in it. Revert: git revert the ep22 commit.
 CHOOSE = [
@@ -2462,7 +2570,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/", "/one-event/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/", "/one-event/", "/tender-questions/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -2527,7 +2635,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); one_event_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); one_event_page(); tender_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

@@ -561,3 +561,16 @@ main [id]{scroll-margin-top:84px}
 @media(max-width:600px){.evrec pre{white-space:pre;overflow-x:auto;font-size:12px}}
 /* ep31: a three column grid holding exactly two cards splits the row in two, so no empty black third (grid3-two-cards) */
 @media(min-width:1001px){.grid3:has(> :last-child:nth-child(2)){grid-template-columns:repeat(2,1fr)}}
+/* ep32 move 14: /tender-questions/, question beside its good answer; Copy all and plain text download */
+.tender .th{font-size:clamp(26px,2.8vw,40px);margin:8px 0 12px}
+.ttools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 10px}
+.ttools .tdone{color:var(--pmute);font-size:12px}
+.tender .tg{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--pmute);margin-bottom:10px}
+.tender .tbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 40px;align-items:start}
+.tender .tq h2{font-size:clamp(20px,1.9vw,26px);margin:0}
+.tender .ta h3{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pmute);margin:4px 0 8px}
+@media(max-width:900px){.tender .tbody{grid-template-columns:1fr;gap:14px}}
+@media print{.ttools{display:none}}
+.tender .fine{color:var(--pmute)!important;margin-top:24px}
+/* ep32: tap targets under 40px at phone width (lab note link row 30px, footer links 29px); revert: delete these two rules */
+@media(max-width:760px){.plinks a{display:inline-flex;align-items:center;gap:.35em;min-height:44px;padding-bottom:0}.foot .fgrid a{padding:10px 0}}
