@@ -50,10 +50,10 @@
    "first_seen": "2026-11-22",
    "last_seen": "2026-11-22",
    "last_fix": {
-    "day": "2026-12-04",
-    "commit": "8c89f95",
-    "what": "lab note What is air gapped AI links to /solutions/airgap/ in the words Air gapped AI deployments right after its first paragraph; owning page untouched",
-    "clicks_at_fix": 0
+    "commit": "5bca376",
+    "what": "FAQ on /solutions/airgap/: What should a tender for air gapped AI devices ask, linked to /tender-questions/",
+    "clicks_at_fix": 0,
+    "day": "2026-12-21"
    },
    "status": "open"
   },
@@ -395,10 +395,10 @@
    "window_days": 90,
    "page": "",
    "last_fix": {
-    "day": "2026-12-04",
-    "commit": "8c89f95",
-    "what": "lab note What is air gapped AI links to /solutions/airgap/ in the words Air gapped AI deployments right after its first paragraph; owning page untouched",
-    "clicks_at_fix": 0
+    "commit": "5bca376",
+    "what": "FAQ on /solutions/airgap/: What should a tender for air gapped AI devices ask, linked to /tender-questions/",
+    "clicks_at_fix": 0,
+    "day": "2026-12-21"
    }
   },
   {
@@ -4365,8 +4365,14 @@
    "day": "2026-12-21",
    "term": "sovereign AI hardware",
    "google_position": null,
-   "top10": [],
-   "page": null,
+   "top10": [
+    "palantir.com",
+    "hpe.com",
+    "cisco.com",
+    "redhat.com",
+    "dell.com"
+   ],
+   "page": "/hardware/",
    "gsc_impressions": null,
    "gsc_position": null
   },
@@ -4374,8 +4380,14 @@
    "day": "2026-12-21",
    "term": "edge AI devices",
    "google_position": null,
-   "top10": [],
-   "page": null,
+   "top10": [
+    "nvidia.com",
+    "ibm.com",
+    "cisco.com",
+    "reddit.com",
+    "edgeimpulse.com"
+   ],
+   "page": "/products/",
    "gsc_impressions": null,
    "gsc_position": null
   },
@@ -4383,8 +4395,14 @@
    "day": "2026-12-21",
    "term": "air gapped AI",
    "google_position": null,
-   "top10": [],
-   "page": null,
+   "top10": [
+    "min.io",
+    "iternal.ai",
+    "h2o.ai",
+    "cohere.com",
+    "domino.ai"
+   ],
+   "page": "/solutions/airgap/",
    "gsc_impressions": null,
    "gsc_position": null
   },
@@ -4392,8 +4410,14 @@
    "day": "2026-12-21",
    "term": "edge AI camera",
    "google_position": null,
-   "top10": [],
-   "page": null,
+   "top10": [
+    "advantech.com",
+    "camthink.ai",
+    "i-pro.com",
+    "everfocus.com",
+    "cediaexpo.com"
+   ],
+   "page": "/products/cameras/",
    "gsc_impressions": null,
    "gsc_position": null
   },
@@ -4401,17 +4425,26 @@
    "day": "2026-12-21",
    "term": "sovereign edge AI",
    "google_position": null,
-   "top10": [],
-   "page": null,
+   "top10": [
+    "nutanix.com",
+    "forecr.io",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "redhat.com"
+   ],
+   "page": "/solutions/sovereignty/",
    "gsc_impressions": null,
    "gsc_position": null
   },
   {
    "day": "2026-12-21",
    "term": "Arab American Instruments",
-   "google_position": null,
-   "top10": [],
-   "page": null,
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai",
+    "novumsignals.com"
+   ],
+   "page": "/",
    "gsc_impressions": null,
    "gsc_position": null
   }

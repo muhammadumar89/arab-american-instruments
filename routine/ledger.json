@@ -1846,6 +1846,38 @@
    ],
    "reward": 6,
    "summary": "Move 13 /one-event/ live; Patrol Gateway questions block; two card grids split at 1440; move 14 proposed."
+  },
+  {
+   "episode": 32,
+   "day": "2026-12-21",
+   "run_id": "aai-site-daily 2026-12-21",
+   "kind": "routine",
+   "reward": 6,
+   "channels": {
+    "google": {
+     "Arab American Instruments": 1,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null
+    },
+    "gsc": {
+     "clicks": 3,
+     "impressions": 484,
+     "position": 32.5,
+     "window": "28 days verified"
+    },
+    "move_executed": "14 /tender-questions/ 5bca376",
+    "move_proposed": "15 /airports/"
+   },
+   "defects": [
+    "tap-targets-phone fixed 5bca376"
+   ],
+   "feedback_applied": [
+    "10230a8b-d0c9-473c-bc27-a71a29901e51"
+   ],
+   "summary": "Episode 32: move 14 /tender-questions/ live (5bca376); air gapped AI tender FAQ; phone tap targets 44px; brand 1, five locked terms absent; GSC 28d 3/484/32.5; links unchanged; move 1 won; move 15 /airports/ proposed. Reward 6."
   }
  ],
  "feedback": [
@@ -2447,6 +2479,22 @@
     "Perplexity c5 to c7 unasked. Next Saturday: ask them first."
    ],
    "status": "open"
+  },
+  {
+   "episode": 32,
+   "day": "2026-12-21",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Move 14 live and verified",
+    "GSC read on a verified 28 day window, Links read",
+    "Tap targets measured by DOM"
+   ],
+   "not_good": [
+    "cp -R copied raw/ and filled the disk. Next run: rsync scratch copies excluding raw, site, .git, hr; check df first.",
+    "GA4 and Lambda logs not read. Next run: read both.",
+    "Perplexity c5 to c7 unasked. Next Saturday (26 Dec): ask them first."
+   ]
   }
  ],
  "seen": {

@@ -395,6 +395,18 @@
    "revert": "git revert 6f7ac00",
    "episode": 31,
    "day": "2026-12-20"
+  },
+  {
+   "day": "2026-12-21",
+   "page": "/lab/how-to-choose-an-edge-ai-camera/ and every footer",
+   "width": "375",
+   "what": "Phone tap targets raised to 44px: .plinks links inline-flex min-height 44px with a .35em gap, footer links 10px padding",
+   "why": "measured at phone width: lab note link row 30px tall and all footer links 29px, under the 40px floor",
+   "before": "30px and 29px link heights (headless DOM measure at 500 wide); raw/shots/2026-12-21/lab-links-crop.png",
+   "after": "no link under 40px; raw/shots/2026-12-21/lab-links-375-after.png",
+   "commit": "5bca376",
+   "revert": "delete the ep32 tap target @media(max-width:760px) rule at the end of assets/site.css",
+   "episode": 32
   }
  ]
 }

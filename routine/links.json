@@ -330,6 +330,17 @@
    "internal_links": 879,
    "earned_referring_domains": 1,
    "note": "external 2 to 5: saudistack.ai is our sister Stack site and linkedin.com our own profile, so earned stays 1 (novumsignals.com, a startup directory); Bing Backlinks not read this Saturday"
+  },
+  {
+   "day": "2026-12-21",
+   "external_links": 5,
+   "top_linking_sites": {
+    "novumsignals.com": 2,
+    "saudistack.ai": 2,
+    "linkedin.com": 1
+   },
+   "earned_referring_domains": 1,
+   "github_mentions": 0
   }
  ]
 }

@@ -376,5 +376,14 @@
   "state": "fixed",
   "day": "2026-12-20",
   "note": "two card grid3 splits in two above 1000px, 6f7ac00; raw/shots/2026-12-20/patrol-gateway-before-after-1440.png"
+ },
+ {
+  "id": "tap-targets-phone",
+  "page": "",
+  "defect": "lab note .plinks 30px and footer links 29px at phone width raised to 44px, 5bca376; raw/shots/2026-12-21/lab-links-375-after.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-21",
+  "note": "lab note .plinks 30px and footer links 29px at phone width raised to 44px, 5bca376; raw/shots/2026-12-21/lab-links-375-after.png"
  }
 ]
