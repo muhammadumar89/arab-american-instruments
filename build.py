@@ -2349,6 +2349,21 @@ TERM_FAQ["/one-event/"] = ("Questions from terminal and security engineers", [
 
 # ep31 search fix (pick, position 5.7): a questions block in searcher words on the Patrol Gateway page, from claims the
 # page already makes. Revert: delete TERM_FAQ["/hardware/patrol-gateway/"] (device pages render no block without it).
+# ep33 search fix (Search Console: "vehicle gateway module" 15 impressions at 50.9, "pilot vehicle interface" 24.7,
+# "vehicle control interface" 56.0): a questions block in those words on the Vehicle Interface Module page, from claims
+# the page already makes. Revert: delete TERM_FAQ["/hardware/vehicle-interface-module/"].
+TERM_FAQ["/hardware/vehicle-interface-module/"] = ("Questions about the Vehicle Interface Module", [
+    ("What is a vehicle gateway module?",
+     "A small unit that plugs into the vehicle's own diagnostic or fleet management port, reads the vehicle's data and passes it on. The Vehicle Interface Module reads speed, fuel, faults, hours and load, and powers the camera unit beside it.",
+     ("Fleet Vision Unit", "/hardware/fleet-vision-unit/")),
+    ("Which vehicles does it work with?",
+     "Light and medium trucks through the standard diagnostic port, and heavy trucks through the fleet management port. Where a vehicle gives no speed or distance, GPS does.",
+     ("Request a deployment", "/build/?platform=vehicle-interface-module")),
+    ("Can we pilot it on part of a fleet first?",
+     "Yes. A pilot starts with a few vehicles, and the module needs no change to the vehicle's own systems. Each unit keeps its records when the link is down and sends them when it returns.",
+     ("The ninety day pilot", "/pilot/")),
+])
+
 TERM_FAQ["/hardware/patrol-gateway/"] = ("Questions about the Patrol Gateway", [
     ("What is a vehicle mesh gateway?",
      "A roof unit on a patrol or safety vehicle that picks up the mesh where it ends. It carries events from bands, relays and cameras over long range radio, and over cellular or satellite links where they exist, and shows each one on a live map in the cab.",
