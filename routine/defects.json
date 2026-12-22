@@ -385,5 +385,14 @@
   "state": "fixed",
   "day": "2026-12-21",
   "note": "lab note .plinks 30px and footer links 29px at phone width raised to 44px, 5bca376; raw/shots/2026-12-21/lab-links-375-after.png"
+ },
+ {
+  "id": "airports-ps-labels",
+  "page": "",
+  "defect": "second label in a zone's side column sat 5px under the paragraph above; .ptime .ps p+.mono margin-top 18px, c447cc8; raw/shots/2026-12-22/airports-zone-labels-before-after-375.png",
+  "fix": "",
+  "state": "fixed",
+  "day": "2026-12-22",
+  "note": "second label in a zone's side column sat 5px under the paragraph above; .ptime .ps p+.mono margin-top 18px, c447cc8; raw/shots/2026-12-22/airports-zone-labels-before-after-375.png"
  }
 ]

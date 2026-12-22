@@ -407,6 +407,18 @@
    "commit": "5bca376",
    "revert": "delete the ep32 tap target @media(max-width:760px) rule at the end of assets/site.css",
    "episode": 32
+  },
+  {
+   "page": "/airports/",
+   "width": "375",
+   "what": ".ptime .ps p+.mono{margin-top:18px}: the second label in each zone side column (When the segment is cut off) gets its own space",
+   "why": "the label sat 5px under the paragraph above and read as part of it",
+   "before": "raw/shots/2026-12-22/airports-375.png",
+   "after": "raw/shots/2026-12-22/airports-375-after.png",
+   "commit": "c447cc8",
+   "revert": "delete the line .ptime .ps p+.mono{margin-top:18px} in assets/site.css",
+   "episode": 33,
+   "day": "2026-12-22"
   }
  ]
 }

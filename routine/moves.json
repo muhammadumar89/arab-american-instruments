@@ -38,11 +38,11 @@
   "metric": "GA4 views and form starts on /saudi-arabia/ and referrals from codeatoms.ai, Search Console impressions on it by 23 Dec",
   "revert": "git revert the commit that adds the page",
   "n": 2,
-  "status": "executed",
+  "status": "dropped",
   "execute_day": "2026-12-09",
   "judge_day": "2026-12-22",
-  "outcome": "Built /saudi-arabia/ (Sovereign edge AI devices in Saudi Arabia): riyadh-day film header, four devices, What stays in the Kingdom list, three FAQ with FAQPage data, links to utilities page, air gap, sovereignty and codeatoms.ai/saudi-arabia/, Request a deployment prefilled by ?country=sa; Riyadh in the footer links to it on every page; sitemap, llms.txt, index.md, IndexNow 200. Commit dfc8430, live 9 Dec. Revert: git revert dfc8430",
-  "executed_in_episode": 20
+  "outcome": "judged 22 Dec: GA4 28 days shows /saudi-arabia/ outside the top ten pages (0 or 1 view of 104), no country=sa requests (Lambda: one bot drop in 28 days); page kept live, it costs nothing",
+  "executed_in_episode": 33
  },
  {
   "day": "2026-12-09",
@@ -332,9 +332,32 @@
   "metric": "GA4 views and Airports request starts on /airports/ and Search Console impressions on airport edge AI queries by 4 Jan",
   "revert": "git revert the commit that adds /airports/",
   "n": 15,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-22",
   "judge_day": "2027-01-04",
+  "outcome": "/airports/ live: four zones curb to perimeter with device, segment and what runs when cut off; OT to IT one way section; three FAQ with FAQPage; ?industry=airports prefill; links from /industries/, /united-states/, /inside-the-control-network/ and home Before you deploy row; no regulator named (tsa.gov not read). Commit c447cc8. Revert: git revert c447cc8",
+  "executed_in_episode": 33
+ },
+ {
+  "day": "2026-12-22",
+  "episode": 33,
+  "move": "Give arabamerican.ai a hardware map of the sister designs: /designs/, one card per public US design on codeatoms.ai (ports, water, rail wayside, warehouse, airports, outpatient imaging where public), each naming the AAI devices that would run it on site, the AAI page for that sector and the design itself, so a person arriving from a CodeNinja design or video sees the hardware under it in one place",
+  "hypothesis": "This week fifteen named US operators get a codeatoms.ai design link and americanstack.ai now feeds port and utility readers into codeatoms.ai designs; none of those design pages has a single AAI page that answers what hardware runs it. One map that pairs each design with its devices turns every design click into a possible AAI landing and gives Google a page linking both sites by sector.",
+  "grounded_in": [
+   "video_campaigns 21 to 23 Dec: rail, depot and water designs sent to fifteen named US operators, each linking codeatoms.ai",
+   "pks_episodes 20 Dec ep19: americanstack.ai ranks 5 for its term and has a ports child page that feeds codeatoms.ai designs",
+   "praxis_builds and rsi_episodes 20 to 21 Dec: first US outpatient imaging design born and a water utility video scheduled, both on codeatoms.ai",
+   "pks_pieces 20 Dec: pakistanstack.com links the US warehouse design on codeatoms.ai"
+  ],
+  "why_new": "No AAI page indexes the sister designs; every sister link today is one link on one sector page. First page organised by another agent's output rather than by AAI device, sector or term.",
+  "first_step": "Run of 23 Dec: fetch https://codeatoms.ai/sitemap.xml and keep only public US design pages (ports, water, rail wayside, warehouse, airport, imaging; skip any that 404 or carry a customer name); in build.py add SISTER_DESIGNS rows (sector, design title in plain words, the two to four AAI devices by public name, the AAI page, the design URL) and designs_page() at /designs/ titled Edge AI devices behind each CodeNinja design, a card grid in the black system with a gated existing clip as film_head, sister addresses shown as words never as hyphenated paths (ep25 lesson), three FAQPage questions (who builds the design, who supplies the devices, who owns both); link it from /about/, /deploy-with-us/ and the home Before you deploy row; sitemap, llms, index.md, IndexNow. No operator, person or figure named; no hyphens; no defence word.",
+  "owner": "routine",
+  "metric": "GA4 views on /designs/ and outbound clicks to codeatoms.ai, referrals from codeatoms.ai and americanstack.ai, Search Console impressions by 5 Jan",
+  "revert": "git revert the commit that adds /designs/",
+  "execute_day": "2026-12-23",
+  "judge_day": "2027-01-05",
+  "status": "proposed",
+  "n": 16,
   "outcome": "",
   "executed_in_episode": null
  }
