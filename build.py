@@ -362,7 +362,7 @@ COUNTRY_PAGES = {
             "The keys that sign every update, held by your own team",
             "The design, the parts list and the firmware, handed over at the end of the build",
         ],
-        "links": [("Sovereign edge AI", "/solutions/sovereignty/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Edge AI at the wayside for freight railroads", "/wayside/"), ("Edge AI for underground mines", "/underground/")],
+        "links": [("Sovereign edge AI", "/solutions/sovereignty/"), ("Air gapped AI", "/solutions/airgap/"), ("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), ("Edge AI at the wayside for freight railroads", "/wayside/"), ("Edge AI for underground mines", "/underground/"), ("Edge AI devices for US airports", "/airports/")],
         "sister": ("See the register of American open weight models", "https://americanstack.ai/american-open-weight-models/"),
         "devices_h": "The devices asked for most in the United States.",
         "stays_label": "What stays inside your perimeter",
@@ -1330,7 +1330,7 @@ def term_links():
 
 # ep30 (19 Dec 2026): GA4 28 days showed 0 views on the deep pages built by moves 7 to 12; the home page carries 85 of
 # 100 views, so a second jump row under Explore links them in their own words. Revert: delete DEEP_LINKS and deep_links().
-DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Questions to put in your tender", "/tender-questions/"), ("Deploy with us", "/deploy-with-us/")]
+DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Airports, curb to perimeter", "/airports/"), ("Questions to put in your tender", "/tender-questions/"), ("Deploy with us", "/deploy-with-us/")]
 
 
 def deep_links():
@@ -1519,7 +1519,7 @@ def industries():
         if n == "Ports and supply chain":
             links = one_event_link("What a camera at the gate sends") + links
         rows += f'<div id="{slugify(n)}">' + split(f"0{i + 1}", e(n), e(d), panel_video(f), links, side="right" if i % 2 == 0 else "left", cls="line") + "</div>"
-    page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + f'<section class="detail"><div class="wrap"><p class="plink">One site told as a scene: {wayside_link()}</p><p class="plink">One mine walked from portal to face: {underground_link()}</p><p class="plink">What a camera at a terminal gate sends: {one_event_link()}</p></div></section>' + cta(), "/solutions/")
+    page("/industries/", "Industries", "Edge AI devices by industry: fleets, crowd safety, energy, utilities, agriculture, government and critical sites, remote sites, telecom and ports.", head + rows + f'<section class="detail"><div class="wrap"><p class="plink">One site told as a scene: {wayside_link()}</p><p class="plink">One mine walked from portal to face: {underground_link()}</p><p class="plink">What a camera at a terminal gate sends: {one_event_link()}</p><p class="plink">An airport by network segment: {airports_link()}</p></div></section>' + cta(), "/solutions/")
 
     for n, f, d, ps in INDUSTRIES:
         if n in IND_PAGES:
@@ -2047,7 +2047,7 @@ def control_network_page():
         f'<article class="profile paper"><div class="wrap">' + rows
         + f'<section class="psec"><div class="pnum mono">&nbsp;</div><div class="pbody"><h2>Next</h2>'
         f'<p>The ten questions a security team asks before a device may enter a site are answered in <a href="{u("/security-review/")}">the device security review</a>. '
-        f'One site told as a scene, a freight train passing a wayside unit, is on <a href="{u("/wayside/")}">the rail wayside page</a>. '
+        f'One site told as a scene, a freight train passing a wayside unit, is on <a href="{u("/wayside/")}">the rail wayside page</a>. An airport laid out by network segment, curb to perimeter, is on <a href="{u("/airports/")}">the airports page</a>. '
         f'The software side, for critical infrastructure operators, is the critical infrastructure cybersecurity page on <a href="{REVIEW_SISTER}">codeatoms.ai</a>.</p></div></section>'
         f'</div></article>'
         + term_faq(path)
@@ -2262,6 +2262,59 @@ def underground_page():
     hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices along the drift.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4 devs">{devs}</div></div></section>'
     body = head + route + fig + hw + own_strip() + term_faq(path) + cta("Start with one section of one mine.", "print-timelapse")
     page(path, "Edge AI for US underground mines", "Edge AI for US underground mines: four stations from the portal to the working face, on devices and models the mine owns, with no signal needed below ground.", body, "/solutions/", ld=ld_faq(path))
+
+
+# Move 15 (ep32 proposed, ep33 built, 22 Dec 2026): /airports/, the first airport page and the first laid out by network
+# segment: four zones from the landside curb to the airfield perimeter, the device in each, the segment it reports into
+# and what keeps running when that segment is cut off. No airport, airline, operator, person or figure named; no
+# regulator named. Revert: git revert the ep33 commit.
+AIRPORT_Q = "?industry=airports"
+AIRPORT = [
+    ("Landside", "Curb, roads and parking", "Site Camera",
+     "Site Cameras watch the curb, the access roads and the parking structures. The vision model reads the video on the unit and sends an event when a lane blocks or a vehicle stays where it should not.",
+     "Reports into the landside IT segment.", "Each camera keeps reading and keeps its records on the unit until the link returns."),
+    ("Terminal", "Service areas and the baggage hall", "Site Camera, Field Band",
+     "Site Cameras cover the service corridors and the baggage hall. Ramp and baggage crews wear a Field Band that records where each crew member is and raises an alert on a fall or a missed check in.",
+     "Reports into the terminal OT segment, beside the baggage handling controls.", "The bands and cameras keep recording; nothing in the baggage system depends on them."),
+    ("Ramp", "Apron vehicles", "Fleet Vision Unit, Vehicle Interface Module",
+     "Tugs and service trucks carry a Fleet Vision Unit for the road and cab and a Vehicle Interface Module that reads the vehicle's own data. Events cover speed near aircraft, near misses and idle time.",
+     "Reports into the ramp OT segment over a radio the airport owns.", "Each vehicle keeps its events and hands them on when it is back in range."),
+    ("Airfield", "The perimeter", "Solar Relay, Patrol Gateway",
+     "Solar Relays carry the mesh along the perimeter fence where there is no power. A Patrol Gateway on the patrol vehicle collects events from the relays and the cameras it passes and shows them on a map in the cab.",
+     "Reports into the airfield OT segment, apart from the airfield lighting controls.", "The relays run on their own power and the gateway keeps the map live inside the vehicle."),
+]
+TERM_FAQ["/airports/"] = ("Questions from airport technology and security leads", [
+    ("Which network segment does each device sit on?",
+     "The one that already serves its zone: landside cameras on the IT segment, terminal and baggage units on the terminal OT segment, apron vehicles on the ramp segment and the perimeter on the airfield segment. Nothing needs a new path between segments.",
+     ("Where the device sits, drawn", "/inside-the-control-network/")),
+    ("How do events cross from OT to IT?",
+     "One way only, over a link the airport owns, into Command on the airport's own servers. Nothing on the IT side can reach back into a device on the OT side.",
+     ("The device security review", "/security-review/")),
+    ("What keeps running if OT is cut off from IT?",
+     "Everything in the field. Each device keeps reading with the model it carries and keeps its records on the unit, and the airport's own systems run as before because nothing in them depends on these devices.",
+     ("Run the disconnected restart test", "/acceptance-test/")),
+])
+
+
+def airports_link(text="Edge AI devices for US airports"):
+    return f'<a href="{u("/airports/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def airports_page():
+    path = "/airports/"
+    actions = f'<div class="actions">{pill(u("/build/") + AIRPORT_Q, "Request a deployment", True)}{pill("#zones", "Walk the zones")}</div>'
+    head = film_head("cams-sunset", "Deployments · Airports · Dallas and the United States", "Edge AI devices for US airports.", "From the landside curb to the airfield perimeter.", "Where each unit sits, which network segment it reports into, and what keeps running when OT is cut off from IT. Written from our Dallas headquarters for the airport technology and security lead.<br><br>Built inside your perimeter. Owned outright.", actions)
+    rows = "".join(f'<li><div class="pw mono">{i + 1:02d} · {e(w)}</div><div class="pd"><h3>{e(t)}</h3><p><b>{e(d)}.</b> {e(a)}</p></div><div class="ps"><span class="mono">Segment</span><p>{e(sg)}</p><span class="mono">When the segment is cut off</span><p>{e(k)}</p></div></li>' for i, (w, t, d, a, sg, k) in enumerate(AIRPORT))
+    zones = (f'<section class="pilot paper" id="zones"><div class="wrap">{label("The zones")}<h2>Four zones. Four segments.</h2>'
+             f'<ol class="ptime">{rows}</ol></div></section>')
+    seg = (f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("The segments")}<h2>Events cross from OT to IT one way.</h2>'
+           f'<p>Each device reports into the segment that already serves its zone. Events leave the OT side one way only, over a link the airport owns, into Command on the airport\'s own servers.</p>'
+           f'<p>Nothing on the IT side can reach back into a device. The video stays on the unit; only events and the short clips you choose move.</p></div>'
+           f'<aside>{label("Read next")}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn")}{pill(u("/security-review/"), "The device security review")}{pill(u("/acceptance-test/"), "The disconnected restart test")}{pill(u("/united-states/"), "Edge AI devices in the United States")}</aside></div></div></section>')
+    devs = "".join(product_card(PBY[d]) for d in ("site-camera", "field-band", "fleet-vision-unit", "patrol-gateway"))
+    hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices across the airport.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4 devs">{devs}</div></div></section>'
+    body = head + zones + seg + hw + own_strip() + term_faq(path) + cta("Start with one zone of one airport.", "print-timelapse")
+    page(path, "Edge AI devices for US airports", "Edge AI devices for US airports: four zones from the landside curb to the airfield perimeter, the network segment each reports into, and what runs when OT is cut off.", body, "/solutions/", ld=ld_faq(path))
 
 
 # Move 13 (ep30 proposed, ep31 built, 20 Dec 2026): /one-event/, the first specimen page. One gate event as a Site Camera
@@ -2539,7 +2592,7 @@ def build_page():
 <p class="sent" hidden>Request received. An engineer will reply by email. Meanwhile, <a href="{u(PROFILE_PDF)}" download>our company profile</a> is yours to send on.</p>
 <p class="fail" hidden>That did not send. Please write to {CONTACT}.</p>
 </form></div></div></section>
-<script>(function(){{if(/industry=ports/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Ports and terminals: ';if(window.gtag)gtag('event','ports_request_open');}}}})();(function(){{if(/industry=mining/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Underground mining: ';if(window.gtag)gtag('event','mining_request_open');}}}})();(function(){{if(/industry=rail/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Rail wayside: ';if(window.gtag)gtag('event','wayside_request_open');}}}})();(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
+<script>(function(){{if(/industry=ports/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Ports and terminals: ';if(window.gtag)gtag('event','ports_request_open');}}}})();(function(){{if(/industry=airports/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Airports: ';if(window.gtag)gtag('event','airports_request_open');}}}})();(function(){{if(/industry=mining/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Underground mining: ';if(window.gtag)gtag('event','mining_request_open');}}}})();(function(){{if(/industry=rail/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Rail wayside: ';if(window.gtag)gtag('event','wayside_request_open');}}}})();(function(){{if(/kind=partner/.test(location.search)){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value='Partner deployment for a client: ';if(window.gtag)gtag('event','partner_request_open');}}}})();(function(){{if(/qty=pilot/.test(location.search)){{var r=document.querySelector('input[name=Quantity][value^="Pilot"]');if(r)r.checked=true;}}if(/timeline=pilot/.test(location.search)){{var t=document.querySelector('input[name=Timeline]');if(t&&!t.value)t.value='Ninety day pilot, starting next quarter';if(window.gtag)gtag('event','pilot_request_open');}}}})();(function(){{var l=location.search.match(/link=(none|private|public)/);if(l){{var p={{none:'Air gapped',private:'Private',public:'Public'}}[l[1]];var r=document.querySelector('input[name=Connectivity][value^="'+p+'"]');if(r)r.checked=true;}}}})();(function(){{if(/origin=us/.test(location.search)){{var r=document.querySelector('input[name=Origin][value^="US origin"]');if(r)r.checked=true;}}}})();(function(){{var c=location.search.match(/country=([a-z]+)/);var cm={json.dumps({c['code']: c['name'] for c in COUNTRY_PAGES.values()})};if(c&&cm[c[1]]){{var f=document.querySelector('input[name=Country]');if(f&&!f.value)f.value=cm[c[1]];}}}})();(function(){{var i=location.search.match(/industry=([a-z]+)/);var im={json.dumps({ip["slug"].split("-")[0]: n for n, ip in IND_PAGES.items()})};if(i&&im[i[1]]){{var t=document.querySelector('textarea[name=Requirement]');if(t&&!t.value)t.value=im[i[1]]+': ';}}}})();(function(){{var m=location.search.match(/platform=([a-z-]+)/);if(!m)return;var map={json.dumps({p["slug"]: p["name"] for p in PRODUCTS})};var s=document.querySelector('select[name=Platform]');if(map[m[1]])s.value=map[m[1]];}})();</script>'''
     head = page_head("Deployments", "Request a deployment.", "From a single pilot to a national fleet, built inside your perimeter. You keep the design, the parts list and the keys.")
     page("/build/", "Request a deployment", "Request an edge AI deployment: say what must be sensed, sent or controlled, and an engineer replies with questions, a deployment outline and a pilot plan.", head + form, "")
 
@@ -2570,7 +2623,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/", "/one-event/", "/tender-questions/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/", "/one-event/", "/tender-questions/", "/airports/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -2635,7 +2688,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); one_event_page(); tender_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); airports_page(); one_event_page(); tender_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

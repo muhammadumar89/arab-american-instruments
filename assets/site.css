@@ -482,6 +482,7 @@ main [id]{scroll-margin-top:84px}
 .ptime p{font-size:15.5px;line-height:1.55;margin:0}
 .ptime .ps .mono{display:block;margin:5px 0 8px;font-size:11.5px}
 .ptime .ps p{font-size:14.5px}
+.ptime .ps p+.mono{margin-top:18px}
 .pilot .actions{display:flex;gap:12px;flex-wrap:wrap}
 .paper .plink,.paper .plink a{color:var(--ink2)}.paper .plink a{border-bottom:1px solid rgba(0,0,0,.3)}
 .steps .plink a,.detail aside p a{border-bottom:1px solid var(--rule2)}
