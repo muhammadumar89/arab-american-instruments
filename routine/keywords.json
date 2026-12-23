@@ -103,15 +103,15 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/",
    "page": "/",
    "clicks": 3,
-   "impressions": 42,
+   "impressions": 43,
    "position": 2.0,
-   "window_days": 90,
+   "window_days": 28,
    "last_fix": {
     "commit": "fc0b91f",
     "what": "home Before you deploy row: internal links in their own words to security review, control network, acceptance test, wayside, underground, deploy with us (0 GA4 views on each)",
@@ -121,14 +121,14 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/solutions/",
    "page": "/solutions/",
    "clicks": 0,
-   "impressions": 18,
-   "position": 11.1,
+   "impressions": 24,
+   "position": 10.5,
    "window_days": 28,
    "last_fix": {
     "commit": "pending ep23 push",
@@ -157,15 +157,15 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/about/",
    "page": "/about/",
    "clicks": 0,
-   "impressions": 47,
-   "position": 20.0,
-   "window_days": 90
+   "impressions": 55,
+   "position": 18.9,
+   "window_days": 28
   },
   {
    "first_seen": "2026-11-24",
@@ -181,14 +181,14 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-17",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/solutions/airgap/",
    "page": "/solutions/airgap/",
    "clicks": 0,
-   "impressions": 22,
-   "position": 60.3,
+   "impressions": 34,
+   "position": 55.9,
    "window_days": 28
   },
   {
@@ -211,15 +211,15 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/products/cameras/",
    "page": "/products/cameras/",
    "clicks": 0,
-   "impressions": 32,
-   "position": 58.0,
-   "window_days": 90
+   "impressions": 35,
+   "position": 57.9,
+   "window_days": 28
   },
   {
    "first_seen": "2026-11-24",
@@ -289,15 +289,15 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/products/workforce/",
    "page": "/products/workforce/",
    "clicks": 0,
-   "impressions": 86,
-   "position": 6.9,
-   "window_days": 90,
+   "impressions": 139,
+   "position": 6.7,
+   "window_days": 28,
    "last_fix": {
     "commit": "c6f7282",
     "what": "FAQ section headed Questions about equipment for remote workers, three answers in the searcher words (query arabic equipment for remote workers at position 8)",
@@ -433,19 +433,19 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/hardware/vehicle-interface-module/",
    "page": "/hardware/vehicle-interface-module/",
    "clicks": 0,
-   "impressions": 62,
-   "position": 42.0,
-   "window_days": 90
+   "impressions": 73,
+   "position": 42.7,
+   "window_days": 28
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-17",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/lab/what-is-air-gapped-ai/",
@@ -541,15 +541,15 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/hardware/patrol-gateway/",
    "page": "/hardware/patrol-gateway/",
    "clicks": 0,
-   "impressions": 41,
+   "impressions": 51,
    "position": 5.7,
-   "window_days": 90,
+   "window_days": 28,
    "last_fix": {
     "commit": "353cf01",
     "what": "questions block in searcher words with FAQPage data: vehicle mesh gateway, search mode, beyond cellular cover",
@@ -601,14 +601,14 @@
   },
   {
    "first_seen": "2026-12-01",
-   "last_seen": "2026-12-17",
+   "last_seen": "2026-12-23",
    "status": "open",
    "kind": "page",
    "term": "/solutions/sovereignty/",
    "page": "/solutions/sovereignty/",
    "clicks": 0,
-   "impressions": 21,
-   "position": 30.5,
+   "impressions": 32,
+   "position": 41.4,
    "window_days": 28
   },
   {
