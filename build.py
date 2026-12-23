@@ -1330,7 +1330,7 @@ def term_links():
 
 # ep30 (19 Dec 2026): GA4 28 days showed 0 views on the deep pages built by moves 7 to 12; the home page carries 85 of
 # 100 views, so a second jump row under Explore links them in their own words. Revert: delete DEEP_LINKS and deep_links().
-DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Airports, curb to perimeter", "/airports/"), ("Questions to put in your tender", "/tender-questions/"), ("Deploy with us", "/deploy-with-us/")]
+DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Airports, curb to perimeter", "/airports/"), ("Questions to put in your tender", "/tender-questions/"), ("The devices behind each CodeNinja design", "/designs/"), ("Deploy with us", "/deploy-with-us/")]
 
 
 def deep_links():
@@ -1682,7 +1682,7 @@ def about():
         brows += f'<div class="leader">{fig}{pan}</div>'
     board = f'<section class="team"><div class="wrap"><div class="head">{label("Board")}<h2>Backed by sAi Venture Capital.</h2><p class="lede">sAi Venture Capital led CodeNinja\'s investment round in December 2023 and holds a seat on the board.</p></div>{brows}</div></section>'
     faq_html = "".join(f'<div class="qa"><h2>{e(q)}</h2><p class="lede">{e(a)}</p></div>' for q, a in ABOUT_FAQ)
-    faq = f'<section class="faq"><div class="wrap">{label("In brief")}{faq_html}<p class="plink"><a href="{u("/profile/")}">Read the company profile</a> or <a href="{u(PROFILE_PDF)}" download>download it as a PDF</a>.</p><p class="plink">{partner_link()}</p></div></section>'
+    faq = f'<section class="faq"><div class="wrap">{label("In brief")}{faq_html}<p class="plink"><a href="{u("/profile/")}">Read the company profile</a> or <a href="{u(PROFILE_PDF)}" download>download it as a PDF</a>.</p><p class="plink">{partner_link()}</p><p class="plink">{designs_link()}</p></div></section>'
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ABOUT_FAQ]}
     body = (
@@ -2106,7 +2106,7 @@ def partner_page():
     st = "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in PARTNER_STEPS)
     steps = (f'<section class="steps"><div class="wrap">{label("Three steps")}<ol>{st}</ol>'
              f'<p class="plink">{pilot_link("See the ninety day pilot the partner runs with us, week by week")}</p></div></section>')
-    sister = (f'<section class="detail"><div class="wrap"><p class="lede">The software side, for the same firms, is the consulting partners page on <a href="{PARTNER_SISTER}">codeatoms.ai</a>. '
+    sister = (f'<section class="detail"><div class="wrap"><p class="lede">The software side, for the same firms, is the consulting partners page on <a href="{PARTNER_SISTER}">codeatoms.ai</a>. The devices behind each of its US designs are on <a href="{u("/designs/")}">one page</a>. '
               f'Before a device enters a client site, its security team can read <a href="{u("/security-review/")}">the device security review</a> and <a href="{u("/inside-the-control-network/")}">one drawing of where the device sits</a>, and run <a href="{u("/acceptance-test/")}">the disconnected restart test</a> on the pilot units.</p>'
               f'<div class="actions"><a class="btn" href="{u("/build/") + PARTNER_Q}">Request a partner deployment</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a></div></div></section>')
     body = head + three + steps + sister + term_faq(path) + cta("Bring us the requirement. Keep the client.", "print-timelapse")
@@ -2478,6 +2478,83 @@ def tender_link(text="Questions to put in your tender"):
     return f'<a href="{u("/tender-questions/")}">{e(text)} <i>&rarr;</i></a>'
 
 
+# Move 16 (ep33 proposed, ep34 built, 23 Dec 2026): /designs/, the first AAI page organised by another agent's output:
+# one row per public US design on codeatoms.ai, each naming the AAI devices that would run it on site, the AAI page for
+# that sector and the design itself. Read from the codeatoms.ai sitemap on 23 Dec; no operator, person or figure named;
+# design titles are written in plain words, never the sister page's own title. Revert: git revert the ep34 commit.
+SISTER = "https://codeatoms.ai"
+SISTER_DESIGNS = [
+    ("Ports", "A governed digital twin for a port authority",
+     "Berths, gates, cranes and the yard in one twin the port authority runs on its own servers.",
+     ("site-camera", "patrol-gateway", "solar-relay"), ("One gate event, field by field", "/one-event/"), "/port-digital-twin-us/"),
+    ("Water", "One data model for a municipal water utility",
+     "The historian, maintenance, map, laboratory and permit records of one water utility, joined in one model.",
+     ("site-camera", "solar-relay", "field-band"), ("Edge AI for utility and grid inspection", "/industries/utilities-and-grid/"), "/water-utility-ontology-us/"),
+    ("Water and gas", "One plant side model across water, wastewater and gas control",
+     "A model beside the control systems that watches all three and holds every command for a person to approve.",
+     ("site-camera", "solar-relay"), ("Where the device sits, drawn", "/inside-the-control-network/"), "/water-gas-control-defence-us/"),
+    ("Freight rail", "Wayside bearing watch",
+     "One bearing model across the railroad's wayside detectors, ranking which cars to set out first.",
+     ("site-camera", "solar-relay", "patrol-gateway"), ("Rail wayside, as a scene", "/wayside/"), "/wayside-bearing-watch-us/"),
+    ("Freight rail", "Wayside trend watch",
+     "Every car and locomotive trended from site to site into one ranked queue the maintenance team acts on.",
+     ("site-camera", "solar-relay", "patrol-gateway"), ("Rail wayside, as a scene", "/wayside/"), "/wayside-detector-trending-rail-us/"),
+    ("Commuter rail", "Condition watch for a commuter rail fleet",
+     "Live condition of every car in a commuter fleet, with maintenance ranked before a fault takes a car out of service.",
+     ("fleet-vision-unit", "vehicle-interface-module", "charging-dock"), ("Fleet Vision Unit", "/hardware/fleet-vision-unit/"), "/rail-fleet-condition-monitoring-us/"),
+    ("Warehousing", "A live twin of warehouse sites",
+     "Slotting, docks, yards and safety vision across several warehouse sites, built from the operator's own data.",
+     ("site-camera", "field-band", "charging-dock"), ("Edge AI devices by industry", "/industries/"), "/warehouse-digital-twin-us/"),
+    ("Vehicle depots", "One operating model for a vehicle rebuild depot",
+     "Every power pack, machine tool, test run and work order in a rebuild depot linked to its own system of record.",
+     ("vehicle-interface-module", "site-camera", "field-band"), ("The disconnected restart test", "/acceptance-test/"), "/factory-ontology-rebuild-depot-us/"),
+    ("Utilities", "OT vulnerability management at a utility",
+     "One fleet model and three drafting agents that turn every new advisory into a plan for the utility's own assets.",
+     ("site-camera", "patrol-gateway"), ("The device security review", "/security-review/"), "/ot-vulnerability-utility-us/"),
+    ("Utilities", "OT security monitoring and audit evidence",
+     "Passive sensors on the control networks, one way out, turned into the evidence an auditor asks for.",
+     ("site-camera", "solar-relay"), ("Where the device sits, drawn", "/inside-the-control-network/"), "/ot-security-cip-evidence-us/"),
+]
+TERM_FAQ["/designs/"] = ("Questions about the designs and the devices", [
+    ("Who builds the design?",
+     "CodeNinja Atoms, on codeatoms.ai. Each design is the software side: the data model, the models and the agents that run on the operator's own servers.",
+     ("CodeNinja Atoms designs", SISTER + "/")),
+    ("Who supplies the devices?",
+     "We do. Arab American Instruments supplies and deploys the devices that sense, send and control on site, running open weight models inside your perimeter.",
+     ("All hardware", "/hardware/")),
+    ("Who owns both?",
+     "You do. The design, the devices, the models and every record they make are handed over to the operator. Both companies are part of CodeNinja.",
+     ("How ownership works", "/supply-chain/")),
+])
+
+
+def designs_link(text="Edge AI devices behind each CodeNinja design"):
+    return f'<a href="{u("/designs/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def designs_page():
+    path = "/designs/"
+    actions = f'<div class="actions">{pill("#designs", "See the designs", True)}{pill(u("/build/"), "Request a deployment")}</div>'
+    head = film_head("control-room", "Deployments · United States", "Edge AI devices behind each CodeNinja design.", "The software on codeatoms.ai. The devices on site from us.",
+                     "CodeNinja Atoms publishes designs for US ports, water, rail, warehouses, depots and utilities. Each row below names the devices that would run that design on site, our page for the sector, and the design itself.", actions, path)
+    rows = ""
+    for i, (sector, title, what, devs, page_link, href) in enumerate(SISTER_DESIGNS):
+        dl = ", ".join(f'<a href="{dev_url(PBY[d])}">{e(PBY[d]["name"])}</a>' for d in devs)
+        rows += (f'<li><div class="pw mono">{i + 1:02d} · {e(sector)}</div><div class="pd"><h3>{e(title)}</h3><p>{e(what)}</p>'
+                 f'<p class="plink"><a href="{SISTER + href}" rel="noopener">Read the design on codeatoms.ai <i>&rarr;</i></a></p></div>'
+                 f'<div class="ps"><span class="mono">Devices on site</span><p>{dl}</p><span class="mono">Our page</span><p><a href="{u(page_link[1])}">{e(page_link[0])}</a></p></div></li>')
+    grid = (f'<section class="pilot paper" id="designs"><div class="wrap">{label("The designs")}<h2>Ten designs. The devices under each.</h2>'
+            f'<ol class="ptime">{rows}</ol></div></section>')
+    split_ = (f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("Who does what")}<h2>One design. One set of devices. One owner.</h2>'
+              f'<p>The design is the software: the data model, the models and the agents, on the operator\'s own servers. The devices sense, send and control on site, and run open weight models inside the perimeter.</p>'
+              f'<p>Both are handed over to the operator. Nothing in either reports to us.</p></div>'
+              f'<aside>{label("Read next")}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn")}{pill(u("/security-review/"), "The device security review")}{pill(u("/deploy-with-us/"), "Deploy with us")}</aside></div></div></section>')
+    devs = "".join(product_card(PBY[d]) for d in ("site-camera", "solar-relay", "patrol-gateway", "vehicle-interface-module"))
+    hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices these designs call for most.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4 devs">{devs}</div></div></section>'
+    body = head + grid + split_ + hw + own_strip() + term_faq(path) + cta("Pick a design. We bring the devices.", "print-timelapse")
+    page(path, "Edge AI devices behind each CodeNinja design", "The edge AI devices that run each CodeNinja design on site: US ports, water, rail, warehouses, depots and utilities, with the design on codeatoms.ai.", body, "/about/", ld=ld_faq(path))
+
+
 def tender_page():
     path = "/tender-questions/"
     actions = f'<div class="actions">{pill("#questions", "Read the questions", True)}{pill(u("/build/") + TENDER_Q, "Request a deployment")}</div>'
@@ -2638,7 +2715,7 @@ def llms():
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
             "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
-    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/", "/one-event/", "/tender-questions/", "/airports/")),
+    groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/", "/one-event/", "/tender-questions/", "/airports/", "/designs/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
               ("Solutions", lambda p: p.startswith("/solutions/") or p.startswith("/industries/")),
@@ -2703,7 +2780,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); airports_page(); one_event_page(); tender_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); airports_page(); one_event_page(); tender_page(); designs_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()

@@ -138,6 +138,12 @@ def pick(day=None):
     frozen_pages = {x.get("page") for term, x in trend().items() if x["frozen"] for x in [x]}
     rows = load()["rows"]
     pages = [r for r in rows if r.get("kind") == "page" and r.get("impressions") and r.get("position") is not None]
+    # Only rows seen in the latest Search Console read count: a page that dropped out of the
+    # table keeps its old numbers in the mirror and must never be picked (ep33 not_good).
+    seen = [r.get("last_seen") for r in pages if r.get("last_seen")]
+    if seen:
+        newest = datetime.date.fromisoformat(max(seen))
+        pages = [r for r in pages if r.get("last_seen") and (newest - datetime.date.fromisoformat(r["last_seen"])).days <= 3]
     def fresh(r):
         f = (r.get("last_fix") or {}).get("day")
         return (not f) or (day - datetime.date.fromisoformat(f)).days > 14
