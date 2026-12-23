@@ -60,11 +60,11 @@
   "metric": "GA4 views and form starts on /united-states/, form requests carrying Model origin, Search Console impressions on the page by 23 Dec",
   "revert": "git revert the commit that adds the page and the form field",
   "n": 3,
-  "status": "executed",
+  "status": "dropped",
   "execute_day": "2026-12-10",
   "judge_day": "2026-12-23",
-  "outcome": "10 Dec ep21: /united-states/ live from Dallas (dallas-sunset film, four devices, perimeter list, three FAQ incl. US origin models, links to americanstack.ai register and codeatoms.ai/us-origin-open-weights/), Model origin fieldset on /build/ with ?origin=us preselect, Lambda aai-deployment-request now carries Origin into the email, Dallas footer link; commit c6f7282; revert: git revert c6f7282 and redeploy the previous handler.py",
-  "executed_in_episode": 21
+  "outcome": "Judged 23 Dec ep34: /united-states/ 1 Search Console impression at 4.0 in 28 days, no request carrying Model origin (0 genuine requests). Dropped as a move; the page stays live as the Dallas entity page.",
+  "executed_in_episode": 34
  },
  {
   "day": "2026-12-10",
@@ -356,8 +356,30 @@
   "revert": "git revert the commit that adds /designs/",
   "execute_day": "2026-12-23",
   "judge_day": "2027-01-05",
-  "status": "proposed",
+  "status": "executed",
   "n": 16,
+  "outcome": "/designs/ live: ten public US designs on codeatoms.ai (ports, water, water and gas, two wayside, commuter rail, warehouse, depot, two utility OT), devices on site and our page per row, three FAQPage questions, linked from home Before you deploy, /about/ and /deploy-with-us/; imaging design left out (no device fit); commit cbaee48; IndexNow 200; revert: git revert cbaee48",
+  "executed_in_episode": 34
+ },
+ {
+  "day": "2026-12-23",
+  "episode": 34,
+  "move": "Publish the first AAI dataset: a device register an integrator drops into a bill of materials, /hardware/register/ with devices.csv and devices.json at the root, one row per public device (name, what it senses, sends or controls, how it links, power, runs with no network, models it runs, sectors, AAI page, CodeNinja designs that call for it)",
+  "hypothesis": "The US channel has moved to systems integrators (first call 5 Jan) and both sister sites now hand integrators a kit or brief that lists designs; an integrator builds a bill of materials from rows, not pages. A clean register they can paste turns AAI devices into line items in their documents, and gives AI engines one machine readable source for what each device is.",
+  "grounded_in": [
+   "rd_context_stream relationships 23 Dec: programs not projects, integrators as the US channel; rg_response_intelligence first US integrator call 5 Jan",
+   "pks_episodes ep22 23 Dec: americanstack.ai /integrators/ live with a one page PDF brief; pks_moves 542a8efa replaced saturated page moves with a dataset and an integrator kit",
+   "rd_moves 23 Dec: codeatoms.ai integrator co-build kit PDF approved, listing US designs an integrator delivers"
+  ],
+  "why_new": "AAI has never published a dataset or a file meant to be pasted into a buyer's own system; every move so far was a page. Sister sites saw page saturation and moved to datasets.",
+  "first_step": "Run of 24 Dec: in build.py add REGISTER built from PRODUCTS and SISTER_DESIGNS (fields: device, category, senses_sends_controls, links, power, runs_with_no_network, models, sectors, page_url, designs[] as codeatoms.ai URLs); write site/devices.csv and site/devices.json in extras(); register_page() at /hardware/register/ titled Edge AI device register for integrators, a table in the paper system (stacks on phones), Download CSV and JSON buttons with gtag register_download, Dataset JSON-LD (name, description, license CC BY 4.0, distribution csv and json, creator Organization), three FAQPage questions; link from /deploy-with-us/, /hardware/, /designs/ and llms.txt; IndexNow. Public device names only; no chips, boards, bytes, camera counts, prices or build status; no hyphens; field names are words with underscores in the files only, shown as words on the page.",
+  "owner": "routine",
+  "metric": "GA4 register_download events and views on /hardware/register/, Search Console impressions on it, by 6 Jan",
+  "revert": "git revert the commit that adds /hardware/register/ and the two files",
+  "n": 17,
+  "status": "proposed",
+  "execute_day": "2026-12-24",
+  "judge_day": "2027-01-06",
   "outcome": "",
   "executed_in_episode": null
  }

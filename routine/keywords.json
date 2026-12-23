@@ -4565,6 +4565,108 @@
    "page": "/solutions/sovereignty/",
    "gsc_impressions": null,
    "gsc_position": null
+  },
+  {
+   "day": "2026-12-23",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai",
+    "novumsignals.com",
+    "linkedin.com"
+   ],
+   "page": null,
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-23",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "palantir.com",
+    "hpe.com",
+    "cisco.com",
+    "redhat.com",
+    "dell.com",
+    "mirantis.com",
+    "premai.io",
+    "arm.com"
+   ],
+   "page": null,
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-23",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "nvidia.com",
+    "ibm.com",
+    "reddit.com",
+    "cisco.com",
+    "edgeimpulse.com",
+    "redhat.com",
+    "arm.com",
+    "aimultiple.com"
+   ],
+   "page": null,
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-23",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "min.io",
+    "iternal.ai",
+    "h2o.ai",
+    "cohere.com",
+    "reddit.com",
+    "go.ai",
+    "youtube.com"
+   ],
+   "page": null,
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-23",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "camthink.ai",
+    "i-pro.com",
+    "everfocus.com",
+    "cediaexpo.com",
+    "st.com",
+    "hailo.ai"
+   ],
+   "page": null,
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-23",
+   "term": "sovereign edge AI",
+   "google_position": null,
+   "top10": [
+    "nutanix.com",
+    "forecr.io",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "cisco.com",
+    "redhat.com",
+    "spectrocloud.com",
+    "cset.georgetown.edu",
+    "mckinsey.com"
+   ],
+   "page": null,
+   "gsc_impressions": null,
+   "gsc_position": null
   }
  ]
 }

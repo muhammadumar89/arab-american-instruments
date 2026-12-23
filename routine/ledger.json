@@ -1951,6 +1951,47 @@
    "gap_records": [],
    "reward": 6,
    "summary": "Episode 33: move 15 /airports/ live (c447cc8), four zones by network segment, airport prefill, linked from four pages; zone label spacing fix at 375; Vehicle Interface Module questions block for vehicle gateway module queries (e6d22f3); brand 1, five locked terms absent; GSC 28d 3/535/31.8 (was 3/484/32.5); GA4 28d 104 views; request Lambda one bot drop, 0 genuine requests; move 2 /saudi-arabia/ judged dropped; move 16 /designs/ proposed. Reward 6."
+  },
+  {
+   "episode": 34,
+   "day": "2026-12-23",
+   "run_id": "aai-site-daily 2026-12-23",
+   "kind": "routine",
+   "channels": {
+    "google": {
+     "Arab American Instruments": 1,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null
+    },
+    "gsc": {
+     "clicks": 3,
+     "impressions": 573,
+     "position": 31,
+     "window": "28 days to 21 Dec"
+    },
+    "links": {
+     "external": 5,
+     "earned_referring_domains": 1
+    },
+    "design": "/designs/ side links underlined 3b99b7f",
+    "move_executed": "16 /designs/ cbaee48",
+    "move_proposed": "17 device register"
+   },
+   "defects": [
+    "designs-ps-links fixed"
+   ],
+   "feedback_applied": [
+    "da034182-09f1-4faf-85ef-af2c82bc5eb9"
+   ],
+   "lessons_added": [
+    "ep34 same origin Google fetch"
+   ],
+   "gap_records": [],
+   "reward": 6,
+   "summary": "Episode 34: move 16 /designs/ live (cbaee48), side links underlined (3b99b7f), brand 1, five terms absent, GSC 3/573/31, move 3 dropped, move 17 proposed. Reward 6."
   }
  ],
  "feedback": [
@@ -2582,6 +2623,22 @@
     "The preview pane needed an approval nobody could give, so shots came from headless Chrome only. Next run: use shot.sh straight away, do not try preview_start in an unattended run.",
     "Search Console Links and Bing not read this run. Next run: read Links before the move work.",
     "aai_keywords pick returns a stale page row (last seen 7 Dec). Next run: upsert Search Console Pages rows (28 days) before calling pick."
+   ],
+   "status": "open"
+  },
+  {
+   "episode": 34,
+   "day": "2026-12-23",
+   "verdict": "pending",
+   "went_well": [
+    "Move 16 /designs/ live and IndexNow 200",
+    "Links read before move work; Pages upserted before pick",
+    "Google read by same origin fetch, no wall"
+   ],
+   "not_good": [
+    "GA4 and Lambda logs not read. Next run: read both before the move work.",
+    "Move 3 first marked won from an unchecked claim. Next run: read the move metric before marking.",
+    "No locked term fix. Next run: make the /products/workforce/ fix pick names."
    ],
    "status": "open"
   }

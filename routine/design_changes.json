@@ -419,6 +419,18 @@
    "revert": "delete the line .ptime .ps p+.mono{margin-top:18px} in assets/site.css",
    "episode": 33,
    "day": "2026-12-22"
+  },
+  {
+   "page": "/designs/",
+   "width": "375",
+   "what": "links in the paper timeline side column (.ptime .ps a) underlined in ink with a paper rule colour, 6px tap padding",
+   "why": "device and page links on /designs/ read as plain text on the paper section",
+   "before": "raw/shots/2026-12-23/designs-375.png",
+   "after": "raw/shots/2026-12-23/designs-375-after.png (pair: designs-links-before-after-375.png)",
+   "commit": "3b99b7f",
+   "revert": "git revert 3b99b7f (or delete the two .ptime .ps a rules in assets/site.css)",
+   "episode": 34,
+   "day": "2026-12-23"
   }
  ]
 }
