@@ -1330,7 +1330,7 @@ def term_links():
 
 # ep30 (19 Dec 2026): GA4 28 days showed 0 views on the deep pages built by moves 7 to 12; the home page carries 85 of
 # 100 views, so a second jump row under Explore links them in their own words. Revert: delete DEEP_LINKS and deep_links().
-DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Airports, curb to perimeter", "/airports/"), ("Questions to put in your tender", "/tender-questions/"), ("The devices behind each CodeNinja design", "/designs/"), ("Deploy with us", "/deploy-with-us/")]
+DEEP_LINKS = [("The device security review", "/security-review/"), ("Where the device sits, drawn", "/inside-the-control-network/"), ("The disconnected restart test", "/acceptance-test/"), ("Rail wayside, as a scene", "/wayside/"), ("Underground mines, portal to face", "/underground/"), ("One gate event, field by field", "/one-event/"), ("Airports, curb to perimeter", "/airports/"), ("Questions to put in your tender", "/tender-questions/"), ("The devices behind each CodeNinja design", "/designs/"), ("The device register, as a file", "/hardware/register/"), ("Deploy with us", "/deploy-with-us/")]
 
 
 def deep_links():
@@ -1438,7 +1438,7 @@ def hardware():
             p = PBY[d]
             spec = "; ".join(f"{a}: {b}" for a, b in p["specs"][:2])
             rows += f'<tr data-s="{d}"><td><a href="{dev_url(p)}"><b>{e(p["name"])}</b><br><span>{e(TAGLINES.get(d, p["kind"]))}</span></a></td><td data-l="Category">{e(c["name"])}</td><td class="specs" data-l="At a glance">{e(spec)}</td></tr>'
-    table = f'<section class="hwtable"><div class="wrap"><div class="tw"><table class="data"><thead><tr><th>Device</th><th>Category</th><th>At a glance</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>'
+    table = f'<section class="hwtable"><div class="wrap"><div class="tw"><table class="data"><thead><tr><th>Device</th><th>Category</th><th>At a glance</th></tr></thead><tbody>{rows}</tbody></table></div><p class="plink">{register_link("Download every device as one row: the device register")}</p></div></section>'
     cards = "".join(product_card(p) for p in PRODUCTS)
     grid = f'<section class="cards"><div class="wrap"><div class="grid3">{cards}</div></div></section>'
     page("/hardware/", "All hardware", "Every Arab American Instruments device at a glance.", head + term_qa("/hardware/") + table + grid + lab_section("/hardware/") + own_strip() + term_faq("/hardware/") + cta(), "/products/", ld=ld_faq("/hardware/"))
@@ -2106,7 +2106,7 @@ def partner_page():
     st = "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in PARTNER_STEPS)
     steps = (f'<section class="steps"><div class="wrap">{label("Three steps")}<ol>{st}</ol>'
              f'<p class="plink">{pilot_link("See the ninety day pilot the partner runs with us, week by week")}</p></div></section>')
-    sister = (f'<section class="detail"><div class="wrap"><p class="lede">The software side, for the same firms, is the consulting partners page on <a href="{PARTNER_SISTER}">codeatoms.ai</a>. The devices behind each of its US designs are on <a href="{u("/designs/")}">one page</a>. '
+    sister = (f'<section class="detail"><div class="wrap"><p class="lede">The software side, for the same firms, is the consulting partners page on <a href="{PARTNER_SISTER}">codeatoms.ai</a>. The devices behind each of its US designs are on <a href="{u("/designs/")}">one page</a>, and every device is one row in <a href="{u("/hardware/register/")}">the device register</a>, free to download. '
               f'Before a device enters a client site, its security team can read <a href="{u("/security-review/")}">the device security review</a> and <a href="{u("/inside-the-control-network/")}">one drawing of where the device sits</a>, and run <a href="{u("/acceptance-test/")}">the disconnected restart test</a> on the pilot units.</p>'
               f'<div class="actions"><a class="btn" href="{u("/build/") + PARTNER_Q}">Request a partner deployment</a><a class="btn ghost" href="{u("/profile/")}">Company profile</a></div></div></section>')
     body = head + three + steps + sister + term_faq(path) + cta("Bring us the requirement. Keep the client.", "print-timelapse")
@@ -2548,7 +2548,7 @@ def designs_page():
     split_ = (f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("Who does what")}<h2>One design. One set of devices. One owner.</h2>'
               f'<p>The design is the software: the data model, the models and the agents, on the operator\'s own servers. The devices sense, send and control on site, and run open weight models inside the perimeter.</p>'
               f'<p>Both are handed over to the operator. Nothing in either reports to us.</p></div>'
-              f'<aside>{label("Read next")}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn")}{pill(u("/security-review/"), "The device security review")}{pill(u("/deploy-with-us/"), "Deploy with us")}</aside></div></div></section>')
+              f'<aside>{label("Read next")}{pill(u("/inside-the-control-network/"), "Where the device sits, drawn")}{pill(u("/security-review/"), "The device security review")}{pill(u("/hardware/register/"), "The device register")}{pill(u("/deploy-with-us/"), "Deploy with us")}</aside></div></div></section>')
     devs = "".join(product_card(PBY[d]) for d in ("site-camera", "solar-relay", "patrol-gateway", "vehicle-interface-module"))
     hw = f'<section class="cards"><div class="wrap"><div class="head">{label("Hardware")}<h2>The devices these designs call for most.</h2><a class="btn ghost" href="{u("/hardware/")}">All hardware</a></div><div class="grid4 devs">{devs}</div></div></section>'
     body = head + grid + split_ + hw + own_strip() + term_faq(path) + cta("Pick a design. We bring the devices.", "print-timelapse")
@@ -2586,6 +2586,134 @@ def tender_page():
     page(path, "Edge AI devices: questions to put in your tender", "Twelve questions to put in a tender for edge AI devices: keys, design files, operation with no network, data, open weight models and acceptance.", body + script, "/solutions/", ld=ld_faq(path))
     with open(os.path.join(OUT, TENDER_TXT.strip("/")), "w") as fh:
         fh.write(tender_text())
+
+
+# Move 17 (ep34 proposed, ep35 built, 24 Dec 2026): the device register at /hardware/register/, the first AAI dataset.
+# One row per public device, built from PRODUCTS, INDUSTRIES and SISTER_DESIGNS, written as devices.csv and devices.json
+# at the root for an integrator to drop into a bill of materials. Only claims already on the site. Revert: git revert the ep35 commit.
+REGISTER_CSV = "/devices.csv"
+REGISTER_JSON = "/devices.json"
+REGISTER_FIELDS = [
+    ("device", "Device", "The public name of the device."),
+    ("category", "Category", "The product family it belongs to."),
+    ("what_it_does", "What it does", "What it senses, sends or controls."),
+    ("links", "Links", "How it connects to the vehicle, the site or the next device."),
+    ("power", "Power", "What it runs on."),
+    ("runs_with_no_network", "With no network", "What keeps working when every outside link is down."),
+    ("models", "Models", "Where the open weight models run."),
+    ("sectors", "Sectors", "Where it is deployed."),
+    ("page_url", "Page", "The page for the device on this site."),
+    ("designs", "Designs", "The CodeNinja Atoms designs that call for it."),
+]
+ON_UNIT = "Open weight vision models, on the unit"
+TO_HOST = "Feeds the open weight models you host with Command"
+REGISTER_FACTS = {
+    "fleet-vision-unit": ("Cellular and GPS, with store and forward when there is no signal", "Vehicle supply through the Vehicle Interface Module",
+                          "Yes. Models run on the unit; events are stored and sent when signal returns.", ON_UNIT),
+    "vehicle-interface-module": ("Standard diagnostic and fleet management harnesses", "Vehicle battery in, regulated power out to the camera unit",
+                                 "Yes. Reads the vehicle directly; where the vehicle gives no speed or distance, GPS does.", TO_HOST),
+    "field-band": ("Long range mesh radio; optional cellular", "Battery, several days per charge",
+                   "Yes. Reports over the long range mesh radio, with no public network.", TO_HOST),
+    "guide-hub": ("Long range radio to the bands; cellular, with satellite messaging as backup", "Swappable pack, charged nightly",
+                  "Yes. Queues messages locally and catches up when a link returns.", TO_HOST),
+    "patrol-gateway": ("Long range mesh with a roof antenna; cellular and satellite", "Vehicle supply",
+                       "Yes. The mesh and the live map work beyond cellular cover.", TO_HOST),
+    "solar-relay": ("Long range link to the next pole; the uplink build adds cellular, satellite or microwave", "Solar panel and a heat tolerant battery, sized for days without sun",
+                    "Yes. Passes data pole to pole until it reaches one with an uplink.", TO_HOST),
+    "charging-dock": ("Pairs with your own Field Bands only", "Mains or generator",
+                      "Yes. Charges, tests and pairs bands on site.", TO_HOST),
+    "site-camera": ("Your network, cellular, or LoRa for events only", "Mains, PoE or the Solar Relay's panel and battery",
+                    "Yes. Models run on the unit and continuous recording stays on the unit.", ON_UNIT),
+}
+TERM_FAQ["/hardware/register/"] = ("Questions about the device register", [
+    ("What is the device register?",
+     "One row for each Arab American Instruments device: what it senses, sends or controls, how it links, what powers it, what keeps working with no network, where the models run, the sectors it serves and the designs that call for it.",
+     ("All hardware", "/hardware/")),
+    ("Can I use the register in my own documents?",
+     "Yes. The register is free to copy, change and reuse with credit, under the Creative Commons Attribution 4.0 licence. Download it as CSV or JSON and drop the rows into a bill of materials or a proposal.",
+     ("Deploy with us", "/deploy-with-us/")),
+    ("Does the register list quantities or part numbers?",
+     "The register describes what each device does and how it fits a site. Each deployment is scoped to where it will live, so the quantities come from the site survey in the pilot.",
+     ("See the ninety day pilot", "/pilot/")),
+])
+
+
+def register_rows():
+    rows = []
+    for c in CATEGORIES:
+        for d in c["devices"]:
+            if any(r["slug"] == d for r in rows) or d not in REGISTER_FACTS:
+                continue
+            p = PBY[d]
+            links, power, off, models = REGISTER_FACTS[d]
+            sectors = [n for n, _, _, devs in INDUSTRIES if d in devs]
+            for sec, *_rest in SISTER_DESIGNS:
+                sec = {"Utilities": "Utilities and grid", "Ports": "Ports and supply chain"}.get(sec, sec)
+                if d in _rest[2] and sec not in sectors:
+                    sectors.append(sec)
+            designs = [SISTER + href for _, _, _, devs, _, href in SISTER_DESIGNS if d in devs]
+            rows.append({"slug": d, "device": p["name"], "category": c["name"], "what_it_does": p["short"], "links": links, "power": power,
+                         "runs_with_no_network": off, "models": models, "sectors": sectors, "page_url": SITE_URL + f"/hardware/{d}/", "designs": designs})
+    return rows
+
+
+def register_files():
+    import csv
+    import io
+    rows = register_rows()
+    keys = [k for k, _, _ in REGISTER_FIELDS]
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(keys)
+    for r in rows:
+        w.writerow(["; ".join(r[k]) if isinstance(r[k], list) else r[k] for k in keys])
+    with open(os.path.join(OUT, REGISTER_CSV.strip("/")), "w") as fh:
+        fh.write(buf.getvalue())
+    doc = {"name": "Arab American Instruments device register", "publisher": "Arab American Instruments", "url": SITE_URL + "/hardware/register/",
+           "license": "https://creativecommons.org/licenses/by/4.0/", "updated": last_change(),
+           "fields": {k: d for k, _, d in REGISTER_FIELDS}, "devices": [{k: r[k] for k in keys} for r in rows]}
+    with open(os.path.join(OUT, REGISTER_JSON.strip("/")), "w") as fh:
+        json.dump(doc, fh, indent=1, ensure_ascii=False)
+
+
+def register_link(text="The device register, as a file"):
+    return f'<a href="{u("/hardware/register/")}">{e(text)} <i>&rarr;</i></a>'
+
+
+def register_page():
+    path = "/hardware/register/"
+    rows = register_rows()
+    actions = f'<div class="actions">{pill("#register", "See the register", True)}{pill(u("/build/") + PARTNER_Q, "Request a partner deployment")}</div>'
+    head = film_head("net-cables", "Hardware · For integrators", "Edge AI device register for integrators.", "Every device as one row. Download it. Reuse it.",
+                     "Written for the integrator who builds the bill of materials. Each row says what the device senses, sends or controls, how it links, what powers it and what keeps working with no network.<br><br>Built inside your perimeter. Owned outright.", actions)
+    items = ""
+    for i, r in enumerate(rows):
+        p = PBY[r["slug"]]
+        items += (f'<li><div class="pw mono">{i + 1:02d} · {e(r["category"])}</div><div class="pd"><h3><a href="{dev_url(p)}">{e(r["device"])}</a></h3><p>{e(r["what_it_does"])}</p>'
+                  f'<p class="plink"><span class="mono">Sectors</span> {e(", ".join(r["sectors"]))}</p></div>'
+                  f'<div class="ps"><span class="mono">Links</span><p>{e(r["links"])}</p><span class="mono">Power</span><p>{e(r["power"])}</p>'
+                  f'<span class="mono">With no network</span><p>{e(r["runs_with_no_network"])}</p><span class="mono">Models</span><p>{e(r["models"])}</p></div></li>')
+    tools = (f'<div class="ttools"><a class="btn" href="{u(REGISTER_CSV)}" download data-rf="csv">Download CSV</a>'
+             f'<a class="btn ghost" href="{u(REGISTER_JSON)}" download data-rf="json">Download JSON</a></div>')
+    sheet = (f'<section class="pilot paper" id="register"><div class="wrap">{label("The register")}<h2>Eight devices. One row each.</h2>'
+             f'<p class="lede">The same rows are in both files, with the page for each device and the CodeNinja Atoms designs that call for it.</p>{tools}'
+             f'<ol class="ptime">{items}</ol><p class="fine">Free to copy, change and reuse with credit, under the Creative Commons Attribution 4.0 licence.</p></div></section>')
+    fl = "".join(f"<li><b>{e(w)}.</b> {e(d)}</li>" for _, w, d in REGISTER_FIELDS)
+    fields = (f'<section class="detail"><div class="wrap"><div class="cols"><div>{label("What each row holds")}<h2>Ten fields, the same in both files.</h2>'
+              f'<ul class="points">{fl}</ul></div>'
+              f'<aside>{label("Read next")}{pill(u("/designs/"), "The devices behind each design")}{pill(u("/deploy-with-us/"), "Deploy with us")}{pill(u("/hardware/choose/"), "Which device fits?")}</aside></div></div></section>')
+    script = ("<script>document.querySelectorAll('[data-rf]').forEach(function(a){a.addEventListener('click',function(){"
+              "if(window.gtag)gtag('event','register_download',{format:a.getAttribute('data-rf')});});});</script>")
+    ld = ld_faq(path) + [{"@context": "https://schema.org", "@type": "Dataset", "name": "Arab American Instruments device register",
+                          "description": "One row for each Arab American Instruments edge AI device: what it senses, sends or controls, how it links, what powers it, what keeps working with no network, where the models run, the sectors it serves and the designs that call for it.",
+                          "url": SITE_URL + path, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
+                          "creator": {"@id": ORG_ID}, "keywords": ["edge AI devices", "sovereign AI hardware", "air gapped AI", "bill of materials"],
+                          **({"dateModified": last_change()} if last_change() else {}),
+                          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE_URL + REGISTER_CSV},
+                                           {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE_URL + REGISTER_JSON}]}]
+    body = head + sheet + fields + own_strip() + term_faq(path) + cta("Bring us the requirement. Keep the client.", "print-timelapse")
+    page(path, "Edge AI device register for integrators", "Every Arab American Instruments edge AI device as one row, free to download as CSV or JSON: links, power, operation with no network, models and sectors.", body + script, "/products/", ld=ld)
+    register_files()
 
 
 # Move 4 (ep21 proposed, ep22 built, 11 Dec 2026): the device chooser at /hardware/choose/. Three plain answers name the
@@ -2714,7 +2842,8 @@ def llms():
     """llms.txt (an index for AI readers) and llms-full.txt (every page as Markdown) at the root."""
     head = (f"# Arab American Instruments\n\n> {ABOUT_FAQ[0][1]} {ABOUT_FAQ[1][1].split('. ')[0]}. "
             f"Website: {SITE_URL}/ About: {SITE_URL}/about/\n\n{TAGLINE} The company works from the Gulf, Pakistan "
-            "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n")
+            "and the United States, and its devices run open weight vision and language models inside the customer's perimeter.\n\n"
+            f"Device register (one row per device): {SITE_URL}{REGISTER_CSV} and {SITE_URL}{REGISTER_JSON}\n\n")
     groups = [("Company", lambda p: p in ("/", "/about/", "/platform/", "/supply-chain/", "/build/", "/saudi-arabia/", "/united-states/", "/profile/", "/pilot/", "/security-review/", "/inside-the-control-network/", "/deploy-with-us/", "/wayside/", "/acceptance-test/", "/underground/", "/one-event/", "/tender-questions/", "/airports/", "/designs/")),
               ("Hardware", lambda p: p.startswith("/hardware/")),
               ("Products", lambda p: p.startswith("/products/")),
@@ -2780,7 +2909,7 @@ def main():
         product_page(p)
     for s in SOLUTIONS:
         solution_page(s)
-    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); airports_page(); one_event_page(); tender_page(); designs_page()
+    industries(); lab(); supply(); about(); build_page(); choose_page(); profile_page(); pilot_page(); review_page(); control_network_page(); partner_page(); wayside_page(); accept_page(); underground_page(); airports_page(); one_event_page(); tender_page(); designs_page(); register_page()
     for k, c in COUNTRY_PAGES.items():
         country_page(k, c)
     extras()
