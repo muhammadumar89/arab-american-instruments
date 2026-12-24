@@ -607,7 +607,7 @@ CATEGORIES = [
     },
     {
         "slug": "workforce", "name": "People in the Field", "film": "walker-desert",
-        "tag": "Wearables and hubs that work with no network at all",
+        "tag": "Wearables and hubs that work with no network at all", "desc": "Equipment for remote workers where there is no signal: a wearable band, a hub and a dock that report position and health and call for help with one button.",
         "title": "Know where every person is, and that they are well.",
         "body": "A sealed wrist band that reports position, heart rate and skin temperature for days on a charge, calls for help with one button, and keeps working when there is no signal of any kind.",
         "devices": ["field-band", "guide-hub", "charging-dock"],
@@ -1425,7 +1425,7 @@ def category_page(c):
     labsec = lab_section(f"/products/{c['slug']}/")
     if c["slug"] == "cameras":
         devsec += f'<section class="detail"><div class="wrap"><p class="plink">See the record a camera sends: {one_event_link()}</p></div></section>'
-    page(f"/products/{c['slug']}/", c["name"], c["tag"], head + term_qa(f"/products/{c['slug']}/") + devsec + labsec + solsec + term_cmp(f"/products/{c['slug']}/") + own_strip() + more + term_faq(f"/products/{c['slug']}/") + cta(), "/products/", ld=ld_faq(f"/products/{c['slug']}/"))
+    page(f"/products/{c['slug']}/", c["name"], c.get("desc", c["tag"]), head + term_qa(f"/products/{c['slug']}/") + devsec + labsec + solsec + term_cmp(f"/products/{c['slug']}/") + own_strip() + more + term_faq(f"/products/{c['slug']}/") + cta(), "/products/", ld=ld_faq(f"/products/{c['slug']}/"))
 
 
 def hardware():

@@ -82,11 +82,11 @@
   "metric": "GA4 chooser_result events and form starts arriving with platform prefilled from /hardware/choose/ by 24 Dec; Search Console impressions on the page",
   "revert": "git revert the commit that adds /hardware/choose/ and the link param",
   "n": 4,
-  "status": "executed",
+  "status": "dropped",
   "execute_day": "2026-12-11",
   "judge_day": "2026-12-24",
-  "outcome": "11 Dec ep22: /hardware/choose/ live (Which edge AI device fits your site?): three radio fieldsets (watched, link, models), eight device cards filtered by the answer, each Request a deployment link carries platform, link and origin into /build/, which now preselects Connectivity from ?link=; gtag chooser_result; linked from /hardware/ head, /products/ jump strip and the home Hardware section; works with JS off (all devices listed); sitemap, llms.txt, index.md, IndexNow 200. Commit 5184f00. Revert: git revert 5184f00",
-  "executed_in_episode": 22
+  "outcome": "24 Dec ep35: judged by its own metric. GA4 28 days to 23 Dec: /hardware/choose/ 3 views by 1 user, no chooser_result event, no request carrying a prefilled platform (Lambda: 0 genuine requests). Page stays live; costs nothing",
+  "executed_in_episode": 35
  },
  {
   "day": "2026-12-11",
@@ -377,9 +377,32 @@
   "metric": "GA4 register_download events and views on /hardware/register/, Search Console impressions on it, by 6 Jan",
   "revert": "git revert the commit that adds /hardware/register/ and the two files",
   "n": 17,
-  "status": "proposed",
+  "status": "executed",
   "execute_day": "2026-12-24",
   "judge_day": "2027-01-06",
+  "outcome": "24 Dec ep35: /hardware/register/ live (Edge AI device register for integrators): eight devices one row each in the paper timeline, Download CSV and JSON (gtag register_download), devices.csv and devices.json at the root built from PRODUCTS, INDUSTRIES and SISTER_DESIGNS, Dataset JSON-LD (CC BY 4.0) and three FAQPage questions; linked from /hardware/, /designs/, /deploy-with-us/, home Before you deploy and llms.txt; IndexNow 200; commit cf0794f; revert: git revert cf0794f",
+  "executed_in_episode": 35
+ },
+ {
+  "day": "2026-12-24",
+  "episode": 35,
+  "move": "Give arabamerican.ai its first page organised by a rulebook and its first Texas surface: /texas-utilities/, the line and vegetation inspection rules a Texas electric utility answers to, each paired with the dated record a device on the pole or the patrol vehicle keeps, with the same rows as a downloadable CSV, written from Dallas",
+  "hypothesis": "CodeNinja's domain corpus just filed the Texas rule set for line and vegetation inspection and a measured Texas utility outcome, and US utility and power plant operations people accepted connections with second touches on 5 to 6 Jan. AAI is headquartered in Dallas and has a utilities page but nothing a Texas utility compliance or vegetation manager would search by rule. A rule by rule page gives that reader a reason to land and gives the January touches a Texas link.",
+  "grounded_in": [
+   "adi_rules 23 Dec: five Texas rules for line and vegetation inspection filed (reliability standard, state utility commission rules, state law on aerial imaging, federal small aircraft rule)",
+   "adi_case_studies 23 Dec: a measured Texas utility outcome on vegetation outages now in the corpus",
+   "rg_connection_followups 24 Dec: US accepts include a power plant operations director and a data centre operations lead, touch 2 on 5 to 6 Jan",
+   "pks_episodes ep23 24 Dec: sister sites moved to dated registers and checkers; American Stack lacks a citable dated record"
+  ],
+  "why_new": "No AAI page is organised by regulation and none is written for one US state; every page so far is by device, sector, site or buyer task. First rules crosswalk, first Texas page.",
+  "first_step": "Run of 25 Dec: read each rule on its primary source the same run (nerc.com, puc.texas.gov or the Texas Administrative Code, statutes.capitol.texas.gov, ecfr.gov); keep only rules read there. TEXAS rows in build.py (rule as cited by its publisher, who issues it, what it asks the utility to keep or show in plain words, the device record that helps: Site Camera, Solar Relay, Patrol Gateway, Fleet Vision Unit, only claims already on the site, source URL). texas_page() at /texas-utilities/ titled Edge AI devices for Texas electric utilities: the inspection rules, row by row; gated substation or dallas-sunset clip; paper timeline rows; texas-utility-rules.csv written by build.py with a Download button (gtag texas_download); three FAQPage questions; Utilities prefill on /build/; links from /industries/utilities-and-grid/, /united-states/, /tender-questions/ and home Before you deploy; sitemap, llms, index.md, IndexNow. Say the device keeps a dated record; never say it makes the utility compliant. No utility, person or figure named; no lidar claim; official rule identifiers with hyphens go into gate_allow.json; no other hyphens.",
+  "owner": "routine",
+  "metric": "GA4 views and texas_download events on /texas-utilities/, Utilities request starts, Search Console impressions on Texas utility inspection queries, by 8 Jan",
+  "revert": "git revert the commit that adds /texas-utilities/",
+  "n": 18,
+  "status": "proposed",
+  "execute_day": "2026-12-25",
+  "judge_day": "2027-01-07",
   "outcome": "",
   "executed_in_episode": null
  }

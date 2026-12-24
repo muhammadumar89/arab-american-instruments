@@ -103,13 +103,13 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/",
    "page": "/",
    "clicks": 3,
-   "impressions": 43,
+   "impressions": 44,
    "position": 2.0,
    "window_days": 28,
    "last_fix": {
@@ -121,14 +121,14 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/solutions/",
    "page": "/solutions/",
    "clicks": 0,
-   "impressions": 24,
-   "position": 10.5,
+   "impressions": 23,
+   "position": 9.6,
    "window_days": 28,
    "last_fix": {
     "commit": "pending ep23 push",
@@ -157,14 +157,14 @@
   },
   {
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/about/",
    "page": "/about/",
    "clicks": 0,
-   "impressions": 55,
-   "position": 18.9,
+   "impressions": 58,
+   "position": 18.1,
    "window_days": 28
   },
   {
@@ -181,14 +181,14 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/solutions/airgap/",
    "page": "/solutions/airgap/",
    "clicks": 0,
-   "impressions": 34,
-   "position": 55.9,
+   "impressions": 36,
+   "position": 56.0,
    "window_days": 28
   },
   {
@@ -211,14 +211,14 @@
   },
   {
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/products/cameras/",
    "page": "/products/cameras/",
    "clicks": 0,
-   "impressions": 35,
-   "position": 57.9,
+   "impressions": 39,
+   "position": 59.1,
    "window_days": 28
   },
   {
@@ -247,20 +247,20 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "query",
    "term": "arabic equipment for remote workers",
    "page": "/products/workforce/",
    "clicks": 0,
-   "impressions": 81,
-   "position": 5.8,
+   "impressions": 96,
+   "position": 5.7,
    "window_days": 28,
    "last_fix": {
-    "commit": "c6f7282",
-    "what": "FAQ section headed Questions about equipment for remote workers, three answers in the searcher words (query arabic equipment for remote workers at position 8)",
+    "commit": "ep35 final push",
+    "what": "meta description rewritten to answer the query in the searcher words (equipment for remote workers where there is no signal); was a 51 character tag line; 134 impressions at 5.7 with 0 clicks",
     "clicks_at_fix": 0,
-    "day": "2026-12-10"
+    "day": "2026-12-24"
    }
   },
   {
@@ -289,20 +289,20 @@
   },
   {
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/products/workforce/",
    "page": "/products/workforce/",
    "clicks": 0,
-   "impressions": 139,
-   "position": 6.7,
+   "impressions": 155,
+   "position": 6.6,
    "window_days": 28,
    "last_fix": {
-    "commit": "c6f7282",
-    "what": "FAQ section headed Questions about equipment for remote workers, three answers in the searcher words (query arabic equipment for remote workers at position 8)",
+    "commit": "ep35 final push",
+    "what": "meta description rewritten to answer the query in the searcher words (equipment for remote workers where there is no signal); was a 51 character tag line; 134 impressions at 5.7 with 0 clicks",
     "clicks_at_fix": 0,
-    "day": "2026-12-10"
+    "day": "2026-12-24"
    }
   },
   {
@@ -361,13 +361,13 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "query",
    "term": "vehicle gateway module",
    "clicks": 0,
-   "impressions": 15,
-   "position": 50.9,
+   "impressions": 18,
+   "position": 52.1,
    "window_days": 28,
    "page": "",
    "last_fix": {
@@ -391,13 +391,13 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "query",
    "term": "air gapped ai",
    "clicks": 0,
-   "impressions": 9,
-   "position": 87.0,
+   "impressions": 10,
+   "position": 86.7,
    "window_days": 28,
    "page": "",
    "last_fix": {
@@ -433,19 +433,19 @@
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/hardware/vehicle-interface-module/",
    "page": "/hardware/vehicle-interface-module/",
    "clicks": 0,
-   "impressions": 73,
-   "position": 42.7,
+   "impressions": 82,
+   "position": 43.0,
    "window_days": 28
   },
   {
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/lab/what-is-air-gapped-ai/",
@@ -469,14 +469,14 @@
   },
   {
    "first_seen": "2026-11-29",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "query",
    "term": "vehicle control interface",
    "page": "/hardware/vehicle-interface-module/",
    "clicks": 0,
-   "impressions": 1,
-   "position": 63.0,
+   "impressions": 8,
+   "position": 56.4,
    "window_days": 28
   },
   {
@@ -541,14 +541,14 @@
   },
   {
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/hardware/patrol-gateway/",
    "page": "/hardware/patrol-gateway/",
    "clicks": 0,
-   "impressions": 51,
-   "position": 5.7,
+   "impressions": 54,
+   "position": 5.5,
    "window_days": 28,
    "last_fix": {
     "commit": "353cf01",
@@ -601,14 +601,14 @@
   },
   {
    "first_seen": "2026-12-01",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "page",
    "term": "/solutions/sovereignty/",
    "page": "/solutions/sovereignty/",
    "clicks": 0,
-   "impressions": 32,
-   "position": 41.4,
+   "impressions": 33,
+   "position": 43.0,
    "window_days": 28
   },
   {
@@ -637,14 +637,14 @@
   },
   {
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "query",
    "term": "edge ai camera",
    "page": "",
    "clicks": 0,
-   "impressions": 8,
-   "position": 45.4,
+   "impressions": 9,
+   "position": 45.0,
    "window_days": 28,
    "last_fix": {
     "commit": "9f04f7a",
@@ -703,15 +703,21 @@
   },
   {
    "first_seen": "2026-12-05",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "query",
    "term": "arabic equipment for commuters",
-   "page": "",
+   "page": "/products/workforce/",
    "clicks": 0,
-   "impressions": 23,
-   "position": 5.8,
-   "window_days": 28
+   "impressions": 31,
+   "position": 5.6,
+   "window_days": 28,
+   "last_fix": {
+    "commit": "ep35 final push",
+    "what": "meta description rewritten to answer the query in the searcher words (equipment for remote workers where there is no signal); was a 51 character tag line; 134 impressions at 5.7 with 0 clicks",
+    "clicks_at_fix": 0,
+    "day": "2026-12-24"
+   }
   },
   {
    "first_seen": "2026-12-05",
@@ -928,13 +934,13 @@
   },
   {
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-24",
    "status": "open",
    "kind": "query",
    "term": "remote site monitoring",
    "clicks": 0,
-   "impressions": 10,
-   "position": 72.8,
+   "impressions": 12,
+   "position": 75.5,
    "window_days": 28
   },
   {
@@ -958,6 +964,24 @@
    "impressions": 5,
    "position": 3.0,
    "window_days": 28
+  },
+  {
+   "first_seen": "2026-12-24",
+   "last_seen": "2026-12-24",
+   "status": "open",
+   "kind": "query",
+   "term": "arabic equipment for first responders",
+   "page": "/products/workforce/",
+   "clicks": 0,
+   "impressions": 7,
+   "position": 8.1,
+   "window_days": 28,
+   "last_fix": {
+    "commit": "ep35 final push",
+    "what": "meta description rewritten to answer the query in the searcher words (equipment for remote workers where there is no signal); was a 51 character tag line; 134 impressions at 5.7 with 0 clicks",
+    "clicks_at_fix": 0,
+    "day": "2026-12-24"
+   }
   }
  ],
  "positions": [
@@ -4665,6 +4689,117 @@
     "mckinsey.com"
    ],
    "page": null,
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-24",
+   "term": "Arab American Instruments",
+   "google_position": 1,
+   "top10": [
+    "arabamerican.ai",
+    "startups.novumsignals.com"
+   ],
+   "page": "/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-24",
+   "term": "sovereign AI hardware",
+   "google_position": null,
+   "top10": [
+    "hpe.com",
+    "palantir.com",
+    "cisco.com",
+    "redhat.com",
+    "mirantis.com",
+    "dell.com",
+    "premai.io",
+    "ml6.eu",
+    "reddit.com",
+    "nvidia.com"
+   ],
+   "page": "/hardware/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-24",
+   "term": "edge AI devices",
+   "google_position": null,
+   "top10": [
+    "nvidia.com",
+    "ibm.com",
+    "cisco.com",
+    "reddit.com",
+    "docs.edgeimpulse.com",
+    "redhat.com",
+    "arm.com",
+    "aimultiple.com",
+    "splunk.com",
+    "st.com"
+   ],
+   "page": "/products/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-24",
+   "term": "air gapped AI",
+   "google_position": null,
+   "top10": [
+    "iternal.ai",
+    "h2o.ai",
+    "min.io",
+    "reddit.com",
+    "cohere.com",
+    "youtube.com",
+    "go.ai",
+    "hpe.com",
+    "ibl.ai"
+   ],
+   "page": "/solutions/airgap/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-24",
+   "term": "edge AI camera",
+   "google_position": null,
+   "top10": [
+    "advantech.com",
+    "camthink.ai",
+    "i-pro.com",
+    "everfocus.com",
+    "cediaexpo.com",
+    "st.com",
+    "hailo.ai",
+    "reddit.com",
+    "securityinfowatch.com",
+    "dev.ti.com"
+   ],
+   "page": "/products/cameras/",
+   "gsc_impressions": null,
+   "gsc_position": null
+  },
+  {
+   "day": "2026-12-24",
+   "term": "sovereign edge AI",
+   "google_position": null,
+   "top10": [
+    "nutanix.com",
+    "forecr.io",
+    "scalecomputing.com",
+    "azure.microsoft.com",
+    "cisco.com",
+    "redhat.com",
+    "spectrocloud.com",
+    "cset.georgetown.edu",
+    "mckinsey.com",
+    "connect.coforge.com"
+   ],
+   "page": "/solutions/sovereignty/",
    "gsc_impressions": null,
    "gsc_position": null
   }

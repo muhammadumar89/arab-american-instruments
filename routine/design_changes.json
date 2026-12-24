@@ -431,6 +431,18 @@
    "revert": "git revert 3b99b7f (or delete the two .ptime .ps a rules in assets/site.css)",
    "episode": 34,
    "day": "2026-12-23"
+  },
+  {
+   "page": "/products/",
+   "width": "375",
+   "what": "gap between a split text block (its Learn more button) and the picture under it raised from 8px to 24px at phone width; link line under a paper timeline entry given 10px",
+   "why": "the button sat flush on the picture below it on every split at 375",
+   "before": "raw/shots/2026-12-24/products_index-375.png",
+   "after": "raw/shots/2026-12-24/products-split-gap-before-after-375.png",
+   "commit": "cf0794f",
+   "revert": ".split .col.text padding back to 40px 0 8px in assets/site.css",
+   "episode": 35,
+   "day": "2026-12-24"
   }
  ]
 }

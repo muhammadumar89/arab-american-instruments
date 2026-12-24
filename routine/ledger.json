@@ -1992,6 +1992,110 @@
    "gap_records": [],
    "reward": 6,
    "summary": "Episode 34: move 16 /designs/ live (cbaee48), side links underlined (3b99b7f), brand 1, five terms absent, GSC 3/573/31, move 3 dropped, move 17 proposed. Reward 6."
+  },
+  {
+   "episode": 35,
+   "day": "2026-12-24",
+   "run_id": "aai-site-daily 2026-12-24",
+   "kind": "routine",
+   "backlog_done": [],
+   "channels": {
+    "google": {
+     "Arab American Instruments": 1,
+     "sovereign AI hardware": null,
+     "edge AI devices": null,
+     "air gapped AI": null,
+     "edge AI camera": null,
+     "sovereign edge AI": null,
+     "note": "same origin fetch in the signed in Google tab, pages 1 to 3, no /sorry; brand quoted"
+    },
+    "gsc": {
+     "clicks": 3,
+     "impressions": 619,
+     "position": 30.4,
+     "window": "28 days to 22 Dec",
+     "top_pages": "/products/workforce/ 155 at 6.6; VIM 82 at 43.0; /about/ 58 at 18.1; Patrol Gateway 54 at 5.5",
+     "top_query": "arabic equipment for remote workers 96 at 5.7"
+    },
+    "links": {
+     "external": 5,
+     "earned_referring_domains": 1,
+     "new_sites": [],
+     "top": "novumsignals.com 2, saudistack.ai 2, linkedin.com 1",
+     "github_mentions": 0
+    },
+    "design": "/products/ at 375: gap between a split's Learn more button and the picture under it 8 to 24px; link line in paper timelines given 10px; cf0794f",
+    "ai_citations": null,
+    "inbound": {
+     "ga4_views_28d": 125,
+     "ga4_users_28d": 68,
+     "requests_28d": 0,
+     "lambda": "28 days: one dropped_bot, one old endpoint test, no genuine request"
+    },
+    "pcs": {
+     "sources_read": 60,
+     "fresh": 60,
+     "signals": [
+      "adi_rules 23 Dec: five Texas rules for line and vegetation inspection filed, a hook for Dallas utility talks",
+      "adi_case_studies 23 Dec: a measured Texas utility vegetation outcome in the corpus",
+      "rg_connection_followups 24 Dec: US power plant and data centre operations accepts, touch 2 on 5 to 6 Jan",
+      "pks_episodes ep23 24 Dec: sister sites ship registers, checkers and feeds; inbound 0 on all five",
+      "rd_moves 24 Dec: codeatoms.ai moves to a Hugging Face incident dataset and a co owned partner checklist"
+     ]
+    },
+    "move_executed": "17 /hardware/register/ with devices.csv and devices.json, cf0794f, live and IndexNow 200",
+    "move_judged": "4 /hardware/choose/ dropped (3 views, no chooser_result event, no request); page stays live",
+    "move_proposed": "18 /texas-utilities/: Texas line and vegetation inspection rules row by row with the device record for each, and a CSV"
+   },
+   "defects": [
+    "split-gap-phone fixed cf0794f"
+   ],
+   "decisions": [
+    {
+     "what": "Device register licensed CC BY 4.0 and stated on the page and in the Dataset data",
+     "why": "an integrator must be free to paste the rows into a bill of materials; credit keeps the source",
+     "revert": "change the licence line and the license field in register_page() and register_files()"
+    },
+    {
+     "what": "Models field says vision models run on the unit for the two cameras and, for the other six devices, that they feed the open weight models the owner hosts with Command",
+     "why": "only claims already on the site; no claim that a band or relay runs a model",
+     "revert": "edit ON_UNIT and TO_HOST in build.py"
+    },
+    {
+     "what": "Search fix made on /products/workforce/ although pick returned none",
+     "why": "ep34 feedback named the page; its last fix was exactly 14 days old; 155 impressions at 6.6 with 0 clicks and a 51 character description",
+     "revert": "delete the desc key on the workforce category in build.py"
+    },
+    {
+     "what": "Move 4 /hardware/choose/ judged dropped",
+     "why": "GA4 28 days: 3 views by 1 user, no chooser_result event, no request",
+     "revert": "aai_moves.py mark 4 executed"
+    },
+    {
+     "what": "sovereign edge AI (best 13, absent) recorded as volatility",
+     "why": "absent since before the last several reads with no change to the owning page first screen",
+     "revert": "none"
+    },
+    {
+     "what": "No Google indexing request; IndexNow for six URLs (200)",
+     "why": "requests are kept for entity and defect pages",
+     "revert": "none"
+    },
+    {
+     "what": "nightly_push.sh commit trailer names the model that ran the run",
+     "why": "the session's attribution rule",
+     "revert": "restore the old trailer line"
+    }
+   ],
+   "feedback_applied": [
+    "6273f331-90ac-4699-968d-e98b7cb7f271"
+   ],
+   "lessons_added": [
+    "ep35 paper timeline link margin; pick at exactly 14 days; push mid run"
+   ],
+   "gap_records": [],
+   "reward": 6,
+   "summary": "Episode 35. Move 17 executed first: /hardware/register/ live, eight devices one row each, devices.csv and devices.json at the root built from the site's own data, Dataset and FAQPage data, CC BY 4.0, linked from /hardware/, /designs/, /deploy-with-us/, home and llms.txt (cf0794f, IndexNow 200, verified live). Design: phone gap between a split's button and its picture 8 to 24px. Search: workforce page description rewritten in the searcher words. Google US: brand 1, five locked terms absent from the top 30. GSC 28 days 3/619/30.4 (impressions up 46). GA4 125 views, 68 users; Lambda 0 genuine requests. Links 5 external, 1 earned, unchanged. Move 4 judged dropped. Move 18 proposed: /texas-utilities/. Reward 6."
   }
  ],
  "feedback": [
@@ -2641,6 +2745,22 @@
     "No locked term fix. Next run: make the /products/workforce/ fix pick names."
    ],
    "status": "open"
+  },
+  {
+   "episode": 35,
+   "day": "2026-12-24",
+   "verdict": "pending",
+   "status": "open",
+   "went_well": [
+    "Move 17 device register built from the site own data, shot at both widths, live with Dataset data and IndexNow 200",
+    "GA4 and the request Lambda logs read before judging, and move 4 judged by its own metric before mark",
+    "Workforce page got its one fix, as ep34 asked"
+   ],
+   "not_good": [
+    "The register download buttons were not clicked on the live page, so the register_download event is unproven. Next run: click both on the live page in Chrome and confirm the event in GA4 realtime.",
+    "Last crawl on the five owning pages not read this run. Next run: read Last crawl on each before any term work.",
+    "The workforce query looks like a mismatch of intent (Arabic equipment), so a better description may still earn no clicks. Next run plus 14 days: judge by clicks and, if still 0, stop working that query."
+   ]
   }
  ],
  "seen": {
